@@ -1,85 +1,72 @@
+<p align="center">
+  <img src="assets/social-preview.svg" alt="Modern RWE Guidance — Offline-First Clinical Site Management Workbench, Compliance Scanner & CLI" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/smithdak/modern-rwe-guidance/actions/workflows/ci.yml"><img src="https://github.com/smithdak/modern-rwe-guidance/actions/workflows/ci.yml/badge.svg" alt="CI Preflight" /></a>
+  <a href="https://smithdak.github.io/modern-rwe-guidance/"><img src="https://img.shields.io/badge/Zero--Code_Workbench-Live_on_Pages-0c5f66" alt="Live Zero-Code Workbench" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-067647" alt="Apache 2.0 License" /></a>
+  <img src="https://img.shields.io/badge/Dependencies-Zero_Runtime_Deps-0f4c5c" alt="Zero Runtime Dependencies" />
+  <img src="https://img.shields.io/badge/Guides-52_Across_11_Domains-0c5f66" alt="52 Guides" />
+  <img src="https://img.shields.io/badge/Compliance_Rules-32_PHI%2FPV%2FALCOA%2B%2B-0c5f66" alt="32 Rules" />
+  <img src="https://img.shields.io/badge/Eval_Calibration-14%2F14_Golden_(100%25)-067647" alt="14/14 Evals" />
+</p>
+
 # Modern RWE Guidance
 
-> **Offline-first Real World Evidence (RWE) & Clinical Site Management Guidance Corpus, 32-Rule Compliance/PHI/PV Scanner, Task-Automation CLI, and Multi-Agent Skill Suite.**
+> **Zero-code browser workbench, 52-guide 2026 regulatory corpus, 32-rule PHI/PV/ALCOA++ compliance scanner, and offline task-automation suite for Senior Site Managers in Real World Evidence (RWE), Non-Interventional Studies (NIS), Late-Phase Registries, PASS, and Pragmatic/Hybrid Research.**
 
-Built for **Senior Site Managers (Lead Site Managers / Senior SMAs / Clinical Site Managers)** overseeing Real World Evidence (RWE), Non-Interventional Studies (NIS), Late-Phase Registries, Post-Authorisation Safety Studies (PASS), and Pragmatic/Hybrid Clinical Research inside global CROs and Biopharma Sponsors.
-
-- **Zero Runtime Dependencies:** Pure Node.js `>=22.0.0` built-ins only (`"dependencies"` omitted).
-- **100% Offline & Privacy-Preserving:** Zero outbound network calls, zero API keys, zero external databases, telemetry off by default.
-- **2026 Regulatory Currency:** Grounded in **ICH E6(R3) Consolidated Guideline** (Principles, Annex 1, and Annex 2 adopted June 2026), **ICH M14** (Step 4 Sept 2025; FDA/EMA March 2026), **FDA RWE Guidances** (including Dec 2025 / Feb 2026 updated final Medical Device RWE guidance and FDA 7-step AI Credibility / FDA-EMA GMLP), **EMA GVP Module VIII**, **ENCePP Checklist Rev 4**, **DARWIN EU**, **HMA-EMA Catalogues of real-world data sources and studies** (replacing the retired EU PAS Register), **CDISC TMF Standard V1**, **ISPE GPP**, **ALCOA++**, **21 CFR Part 11**, **EU Annex 11**, **CSA**, **HIPAA**, and **GDPR**.
+Built so **non-technical clinical site managers who have never touched code** can run every tool right in their web browser—with **zero uploads, zero accounts, and zero setup**—while giving technical and AI-agent teams a zero-dependency Node.js `>=22` CLI and 10-ecosystem skill suite.
 
 ---
 
-## Day-1 Quickstart (Zero Setup, 100% Offline)
+## Start Here Without Writing Any Code (For Senior Site Managers)
 
-Test every capability immediately against the bundled 100% synthetic multi-site demo workspace (`examples/sample-rwe-study/`):
+> **100% Private:** Everything in the browser workbench runs inside your own computer's memory. Patient notes, Excel CSV trackers, and correspondence **never leave your browser tab**.
 
-```bash
-# 1. Inspect study workspace, .mrgrc profile, systems, and Readiness Score
-node skills/modern-rwe-guidance/modern-rwe.mjs doctor examples/sample-rwe-study --json
+- **Option 1 — Open Online (No Downloads):** Launch the **[Zero-Code Clinical Site Workbench](https://smithdak.github.io/modern-rwe-guidance/)** in Edge, Chrome, Safari, or Firefox.
+- **Option 2 — Run 100% Offline on Any Laptop:** Click **`<> Code` -> `Download ZIP`**, unzip it, open the `docs` folder, and double-click **`index.html`**.
+- **Step-by-Step Plain-English Guide:** Read **[GETTING_STARTED_NO_CODE.md](GETTING_STARTED_NO_CODE.md)** for 5-minute walkthroughs with screenshots-free plain-English steps.
 
-# 2. Hybrid offline search (BM25 + TF-IDF cosine + RRF k=60)
-node skills/modern-rwe-guidance/modern-rwe.mjs search "ICH M14 PASS safety 24 hour reconciliation"
+### What You Can Do in 30 Seconds in the Browser Workbench
 
-# 3. Retrieve grounded guidance with active .mrgrc policy banner
-node skills/modern-rwe-guidance/modern-rwe.mjs retrieve ich-e6-r3-annex-2-rwe-dct
-
-# 4. Run 32-rule Compliance, PHI, PV & ALCOA++ audit (SARIF / Markdown / JSON / Text)
-node skills/modern-rwe-guidance/modern-rwe.mjs compliance-scan examples/sample-rwe-study --format markdown
-
-# 5. Pre-AI PHI Hygiene check & safe redaction (writes sanitized copies, never mutates originals)
-node skills/modern-rwe-guidance/modern-rwe.mjs redact examples/sample-rwe-study/correspondence/site-104-call-notes-synthetic.md --check
-node skills/modern-rwe-guidance/modern-rwe.mjs redact examples/sample-rwe-study/correspondence --out ./tmp/redacted
-
-# 6. Portfolio RBQM KRI / QTL Report & Sponsor Weekly Executive Summary
-node skills/modern-rwe-guidance/modern-rwe.mjs kri-report examples/sample-rwe-study/trackers/site-portfolio-tracker.csv --format markdown
-
-# 7. Regulatory Green Light (RGL) & CDISC TMF V1 Expiry Audit
-node skills/modern-rwe-guidance/modern-rwe.mjs rgl-check examples/sample-rwe-study/regulatory/rgl-manifest.csv --as-of 2026-12-06 --format markdown
-
-# 8. 24-Hour Safety / Pharmacovigilance Signal Triage (auto-redacts snippets)
-node skills/modern-rwe-guidance/modern-rwe.mjs pv-triage examples/sample-rwe-study/correspondence --format markdown
-
-# 9. Scaffold an inspection-ready ALCOA++ MVR and verify 0 scanner errors
-node skills/modern-rwe-guidance/modern-rwe.mjs scaffold mvr --site SITE-109 --study RWE-DEMO-2026-01 --output ./tmp/mvr-site-109.md
-node skills/modern-rwe-guidance/modern-rwe.mjs compliance-scan ./tmp/mvr-site-109.md --fail-on-findings
-```
-
----
-
-## 5 Deterministic Site-Ops CLI Automations
-
-| Command | Purpose | Key Flags |
+| Everyday Task | How It Works (Point, Click, Copy) | Output Ready For |
 | --- | --- | --- |
-| `redact` | Masks HIPAA 18-identifier PHI/PII into typed tokens (`[REDACTED_MRN]`, `[REDACTED_DOB]`, `[REDACTED_NAME]`, etc.) before AI prompts or sharing | `--out <dir>`, `--check`, `--json`, `--in-place` |
-| `kri-report` | Computes per-site RAG (`RED`/`AMBER`/`GREEN`), weighted Risk Score (`0–100`), risk flags, study QTL status, Weekly Intervention Queue & Sponsor Executive Summary | `--profile`, `--thresholds <file.json>`, `--format markdown\|json\|text`, `--output` |
-| `rgl-check` | Audits site manifests against CDISC TMF Standard V1 (`standards-data/cdisc-tmf-rwe-map.json`) for missing mandatory records, unsigned docs, version drift & expired credentials | `--profile`, `--expiry-warn-days 60`, `--as-of YYYY-MM-DD`, `--format`, `--output` |
-| `pv-triage` | Screens emails, call logs & monitoring notes for unlogged SAEs, hospitalizations, deaths, pregnancies & device malfunctions with PHI-redacted snippets | `--format markdown\|json\|text`, `--output` |
-| `scaffold` | Generates ALCOA++ inspection-ready deliverables (`study-workspace`, `mvr`, `ful`, `siv-agenda`, `feasibility-scorecard`, `pd-capa`, `site-rescue-plan`, `sponsor-update`, `closeout-checklist`) | `--site`, `--study`, `--profile`, `--output`, `--force` |
+| **1. Scrub PHI Before AI** | Paste call notes or drop a file; click **Scrub All 18 HIPAA Identifiers** | Safe pasting into Claude, ChatGPT, or Copilot |
+| **2. Weekly KRI & Sponsor Brief** | Drop your Excel-exported `.csv` site tracker (or click **Load Demo Study**) | Ranked `RED`/`AMBER`/`GREEN` queue & Sponsor email |
+| **3. Regulatory Green Light (RGL)** | Drop your site RGL `.csv` sheet; pick study type & 60-day expiry window | Exact `BLOCKED` reasons & expiring credentials |
+| **4. 24-Hour Safety Screener** | Paste site emails/notes; automatically redacts PHI in flagged excerpts | Urgent `24H_URGENT_VERIFY` PV reconciliation log |
+| **5. ALCOA++ Deliverable Builder** | Pick MVR, Follow-Up Letter, CAPA, Rescue Plan, or Close-Out Checklist | Copy-ready or downloadable `.md` / Word-ready `.doc` |
 
 ---
 
-## `.mrgrc` Study Workspace Configuration
+## Why Unguided AI Fails Senior Site Managers in RWE
 
-Place `.mrgrc` in your study workspace root (resolved upward to `.git` or `~/.mrgrc`):
+| Failure Mode | Unguided General AI | With `modern-rwe-guidance` |
+| --- | --- | --- |
+| **Regulatory Hallucination** | Applies legacy `ICH E6(R2)`, `100% SDV`, IP pharmacy accountability, or retired `EU PAS Register` | Enforces **ICH E6(R3) Annex 2** (June 2026), **ICH M14**, **2025/2026 FDA Device RWE**, **EMA GVP Module VIII**, **HMA-EMA Catalogues**, and **CDISC TMF Standard V1** |
+| **PHI / Privacy Leakage** | Users paste raw patient names, MRNs, DOBs, or phone numbers into prompts | Deterministic **HIPAA 18-identifier scrubber** (`redact` / browser sandbox) + `PHI_CHECK: REDACTED` gate |
+| **Missed 24h PV Clocks** | Hospitalizations, deaths, pregnancies, or device malfunctions buried in call notes | **`pv-triage`** catches unlogged events lacking Safety Case IDs and scrubs PHI from snippets |
+| **Audit-Hostile Drafting** | Speculative MVR phrasing (*"seems fine"*), `TBD`s, missing owners/due dates | **32-rule scanner** + **`0–100` Inspection Readiness Score** + pre-verified ALCOA++ builders |
+| **Manual Tracker Math** | Hours lost calculating enrollment attainment, aged queries, and QTLs in Excel | **`kri-report`** scores `15–60+` sites in milliseconds with Sponsor Executive Summary |
 
-```json
-{
-  "studyProfile": "prospective-registry",
-  "jurisdictions": ["US-FDA", "EU-EMA"],
-  "phiGuardStrict": true,
-  "allowExperimentalGuides": false,
-  "telemetry": false
-}
+---
+
+## Safety-First RWE Operating Workflow
+
+```mermaid
+flowchart LR
+  A["1. Scrub PHI First<br/>(Browser Scrubber / redact)"] --> B["2. Catch 24h PV Signals<br/>(Safety Screener / pv-triage)"]
+  B --> C["3. Inspect Study Policy<br/>(Study Type / doctor)"]
+  C --> D["4. Run Deterministic Tools<br/>(KRI / RGL / ALCOA++ Builder)"]
+  D --> E["5. Verify 100/100 Readiness<br/>(32-Rule Inspection Audit)"]
 ```
-
-Supported `studyProfile` values: `retrospective-chart` | `prospective-registry` | `pass-safety` | `pragmatic-hybrid`. Every `retrieve` call prepends a binding policy banner enforcing profile-specific rules and spills guides exceeding `9.5 KB` to a temp Markdown file to prevent LLM context truncation.
 
 ---
 
 ## 32-Rule Compliance, PHI, PV & ALCOA++ Scanner
 
-Run `compliance-scan` (alias: `audit-scan`) to compute a `0–100` **Inspection Readiness Score (`A+`–`F`)** and emit `text`, `json`, `markdown`, or **SARIF 2.1.0**:
+All 32 deterministic rules include `keepWhen` positive detectors and `dropWhen` false-positive guards, generating a **`0–100` Inspection Readiness Score (`A+`–`F`)** in Browser, Text, JSON, Markdown, and **SARIF 2.1.0**:
 
 | Category | Rule ID | Severity | Focus |
 | --- | --- | --- | --- |
@@ -134,38 +121,43 @@ Run `compliance-scan` (alias: `audit-scan`) to compute a `0–100` **Inspection 
 
 ---
 
-## Multi-Ecosystem Installation (10 Agent Ecosystems)
+## For Technical Teams & AI Coding Agents (CLI & 10-Ecosystem Skills)
 
-Includes the primary `modern-rwe-guidance` monoskill plus 5 standalone domain packs (`rwe-site-startup-and-feasibility`, `rwe-monitoring-and-site-management`, `rwe-data-privacy-and-rbqm`, `rwe-regulatory-etmf-and-safety`, `cro-matrix-leadership-and-automation`):
+<details>
+<summary>Expand CLI commands, <code>.mrgrc</code> config, and 10-ecosystem installation instructions (Node.js &gt;= 22.0.0)</summary>
+
+### Day-1 CLI Quickstart (`examples/sample-rwe-study/`)
+
+```bash
+node skills/modern-rwe-guidance/modern-rwe.mjs doctor examples/sample-rwe-study --json
+node skills/modern-rwe-guidance/modern-rwe.mjs search "ICH M14 PASS safety 24 hour reconciliation"
+node skills/modern-rwe-guidance/modern-rwe.mjs retrieve ich-e6-r3-annex-2-rwe-dct
+node skills/modern-rwe-guidance/modern-rwe.mjs compliance-scan examples/sample-rwe-study --format markdown
+node skills/modern-rwe-guidance/modern-rwe.mjs redact examples/sample-rwe-study/correspondence --out ./tmp/redacted
+node skills/modern-rwe-guidance/modern-rwe.mjs kri-report examples/sample-rwe-study/trackers/site-portfolio-tracker.csv --format markdown
+node skills/modern-rwe-guidance/modern-rwe.mjs rgl-check examples/sample-rwe-study/regulatory/rgl-manifest.csv --as-of 2026-12-06 --format markdown
+node skills/modern-rwe-guidance/modern-rwe.mjs pv-triage examples/sample-rwe-study/correspondence --format markdown
+node skills/modern-rwe-guidance/modern-rwe.mjs scaffold mvr --site SITE-109 --study RWE-DEMO-2026-01 --output ./tmp/mvr-site-109.md
+```
+
+### Multi-Ecosystem Installation (10 Agent Ecosystems)
 
 - **Vercel Skills CLI (macOS/Linux):** `npx skills add https://github.com/smithdak/modern-rwe-guidance`
 - **Windows PowerShell:** `npx.cmd skills add https://github.com/smithdak/modern-rwe-guidance`
-- **pnpm / Air-Gapped Offline Cache:** `pnpx skills add ...` or `npx --offline modern-rwe-guidance --help`
-- **Built-In Multi-Agent Installer:**
-  ```bash
-  node skills/modern-rwe-guidance/modern-rwe.mjs install --all --agent all -g
-  # Supported --agent targets: agents | antigravity | claude | cursor | codex | copilot | gemini | all
-  ```
-- **Direct Air-Gapped Execution (Zero Install Required):**
-  ```bash
-  node <installed-skill-dir>/modern-rwe.mjs doctor . --json
-  ```
-- **Ecosystem Plugin Manifests Included:**
-  - Claude Code (`.claude-plugin/{plugin,marketplace}.json`)
-  - Cursor (`.cursor-plugin/plugin.json`)
-  - OpenAI Codex (`.codex-plugin/plugin.json`)
-  - GitHub Copilot CLI (`.github/plugin/plugin.json`)
-  - Google Antigravity (`.agents/plugins/marketplace.json`)
-  - Gemini CLI (`gemini-extension.json` + `policies/modern-rwe-guidance.toml`)
-  - Grok Build CLI (`.grok-plugin/marketplace.json`)
-  - Kimi Code (`kimi.plugin.json`)
-  - Pi & VS Code (`package.json` `pi.skills` & `contributes.chatSkills`, root `plugin.json`)
+- **pnpm / Air-Gapped Cache:** `pnpx skills add ...` or `npx --offline modern-rwe-guidance --help`
+- **Built-In Multi-Agent Installer:** `node skills/modern-rwe-guidance/modern-rwe.mjs install --all --agent all -g`
+- **Ecosystem Manifests Included:** Claude Code, Cursor, OpenAI Codex, GitHub Copilot CLI, Google Antigravity, Gemini CLI, Grok Build CLI, Kimi Code, Pi, and VS Code.
+
+</details>
 
 ---
 
-## Strict Scope Boundary & License
+## Documentation, Governance & Hygiene
 
-- **In Scope:** RWE/NIS/PASS/Registry/Pragmatic-hybrid site operations, feasibility, SSU, IRB/ethics & privacy pathways, risk-based monitoring, ALCOA++, Essential Records / CDISC TMF V1, PD/CAPA, 24h PV/safety reconciliation, RBQM/KRIs/QTLs, CRO matrix leadership, and human-in-the-loop AI ops.
-- **Strictly Prohibited:** Clinical patient diagnosis/treatment advice, fabricating/backdating ALCOA++ records, bypassing IRB/HIPAA/GDPR/SOP governance, transmitting unredacted PHI to external LLMs, biostatistical causal-inference modeling, or Phase I FIH drug dosing.
+- **[GETTING_STARTED_NO_CODE.md](GETTING_STARTED_NO_CODE.md)** — Non-technical Senior Site Manager quickstart
+- **[PRODUCT.md](PRODUCT.md)** & **[DESIGN.md](DESIGN.md)** — Product definition & Principal UX Design System
+- **[ARCHITECTURE.md](ARCHITECTURE.md)** — Systems engineering, RAG, and zero-dep build architecture
+- **[CONTRIBUTING.md](CONTRIBUTING.md)**, **[GOVERNANCE.md](GOVERNANCE.md)**, **[SUPPORT.md](SUPPORT.md)**, **[SECURITY.md](SECURITY.md)**, **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)**, **[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)**
+- **Strict Scope Boundary:** In scope: RWE/NIS/PASS/Registry/Pragmatic-hybrid site operations, RBQM, CDISC TMF V1, HIPAA/GDPR, ALCOA++, and safe human-in-the-loop AI ops. **Prohibited:** clinical medical diagnosis/treatment advice, altering/backdating ALCOA++ records, bypassing IRB/ethics/privacy governance, or transmitting unredacted PHI.
 
 Licensed under the [Apache License 2.0](LICENSE).

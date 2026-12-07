@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: "ci-${{ github.ref }}"
+  cancel-in-progress: true
+
 jobs:
   verify:
     name: Preflight (${{ matrix.os }}, Node ${{ matrix.node-version }})
@@ -45,7 +49,9 @@ jobs:
         shell: bash
         run: |
           SARIF_OUT="${RUNNER_TEMP:-/tmp}/modern-rwe-self.sarif"
-          node skills/modern-rwe-guidance/modern-rwe.mjs compliance-scan guides skills-src templates src README.md AGENTS.md --format sarif --output "$SARIF_OUT"
+          node skills/modern-rwe-guidance/modern-rwe.mjs compliance-scan \
+            guides skills-src templates src README.md AGENTS.md ARCHITECTURE.md PRODUCT.md DESIGN.md GOVERNANCE.md SUPPORT.md GETTING_STARTED_NO_CODE.md \
+            --format sarif --output "$SARIF_OUT"
           SARIF_OUT="$SARIF_OUT" node -e '
             const fs = require("node:fs");
             const report = JSON.parse(fs.readFileSync(process.env.SARIF_OUT, "utf8"));

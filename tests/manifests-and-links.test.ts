@@ -48,6 +48,26 @@ test("all 12 ecosystem manifests exist, parse as valid JSON, and align on versio
     true,
   );
   assert.equal(existsSync(path.join(repoRoot, "action.yml")), true);
+
+  for (const goldFile of [
+    "PRODUCT.md",
+    "DESIGN.md",
+    "GETTING_STARTED_NO_CODE.md",
+    "ARCHITECTURE.md",
+    "GOVERNANCE.md",
+    "SUPPORT.md",
+    "THIRD_PARTY_NOTICES.md",
+    ".github/CODEOWNERS",
+    ".github/dependabot.yml",
+    ".github/workflows/pages.yml",
+    ".github/workflows/security-hygiene.yml",
+  ]) {
+    assert.equal(
+      existsSync(path.join(repoRoot, goldFile)),
+      true,
+      `Missing GitHub gold-standard artifact: ${goldFile}`,
+    );
+  }
 });
 
 test("all standalone skill packs and reference markdown links resolve", () => {

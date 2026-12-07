@@ -55,6 +55,13 @@ function isRuleOrGuideDocMeta(ctx: ScanContext): boolean {
   return (
     lower.endsWith("readme.md") ||
     lower.endsWith("agents.md") ||
+    lower.endsWith("architecture.md") ||
+    lower.endsWith("product.md") ||
+    lower.endsWith("design.md") ||
+    lower.endsWith("governance.md") ||
+    lower.endsWith("support.md") ||
+    lower.endsWith("third_party_notices.md") ||
+    lower.endsWith("getting_started_no_code.md") ||
     lower.endsWith("roadmap.md") ||
     lower.endsWith("changelog.md") ||
     lower.includes("/skills-src/") ||

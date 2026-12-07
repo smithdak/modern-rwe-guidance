@@ -1,0 +1,46 @@
+name: Security, Neutrality & SARIF Hygiene
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  schedule:
+    - cron: "0 7 * * 1"
+
+permissions:
+  contents: read
+  security-events: write
+
+concurrency:
+  group: "security-hygiene-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run full preflight & neutrality verification
+        run: npm run preflight
+
+      - name: Generate self-repo SARIF compliance report
+        run: |
+          node skills/modern-rwe-guidance/compliance-scan.mjs \
+            guides skills-src templates src README.md AGENTS.md ARCHITECTURE.md PRODUCT.md DESIGN.md GOVERNANCE.md SUPPORT.md GETTING_STARTED_NO_CODE.md \
+            --format sarif \
+            --output "${RUNNER_TEMP:-/tmp}/modern-rwe-self.sarif" \
+            --fail-on-findings
+
+      - name: Upload SARIF to GitHub Security (best-effort)
+        uses: github/codeql-action/upload-sarif@v3
+        continue-on-error: true
+        with:
+          sarif_file: ${{ runner.temp }}/modern-rwe-self.sarif
