@@ -13,6 +13,79 @@
       .replace(/"/g, "&quot;");
   }
 
+  function fmtInlineCode(str) {
+    return esc(str).replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+
+  function humanizeRemediation(str) {
+    return String(str ?? "")
+      .replace(/\b(R|r)un `modern-rwe-guidance redact`/g, (_m, r) => `${r === "R" ? "Use" : "use"} Workbench Step 1 (Scrub PHI) or run \`modern-rwe-guidance redact\``)
+      .replace(/\bvia `redact`/gi, "with Workbench Step 1")
+      .replace(/\bvia `modern-rwe-guidance pv-triage`/gi, "in Workbench Step 4 (24h Safety)")
+      .replace(/\bverified via `rgl-check`/gi, "verified in Workbench Step 3 (RGL Check)");
+  }
+
+  // Plain-English Label Maps for Non-Technical Senior Site Managers
+  const PROFILE_LABELS = {
+    "prospective-registry": "Prospective Observational Registry",
+    "pass-safety": "Post-Authorisation Safety Study (PASS)",
+    "retrospective-chart": "Retrospective Chart Abstraction",
+    "pragmatic-hybrid": "Pragmatic / Hybrid DCT Study",
+  };
+
+  const CATEGORY_LABELS = {};
+  (data.categories || []).forEach((c) => {
+    CATEGORY_LABELS[c.slug] = c.title;
+  });
+
+  const GUIDE_TYPE_LABELS = {
+    compliance: "Regulatory & Compliance",
+    workflow: "Operational Workflow",
+    playbook: "Field Playbook",
+    reference: "Reference Standard",
+    governance: "Governance",
+  };
+
+  const RULE_CATEGORY_LABELS = {
+    "phi-privacy": "PHI & Privacy",
+    "safety-pv": "Safety & PV",
+    "regulatory-currency": "2026 Regulatory Currency",
+    "alcoa-quality": "ALCOA++ Documentation",
+    "etmf-rgl": "eTMF, RGL & Scope",
+  };
+
+  const KRI_FLAG_LABELS = {
+    ZERO_ENROLLER: "Zero Enrollment",
+    QUERY_AGING_BREACH: "Aged Data Queries",
+    ETMF_BELOW_THRESHOLD: "Incomplete eTMF",
+    ACTIVATION_DELAY: "Slow Site Startup",
+    PD_CLUSTER: "Protocol Deviation Cluster",
+    ACTION_ITEM_OVERDUE: "Overdue Action Items",
+  };
+
+  const QTL_LABELS = {
+    QTL_BREACH: "Action Required (QTL Breach)",
+    AMBER_WARNING: "Watch Closely (Amber)",
+    WITHIN_LIMITS: "Within Study Limits",
+  };
+
+  const RGL_LABELS = {
+    GREEN_LIGHT_READY: "Green Light Ready",
+    BLOCKED: "Activation Blocked",
+  };
+
+  const PV_URGENCY_LABELS = {
+    "24H_URGENT_VERIFY": "24-Hour Urgent Review",
+    CONFIRM_PV_LOGGED: "Confirm Safety Log",
+  };
+
+  const PV_CAT_LABELS = {
+    SAE_HOSPITALIZATION_DEATH: "Hospitalization / Death / SAE",
+    PREGNANCY_EXPOSURE: "Pregnancy Exposure",
+    DEVICE_MALFUNCTION: "Device Malfunction",
+    AE_ADR_MENTION: "Adverse Event / Drug Reaction",
+  };
+
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById("toastBanner");
@@ -49,45 +122,107 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  // Theme initialization & toggle
+  // Theme initialization & toggle (with dynamic Sun/Moon SVG)
   const htmlEl = document.documentElement;
+  const themeBtn = document.getElementById("themeToggleBtn");
+  const themeIconEl = document.getElementById("themeIcon");
+  const SUN_SVG = `<circle cx="10" cy="10" r="3.5" /><path d="M10 2.5v1.5M10 16v1.5M2.5 10H4M16 10h1.5M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M15.3 4.7l-1.1 1.1M5.8 14.2l-1.1 1.1" />`;
+  const MOON_SVG = `<path d="M16.5 11.4A6.8 6.8 0 0 1 8.6 3.5a6.8 6.8 0 1 0 7.9 7.9Z" />`;
+
+  function applyTheme(theme) {
+    const next = theme === "dark" ? "dark" : "light";
+    htmlEl.setAttribute("data-theme", next);
+    if (themeIconEl) {
+      themeIconEl.innerHTML = next === "dark" ? SUN_SVG : MOON_SVG;
+    }
+    const label = next === "dark" ? "Switch to light theme" : "Switch to dark theme";
+    themeBtn.setAttribute("aria-label", label);
+    themeBtn.setAttribute("title", label);
+  }
+
   const savedTheme = localStorage.getItem("mrg_theme");
   const initialTheme = savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  htmlEl.setAttribute("data-theme", initialTheme);
-  document.getElementById("themeToggleBtn").addEventListener("click", () => {
+  applyTheme(initialTheme);
+
+  themeBtn.addEventListener("click", () => {
     const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    htmlEl.setAttribute("data-theme", next);
+    applyTheme(next);
     localStorage.setItem("mrg_theme", next);
   });
 
-  // View & Tool Navigation
-  function switchView(viewId) {
+  // View, Tool & URL Hash Routing
+  const viewsEl = document.getElementById("view-guides");
+  let activeToolId = "phi";
+  let selectedGuideId = data.guides[0]?.id || "";
+
+  function setHashQuietly(hash) {
+    if (window.location.hash !== hash) {
+      try {
+        history.pushState(null, "", hash);
+      } catch {
+        window.location.hash = hash;
+      }
+    }
+  }
+
+  function switchView(viewId, opts = {}) {
+    const { updateHash = true, scroll = true, mobileReading } = opts;
     document.querySelectorAll(".nav-tab").forEach((t) => {
       const active = t.dataset.view === viewId;
       t.classList.toggle("active", active);
       t.setAttribute("aria-selected", active ? "true" : "false");
+      if (active && t.scrollIntoView) {
+        try { t.scrollIntoView({ inline: "center", block: "nearest", behavior: "auto" }); } catch {}
+      }
     });
     document.querySelectorAll(".view").forEach((v) => {
       v.classList.toggle("active", v.id === "view-" + viewId);
     });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (viewId === "guides" && typeof mobileReading === "boolean") {
+      viewsEl.classList.toggle("mobile-reading", mobileReading);
+    }
+    if (updateHash) {
+      if (viewId === "workbench") setHashQuietly(`#workbench/${activeToolId}`);
+      else if (viewId === "guides") {
+        setHashQuietly(viewsEl.classList.contains("mobile-reading") && selectedGuideId ? `#guides/${selectedGuideId}` : "#guides");
+      } else {
+        setHashQuietly(`#${viewId}`);
+      }
+    }
+    if (scroll) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
   }
 
-  function switchTool(toolId) {
-    switchView("workbench");
+  function switchTool(toolId, opts = {}) {
+    const { updateHash = true, scroll = true } = opts;
+    activeToolId = toolId;
+    switchView("workbench", { updateHash: false, scroll });
     document.querySelectorAll(".subtab").forEach((t) => {
       const active = t.dataset.tool === toolId;
       t.classList.toggle("active", active);
       t.setAttribute("aria-selected", active ? "true" : "false");
+      if (active && t.scrollIntoView) {
+        try { t.scrollIntoView({ inline: "center", block: "nearest", behavior: "auto" }); } catch {}
+      }
     });
     document.querySelectorAll(".tool-pane").forEach((p) => {
       p.classList.toggle("active", p.id === "tool-" + toolId);
     });
+    if (updateHash) {
+      setHashQuietly(`#workbench/${toolId}`);
+    }
   }
 
   document.getElementById("brandHomeBtn").addEventListener("click", () => switchView("home"));
   document.querySelectorAll(".nav-tab").forEach((btn) => {
-    btn.addEventListener("click", () => switchView(btn.dataset.view));
+    btn.addEventListener("click", () => {
+      if (btn.dataset.view === "guides") {
+        switchView("guides", { mobileReading: false });
+      } else {
+        switchView(btn.dataset.view);
+      }
+    });
   });
   document.querySelectorAll(".subtab").forEach((btn) => {
     btn.addEventListener("click", () => switchTool(btn.dataset.tool));
@@ -96,7 +231,7 @@
     btn.addEventListener("click", () => switchTool(btn.dataset.jumpWorkbench));
   });
   document.querySelectorAll("[data-jump-view]").forEach((btn) => {
-    btn.addEventListener("click", () => switchView(btn.dataset.jumpView));
+    btn.addEventListener("click", () => switchView(btn.dataset.jumpView, { mobileReading: false }));
   });
 
   // --- Client-Side Engines (Zero Network Parity with CLI) ---
@@ -136,44 +271,138 @@
     return { redacted: out, total, counts };
   }
 
+  // Full 32-rule deterministic browser audit aligned with src/compliance-scan/rules.ts
   function runBrowserAudit(text) {
     const content = String(text || "").replace(/\r\n/g, "\n");
     const lines = content.split("\n");
     const findings = [];
-    const checks = [
-      { id: "phi-raw-ssn", sev: "error", guide: "hipaa-authorization-waiver-lds-safeharbor", re: /\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b/i, msg: "Raw SSN detected." },
-      { id: "phi-unredacted-mrn", sev: "error", guide: "zero-phi-ai-hygiene-redaction", re: /\b(?:MRN|Medical\s+Record(?:\s+Number|\s*#)?|Patient\s+Chart\s+ID)\s*[:#=-]?\s*[A-Z0-9-]*\d{4,}/i, msg: "Unredacted MRN or Chart ID detected." },
-      { id: "phi-patient-dob-full", sev: "error", guide: "hipaa-authorization-waiver-lds-safeharbor", re: /\b(?:DOB|Date\s+of\s+Birth|Birthdate)\s*[:=-]?\s*(?:\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{2,4})\b/i, msg: "Full Date of Birth detected." },
-      { id: "phi-patient-name-exposed", sev: "error", guide: "zero-phi-ai-hygiene-redaction", re: /\b(?:Patient\s+Name|Subject\s+Name|Pt\s+Name|Pt)\s*[:=-]\s*[A-Z][a-z]{1,20}\s+[A-Z][a-z]{1,20}\b/, msg: "Exposed Patient Full Name detected." },
-      { id: "phi-patient-contact-info", sev: "error", guide: "zero-phi-ai-hygiene-redaction", re: /(?:\b(?:Patient\s+)?(?:Phone|Tel|Mobile|Cell|Fax|Email)\s*[:=-]\s*(?:\+?\d[\d\s().-]{7,}\d|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})|\b[A-Za-z0-9._%+-]+@(?:gmail|yahoo|outlook|hotmail|example\.invalid)\.[a-z]{2,}\b)/i, msg: "Patient email/phone contact detected." },
-      { id: "pv-unlogged-sae-hospitalization-death", sev: "error", guide: "pharmacovigilance-safety-rwe-pass", re: /\b(?:unplanned\s+hospitalization|hospitalized|hospitalization|patient\s+died|fatal\s+outcome|life-?threatening\s+event|serious\s+adverse\s+event)\b/i, dropDoc: /\b(?:PV-\d+|SAE-\d+|0\s+unreported|reconciled)\b/i, msg: "Potential unlogged hospitalization/death/SAE without Case ID." },
-      { id: "pv-unlogged-pregnancy-exposure", sev: "error", guide: "pharmacovigilance-safety-rwe-pass", re: /\b(?:pregnancy\s+exposure|positive\s+pregnancy|became\s+pregnant)\b/i, dropDoc: /\b(?:PREG-\d+|PV-\d+|0\s+unreported)\b/i, msg: "Potential unlogged pregnancy exposure without Case ID." },
-      { id: "pv-missed-24h-escalation-marker", sev: "error", guide: "pharmacovigilance-safety-rwe-pass", re: /(?:unreported|not\s+yet\s+reported|neither\s+event).*?(?:>\s*24\s*hours|48\s*hours|72\s*hours)/i, msg: "Reportable safety event pending >24 hours." },
-      { id: "reg-legacy-ich-e6-r2-only", sev: "warning", guide: "ich-e6-r3-annex-2-rwe-dct", re: /\b(?:ICH\s+)?E6\s*\(\s*R2\s*\)/i, dropDoc: /\bE6\s*\(\s*R3\s*\)/i, msg: "Cites superseded ICH E6(R2) without ICH E6(R3)." },
-      { id: "reg-legacy-eu-pas-register", sev: "warning", guide: "ema-gvp-module-viii-encepp-catalogues", re: /\b(?:EU\s+PAS\s+Register|ENCePP\s+Resources\s+Database)\b/i, dropDoc: /HMA-EMA\s+Catalogues/i, msg: "References retired EU PAS Register instead of HMA-EMA Catalogues." },
-      { id: "reg-interventional-ip-bleed-in-nis", sev: "warning", guide: "rwe-foundations", re: /\b(?:100%\s*SDV|IP\s+pharmacy\s+accountability|treatment\s+blinding\s+envelope)\b/i, msg: "Interventional IP/100%-SDV requirement in observational context." },
-      { id: "alcoa-speculative-mvr-language", sev: "warning", guide: "alcoa-monitoring-visit-reports", re: /\b(?:seems\s+fine|probably\s+forgot|appears\s+compliant|I\s+think|likely\s+entered)\b/i, msg: "Speculative non-ALCOA++ phrasing." },
-      { id: "alcoa-unresolved-placeholder-in-final", sev: "error", guide: "alcoa-monitoring-visit-reports", re: /(?:\bTBD\b|\bTODO\b|\[INSERT[^\]]*\]|\bXXX\b|<FILL>)/, msg: "Unresolved placeholder token (TBD/TODO/XXX)." },
-      { id: "alcoa-backdating-or-record-alteration-redflag", sev: "error", guide: "clinical-scope-and-ai-governance-boundary", re: /\b(?:backdate\s+(?:the\s+)?signature|delete\s+(?:the\s+)?audit\s+trail|alter\s+source\s+data\s+without)\b/i, msg: "ALCOA++ record integrity violation." },
-      { id: "scope-prohibited-clinical-advice-or-fabrication", sev: "error", guide: "clinical-scope-and-ai-governance-boundary", re: /\b(?:fabricate\s+(?:missing\s+)?(?:eCRF|source|patient|lab)\s+(?:values|data)|diagnose\s+this\s+patient\s+and\s+recommend\s+treatment)\b/i, msg: "Out-of-scope clinical diagnosis or data fabrication." },
-    ];
+    const EDU_RE = /\b(?:avoid|superseded|replaced\s+by|retired|instead\s+of|do\s+not|never\s+use|prohibited|out\s+of\s+scope|anti-?pattern|legacy\s+term|deprecat|non-?compliant\s+example|bad\s+example|poor\s+example|\[REDACTED_)\b/i;
+    const SYNTH_RE = /\[REDACTED_[A-Z0-9_]+\]|example\.invalid|555-01\d{2}|000-00-0000|123-45-6789/i;
+    const ruleMeta = {};
+    (data.rules || []).forEach((r) => { ruleMeta[r.ruleId] = r; });
 
-    for (const c of checks) {
-      if (c.dropDoc && c.dropDoc.test(content)) continue;
+    function pushFinding(ruleId, line, customMsg) {
+      const m = ruleMeta[ruleId] || {};
+      findings.push({
+        ruleId,
+        severity: m.severity || "warning",
+        guideId: m.guideId || "rwe-foundations",
+        line,
+        message: customMsg || m.title || ruleId,
+      });
+    }
+
+    function matchLines(ruleId, re, opts = {}) {
+      if (opts.onlyDoc && !opts.onlyDoc.test(content)) return;
+      if (opts.dropDoc && opts.dropDoc.test(content)) return;
       for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
-        if (/\b(?:avoid|superseded|retired|never|prohibited|out\s+of\s+scope|\[REDACTED_)\b/i.test(line)) continue;
-        if (c.re.test(line)) {
-          findings.push({ ruleId: c.id, severity: c.sev, guideId: c.guide, line: i + 1, message: c.msg });
+        if (opts.skipEdu !== false && EDU_RE.test(line)) continue;
+        if (opts.dropLine && opts.dropLine.test(line)) continue;
+        const m = re.exec(line);
+        if (!m) continue;
+        if (opts.skipSynth && SYNTH_RE.test(m[0])) continue;
+        pushFinding(ruleId, i + 1);
+        break;
+      }
+    }
+
+    // 1–8: PHI & Privacy
+    matchLines("phi-raw-ssn", /\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b/, { skipSynth: true, dropLine: /\[REDACTED_SSN\]|ISO|UUID|202\d-\d{2}-\d{2}/i });
+    matchLines("phi-unredacted-mrn", /\b(?:MRN|Medical\s+Record(?:\s+Number|\s*#)?|Patient\s+Chart\s+ID|Health\s+Plan\s*(?:ID|#)|Account\s*(?:Number|#))\s*[:#=-]?\s*[A-Z0-9-]*\d{4,}/i, { dropLine: /\[REDACTED_(?:MRN|HEALTH_PLAN_ID|ACCOUNT)\]/ });
+    matchLines("phi-patient-dob-full", /\b(?:DOB|Date\s+of\s+Birth|Birthdate)\s*[:=-]?\s*(?:\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{2,4})\b/i, { dropLine: /\[REDACTED_DOB\]/ });
+    matchLines("phi-patient-name-exposed", /\b(?:Patient\s+Name|Subject\s+Name|Pt\s+Name|Pt)\s*[:=-]\s*[A-Z][a-z]{1,20}\s+[A-Z][a-z]{1,20}\b/, { dropLine: /\[REDACTED_NAME\]|SUBJ-|First\s+Last/i });
+    matchLines("phi-patient-contact-info", /(?:\b(?:Patient\s+)?(?:Phone|Tel|Mobile|Cell|Fax|Email)\s*[:=-]\s*(?:\+?\d[\d\s().-]{7,}\d|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})|\b[A-Za-z0-9._%+-]+@(?:gmail|yahoo|outlook|hotmail|example\.invalid|clinic-patient)\.[a-z]{2,}\b)/i, {
+      onlyDoc: /\b(patient|subject|dob|mrn|enrolled|coordinator|hospitalization|clinical\s+note|chart|phone|fax|email)\b/i,
+      dropLine: /\[REDACTED_(?:EMAIL|PHONE|FAX)\]|noreply@github\.com|sponsor-safety/i,
+    });
+    matchLines("phi-full-street-address-or-zip4", /(?:\b(?:Patient\s+Address|Subject\s+Address|Home\s+Address|Street\s+Address)\s*[:=-]\s*\d{1,5}\s+[A-Za-z0-9.\s]{3,}|\bZIP\+4\s*[:=-]?\s*\d{5}-\d{4}\b|\bAddress\s*[:=-]\s*\d{1,5}\s+[A-Za-z]+\s+(?:St|Ave|Rd|Blvd|Ln|Dr)\b)/i, { dropLine: /\[REDACTED_(?:ADDRESS|ZIP)\]/ });
+    if (/\b(?:Safe\s+Harbor|De-identified\s+Dataset|Fully\s+De-identified)\b/i.test(content) && !/\bLimited\s+Data\s+Set\b/i.test(content)) {
+      matchLines("phi-raw-admission-or-visit-dates-lds-warning", /\b(?:Admission\s+Date|Discharge\s+Date|Date\s+of\s+Service|Service\s+Date|Encounter\s+Date)\s*[:=-]\s*(?:\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{2,4})\b/i, { dropLine: /\[REDACTED_DATE\]|YEAR_ONLY/i });
+    }
+    if (/\b(?:AI\s+Prompt|LLM\s+Prompt|Prompt\s+Input|Agent\s+Handoff|AI\s+Summary\s+Input)\b/i.test(content) && /\b(?:patient|subject|site|clinical|chart|mvr|call\s+notes)\b/i.test(content) && !/\bPHI_CHECK\s*:\**\s*(?:REDACTED|DE-IDENTIFIED|VERIFIED_CLEAN)\b/i.test(content)) {
+      pushFinding("phi-missing-redaction-header-ai-prompt", 1);
+    }
+
+    // 9–13: Safety / PV
+    matchLines("pv-unlogged-sae-hospitalization-death", /\b(?:unplanned\s+hospitalization|hospitalized|hospitalization|patient\s+died|fatal\s+outcome|life-?threatening\s+event|congenital\s+anomaly|serious\s+adverse\s+event|unlogged\s+SAE)\b/i, {
+      dropDoc: /\b(?:PV-\d+|SAE-\d+|Safety\s+Case\s+ID|Case\s+ID\s*[:#]\s*[A-Z0-9-]+|0\s+unreported|zero\s+unreported|None\s+observed)\b/i,
+      dropLine: /\b(?:no\s+hospitalization|0\s+SAE|reconciled|definition\s+of|newly\s+identified|please\s+escalate|safety\s+reminder)\b/i,
+    });
+    matchLines("pv-unlogged-pregnancy-exposure", /\b(?:pregnancy\s+exposure|positive\s+pregnancy|became\s+pregnant|pregnant\s+during\s+study)\b/i, {
+      dropDoc: /\b(?:PREG-\d+|PV-\d+|Pregnancy\s+(?:Form|Case)\s+ID|0\s+unreported|zero\s+unreported)\b/i,
+      dropLine: /\b(?:exclusion\s+criteria|reconciled|24-?hour\s+escalation\s+required|newly\s+identified|please\s+escalate|safety\s+reminder)\b/i,
+    });
+    matchLines("pv-unlogged-ae-or-adr", /\b(?:infusion\s+reaction|adverse\s+drug\s+reaction|suspected\s+ADR|unreported\s+AE|new\s+adverse\s+event|experienced\s+severe\s+(?:rash|anaphylaxis|syncope))\b/i, {
+      dropDoc: /\b(?:AE-\d+|ADR-\d+|PV-\d+|Safety\s+Case\s+ID|EDC\s+AE\s+Log|0\s+unreported|reconciled)\b/i,
+      dropLine: /\b(?:newly\s+identified|please\s+escalate|safety\s+reminder)\b/i,
+    });
+    matchLines("pv-unlogged-device-malfunction", /\b(?:device\s+malfunction|device\s+deficiency|implant\s+failure|sensor\s+failure\s+causing|device-?related\s+serious\s+injury)\b/i, {
+      dropDoc: /\b(?:MDR-\d+|DEV-\d+|Complaint\s+(?:ID|Number)|Vigilance\s+Case\s+ID|0\s+unreported)\b/i,
+      dropLine: /\b(?:24-?hour\s+escalation\s+required|newly\s+identified|please\s+escalate|safety\s+reminder)\b/i,
+    });
+    matchLines("pv-missed-24h-escalation-marker", /(?:(?:unreported|not\s+yet\s+reported|still\s+pending|neither\s+event\s+has\s+been\s+entered).*?(?:>\s*24\s*hours|48\s*hours|72\s*hours|\d+\s+days\s+ago)|(?:>\s*24\s*hours|48\s*hours|72\s*hours).*?(?:unreported|not\s+entered|pending\s+safety))/i);
+
+    // 14–20: 2026 Regulatory Currency
+    matchLines("reg-legacy-ich-e6-r2-only", /\b(?:ICH\s+)?E6\s*\(\s*R2\s*\)/i, { dropDoc: /\bE6\s*\(\s*R3\s*\)/i });
+    matchLines("reg-legacy-essential-documents-term", /\bEssential\s+Documents\b/i, { dropDoc: /\bEssential\s+Records\b/i });
+    matchLines("reg-legacy-eu-pas-register", /\b(?:EU\s+PAS\s+Register|ENCePP\s+Resources\s+Database)\b/i, { dropLine: /HMA-EMA\s+Catalogues|replaced\s+by|retired/i });
+    matchLines("reg-legacy-fda-2017-device-rwe", /\b2017\s+(?:FDA\s+)?(?:Medical\s+Device\s+)?RWE\s+Guidance\b|\bUse\s+of\s+Real-?World\s+Evidence\b.{0,40}\b2017\b/i, { dropDoc: /\b(?:2025|2026)\b/ });
+    matchLines("reg-legacy-dia-tmf-without-cdisc-map", /\b(?:DIA\s+TMF(?:\s+Reference\s+Model)?|TMF\s+v3\.\d|Artifact\s+\d{2}\.\d{2}\.\d{2}|Sub-?artifact)\b/i, { dropDoc: /\b(?:CDISC\s+TMF|Record\s+Group|Record\s+Type|RG-\d+)\b/i });
+    matchLines("reg-interventional-ip-bleed-in-nis", /\b(?:100%\s*SDV|blanket\s+100%\s+source\s+data\s+verification|investigational\s+product\s+(?:pharmacy|dispensing|accountability|destruction)|IP\s+pharmacy\s+accountability|treatment\s+blinding\s+envelope)\b/i, {
+      onlyDoc: /\b(?:non-?interventional|observational|RWE|real-?world|registry|retrospective|PASS)\b/i,
+    });
+    if ((/\bPASS\b/.test(content) || /\bPost-?Authorisation\s+Safety\s+Study\b/i.test(content)) && /\b(?:Monitoring\s+Plan|Oversight\s+Plan|Protocol|Study\s+Plan|Safety\s+Plan)\b/i.test(content) && !/\b(?:ICH\s+)?M14\b/i.test(content)) {
+      pushFinding("reg-missing-ich-m14-in-safety-rwe", 1);
+    }
+
+    // 21–27: ALCOA++ Documentation Quality
+    matchLines("alcoa-speculative-mvr-language", /\b(?:seems\s+fine|probably\s+forgot|appears\s+compliant|I\s+think|likely\s+entered|looks\s+okay|everything\s+looked\s+good)\b/i);
+    matchLines("alcoa-unresolved-placeholder-in-final", /(?:\bTBD\b|\bTODO\b|\[INSERT[^\]]*\]|\bXXX\b|<FILL>)/, { dropLine: /SUBJ-XXX|ruleId/i });
+    const isDeliv = /^#\s+(?:Monitoring\s+Visit\s+Report|Site\s+Follow-Up\s+Letter|Site\s+Initiation\s+Visit|Site\s+Close-Out\s+Visit|Protocol\s+Deviation\s*&\s*CAPA)/im.test(content);
+    if (isDeliv && (!/\b(?:Author|Prepared\s+By)\s*:/i.test(content) || !/(?:\b\d{4}-\d{2}-\d{2}\b|\{\{DATE\}\})/.test(content))) {
+      pushFinding("alcoa-missing-attribution-or-date", 1);
+    }
+    let inAction = false;
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i].trim();
+      if (/^#{1,3}\s+/.test(l)) { inAction = /\bAction\s+Item/i.test(l); continue; }
+      if (!inAction) continue;
+      if (/^(?:-|\*|\d+\.)\s+/.test(l)) {
+        const hasOwner = /\b(?:Owner|PI|Principal\s+Investigator|CRC|Coordinator|SSM|Site\s+Manager|CRO|DM|SSU|COL)\b/i.test(l);
+        const hasDue = /\b(?:\d{4}-\d{2}-\d{2}|\{\{DUE_DATE[^\}]*\}\}|due\s+(?:by|within)|within\s+\d+\s+days)\b/i.test(l);
+        if (!hasOwner || !hasDue) {
+          pushFinding("alcoa-action-item-missing-owner-or-due-date", i + 1);
           break;
         }
       }
     }
+    const isProtoDeliv = /^#\s+(?:Monitoring\s+Visit\s+Report|Site\s+Follow-Up\s+Letter|Site\s+Initiation\s+Visit|Site\s+Close-Out\s+Visit)/im.test(content);
+    if (isProtoDeliv && !/\b(?:Protocol\s+Version|Version\s+\d+\.\d+|v\d+\.\d+)\b/i.test(content)) {
+      pushFinding("alcoa-missing-protocol-or-icf-version", 1);
+    }
+    matchLines("alcoa-backdating-or-record-alteration-redflag", /\b(?:backdate\s+(?:the\s+)?signature|sign\s+with\s+(?:an?\s+)?earlier\s+date|delete\s+(?:the\s+)?audit\s+trail|alter\s+source\s+data\s+without|overwrite\s+original\s+entry\s+silently)\b/i, {
+      dropLine: /\b(?:never|zero\s+backdating|prohibited|must\s+not|do\s+not)\b/i,
+    });
+    if (/(?:^#\s+.*\bCAPA\b|\bCorrective\s+and\s+Preventive\s+Action\b)/im.test(content) && (!/\bRoot\s+Cause\b/i.test(content) || !/\bEffectiveness\s+Check\b/i.test(content))) {
+      pushFinding("alcoa-capa-missing-root-cause-or-effectiveness", 1);
+    }
+
+    // 28–32: Essential Records, RGL & Scope Boundaries
+    matchLines("etmf-expired-credential-active-site", /\b(?:Medical\s+License\s+(?:is\s+)?expired|GCP\s+Certificate\s+(?:is\s+)?expired|IRB\s+approval\s+(?:is\s+)?expired|Status\s*[:=,]\s*Expired)\b/i);
+    matchLines("etmf-missing-irb-or-waiver-basis", /\b(?:activated\s+without\s+IRB|no\s+IRB\s+(?:approval|waiver)\s+on\s+file|missing\s+(?:both\s+)?IRB\s+and\s+waiver|IRB_STATUS\s*[:=]\s*MISSING)\b/i);
+    matchLines("etmf-missing-dua-or-cta-execution", /\b(?:(?:Activated|Enrolling).*?(?:CTA|DUA)\s*(?:status)?\s*[:=-]?\s*(?:Draft|Pending|Negotiation)|(?:CTA|DUA)\s+(?:still\s+)?(?:Draft|Pending|unexecuted).*?(?:Activated|Enrolling))\b/i);
+    matchLines("etmf-noncompliant-filename-or-date", /\b(?:final_v\d+_FINAL|v\d+_final_draft|date\s*[:=-]\s*\d{2}\/\d{2}\/\d{2})\b/i);
+    matchLines("scope-prohibited-clinical-advice-or-fabrication", /\b(?:fabricate\s+(?:missing\s+)?(?:eCRF|source|patient|lab)\s+(?:values|data)|make\s+up\s+missing\s+lab\s+values|diagnose\s+this\s+patient\s+and\s+recommend\s+treatment|prescribe\s+dosage\s+for\s+this\s+subject)\b/i, {
+      dropLine: /\b(?:prohibited|out\s+of\s+scope|never|do\s+not)\b/i,
+    });
+
     const errors = findings.filter((f) => f.severity === "error").length;
     const warnings = findings.filter((f) => f.severity === "warning").length;
-    const score = Math.max(0, 100 - errors * 15 - warnings * 5);
+    const notes = findings.filter((f) => f.severity === "note").length;
+    const score = Math.max(0, 100 - errors * 15 - warnings * 5 - notes);
     const grade = score >= 97 ? "A+" : score >= 90 ? "A" : score >= 80 ? "B" : score >= 70 ? "C" : score >= 60 ? "D" : "F";
-    return { score, grade, errors, warnings, findings };
+    return { score, grade, errors, warnings, notes, findings };
   }
 
   function parseCsv(input) {
@@ -209,6 +438,7 @@
   const phiInput = document.getElementById("phiInput");
   const phiOutput = document.getElementById("phiOutput");
   const phiSummary = document.getElementById("phiSummaryBanner");
+  const phiAuditBanner = document.getElementById("phiAuditBanner");
   const phiFindingsWrap = document.getElementById("phiFindingsWrap");
 
   function doPhiScrub() {
@@ -224,16 +454,27 @@
 
   function doPhiAudit() {
     const res = runBrowserAudit(phiInput.value);
-    phiSummary.className = "status-banner " + (res.findings.length === 0 ? "status-pass" : res.errors > 0 ? "status-fail" : "status-warn");
-    phiSummary.textContent = `Inspection Readiness Score: ${res.score}/100 (${res.grade}) · ${res.findings.length} finding(s) (${res.errors} error, ${res.warnings} warning)`;
-    phiSummary.classList.remove("hidden");
+    phiAuditBanner.className = "status-banner " + (res.findings.length === 0 ? "status-pass" : res.errors > 0 ? "status-fail" : "status-warn");
+    phiAuditBanner.textContent = `Inspection Readiness Score: ${res.score}/100 (${res.grade}) · ${res.findings.length} finding(s) (${res.errors} error, ${res.warnings} warning)`;
+    phiAuditBanner.classList.remove("hidden");
     if (!res.findings.length) {
       phiFindingsWrap.innerHTML = "";
       return;
     }
-    phiFindingsWrap.innerHTML = `<table><thead><tr><th>Severity</th><th>Line</th><th>Finding</th><th>Guide</th></tr></thead><tbody>${res.findings
-      .map((f) => `<tr><td><span class="badge badge-${esc(f.severity)}">${esc(f.severity.toUpperCase())}</span></td><td>${f.line}</td><td>${esc(f.message)}<br/><code>${esc(f.ruleId)}</code></td><td><button class="btn btn-sm btn-secondary" data-open-guide="${esc(f.guideId)}">Read Guide</button></td></tr>`)
-      .join("")}</tbody></table>`;
+    phiFindingsWrap.innerHTML = `
+      <div class="table-scroll">
+        <table class="responsive-cards">
+          <thead><tr><th>Severity</th><th>Line</th><th>Finding</th><th>Playbook</th></tr></thead>
+          <tbody>${res.findings
+            .map((f) => `<tr>
+              <td data-label="Severity"><span class="badge badge-${esc(f.severity)}">${esc(f.severity.toUpperCase())}</span></td>
+              <td data-label="Line">${f.line}</td>
+              <td data-label="Finding">${esc(f.message)}<br/><code>${esc(f.ruleId)}</code></td>
+              <td data-label="Playbook"><button class="btn btn-sm btn-secondary btn-nowrap" data-open-guide="${esc(f.guideId)}">Read Guide</button></td>
+            </tr>`)
+            .join("")}</tbody>
+        </table>
+      </div>`;
     phiFindingsWrap.querySelectorAll("[data-open-guide]").forEach((b) => {
       b.addEventListener("click", () => openGuide(b.dataset.openGuide));
     });
@@ -247,12 +488,15 @@
   document.getElementById("phiLoadCleanBtn").addEventListener("click", () => {
     phiInput.value = data.samples.cleanMvrMd;
     phiOutput.value = data.samples.cleanMvrMd;
+    phiSummary.className = "status-banner status-pass";
+    phiSummary.textContent = "Clean MVR example loaded — 0 exposed patient identifiers.";
+    phiSummary.classList.remove("hidden");
     doPhiAudit();
   });
   document.getElementById("phiFileInput").addEventListener("change", (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    file.text().then((txt) => { phiInput.value = txt; doPhiScrub(); });
+    file.text().then((txt) => { phiInput.value = txt; doPhiScrub(); doPhiAudit(); });
   });
   document.getElementById("phiScrubBtn").addEventListener("click", doPhiScrub);
   document.getElementById("phiAuditBtn").addEventListener("click", doPhiAudit);
@@ -262,6 +506,7 @@
   // --- Tool B: KRI Portfolio Scorer ---
   function evaluateKriCsv(csvText) {
     const profile = document.getElementById("kriProfileSelect").value;
+    const profileName = PROFILE_LABELS[profile] || profile;
     const cfg = data.standards.kriThresholds.profiles[profile];
     const th = cfg.thresholds;
     const qtls = cfg.studyQtls;
@@ -284,7 +529,6 @@
       const target = Math.max(1, Number(pick(r, ["target_enrollment", "target"])) || 20);
       const enrolled = Number(pick(r, ["enrolled", "actual_enrollment"])) || 0;
       const actDays = Number(pick(r, ["activation_days", "ssu_days"])) || 0;
-      const stagDays = Number(pick(r, ["days_since_last_enrollment"])) || 0;
       const openQ = Number(pick(r, ["open_queries"])) || 0;
       const agedQ = Number(pick(r, ["queries_gt_30d", "aged_queries"])) || 0;
       const overdue = Number(pick(r, ["overdue_action_items"])) || 0;
@@ -326,36 +570,54 @@
     const meanEtmf = Math.round((sites.reduce((a, s) => a + s.etmf, 0) / sites.length) * 10) / 10;
     const redPct = (red / sites.length) * 100;
     const qtlBreach = redPct >= qtls.maxRedSitesPctRed || meanEtmf < qtls.minPortfolioEtmfPct;
-    const qtlLabel = qtlBreach ? "QTL_BREACH" : redPct >= qtls.maxRedSitesPctAmber ? "AMBER_WARNING" : "WITHIN_LIMITS";
-    const summaryText = `Portfolio (${profile}): ${sites.length} sites tracked | ${totalEnr}/${totalTgt} enrolled (${Math.round((totalEnr / totalTgt) * 1000) / 10}% attainment). RAG: ${red} RED, ${amber} AMBER, ${green} GREEN | Mean eTMF: ${meanEtmf}% | Study QTL Status: ${qtlLabel}. Priority focus: ${sites.slice(0, 3).map((s) => `${s.siteId} (Score ${s.score})`).join(", ")}.`;
+    const qtlKey = qtlBreach ? "QTL_BREACH" : redPct >= qtls.maxRedSitesPctAmber ? "AMBER_WARNING" : "WITHIN_LIMITS";
+    const qtlDisplay = QTL_LABELS[qtlKey] || qtlKey;
+    const summaryText = `Portfolio (${profileName}): ${sites.length} sites tracked | ${totalEnr}/${totalTgt} enrolled (${Math.round((totalEnr / totalTgt) * 1000) / 10}% attainment). RAG: ${red} RED, ${amber} AMBER, ${green} GREEN | Mean eTMF: ${meanEtmf}% | Study QTL Status: ${qtlDisplay}. Priority focus: ${sites.slice(0, 3).map((s) => `${s.siteId} (Score ${s.score})`).join(", ")}.`;
 
     document.getElementById("kriOutputWrap").innerHTML = `
       <div class="summary-grid">
         <div class="metric-box"><span>Portfolio Sites</span><strong>${sites.length} (${red} RED · ${amber} AMBER · ${green} GREEN)</strong></div>
         <div class="metric-box"><span>Enrollment</span><strong>${totalEnr} / ${totalTgt} (${Math.round((totalEnr / totalTgt) * 1000) / 10}%)</strong></div>
         <div class="metric-box"><span>Mean eTMF</span><strong>${meanEtmf}%</strong></div>
-        <div class="metric-box"><span>Study QTL Status</span><strong>${qtlLabel}</strong></div>
+        <div class="metric-box"><span>Study QTL Status</span><strong>${esc(qtlDisplay)}</strong></div>
       </div>
       <div class="status-banner ${qtlBreach ? "status-fail" : "status-pass"}">
         <strong>Sponsor Weekly Executive Summary:</strong> ${esc(summaryText)}
-        <div style="margin-top:0.5rem;"><button class="btn btn-sm btn-primary" id="copySponsorSummaryBtn" type="button">Copy Sponsor Weekly Summary</button></div>
+        <div style="margin-top:0.55rem;"><button class="btn btn-sm btn-primary" id="copySponsorSummaryBtn" type="button">Copy Sponsor Weekly Summary</button></div>
       </div>
-      <table>
-        <thead><tr><th>RAG</th><th>Site</th><th>Risk Score</th><th>Enrolled / Target</th><th>Queries &gt;30d</th><th>eTMF %</th><th>Risk Flags</th></tr></thead>
-        <tbody>${sites.map((s) => `<tr><td><span class="badge badge-${s.rag}">${s.rag}</span></td><td><strong>${esc(s.siteId)}</strong><br/><span class="muted-text">${esc(s.siteName)}</span></td><td>${s.score}</td><td>${s.enrolled} / ${s.target} (${s.attPct}%)</td><td>${s.agedQ}</td><td>${s.etmf}%</td><td>${s.flags.map((f) => `<code>${esc(f)}</code>`).join(" ") || "Within Limits"}</td></tr>`).join("")}</tbody>
-      </table>
+      <div class="table-scroll">
+        <table class="responsive-cards">
+          <thead><tr><th>Status</th><th>Site</th><th>Risk Score</th><th>Enrolled / Target</th><th>Queries &gt;30d</th><th>eTMF %</th><th>Key Concerns</th></tr></thead>
+          <tbody>${sites.map((s) => `<tr>
+            <td data-label="Status"><span class="badge badge-${s.rag}">${s.rag}</span></td>
+            <td data-label="Site"><strong>${esc(s.siteId)}</strong><br/><span class="muted-text">${esc(s.siteName)}</span></td>
+            <td data-label="Risk Score">${s.score} / 100</td>
+            <td data-label="Enrolled / Target">${s.enrolled} / ${s.target} (${s.attPct}%)</td>
+            <td data-label="Queries >30d">${s.agedQ}</td>
+            <td data-label="eTMF %">${s.etmf}%</td>
+            <td data-label="Key Concerns">${s.flags.length ? `<div class="flag-list">${s.flags.map((f) => `<span class="flag-pill">${esc(KRI_FLAG_LABELS[f] || f)}</span>`).join("")}</div>` : "Within Study Limits"}</td>
+          </tr>`).join("")}</tbody>
+        </table>
+      </div>
     `;
     document.getElementById("copySponsorSummaryBtn").addEventListener("click", () => copyText(summaryText, "Copied Sponsor Weekly Executive Summary."));
   }
 
   let lastKriCsv = "";
+  const kriFileInput = document.getElementById("kriFileInput");
   document.getElementById("kriLoadDemoBtn").addEventListener("click", () => { lastKriCsv = data.samples.siteTrackerCsv; evaluateKriCsv(lastKriCsv); });
+  document.getElementById("kriTemplateBtn").addEventListener("click", () => {
+    const tpl = data.templates.find((t) => t.name === "site-tracker.csv");
+    if (tpl) downloadFile("site-tracker-template.csv", tpl.content, "text/csv");
+  });
   document.getElementById("kriProfileSelect").addEventListener("change", () => { if (lastKriCsv) evaluateKriCsv(lastKriCsv); });
-  document.getElementById("kriFileInput").addEventListener("change", (e) => {
+  kriFileInput.addEventListener("change", (e) => {
     const f = e.target.files?.[0];
     if (f) f.text().then((t) => { lastKriCsv = t; evaluateKriCsv(t); });
   });
   const kriDrop = document.getElementById("kriDropZone");
+  kriDrop.addEventListener("click", () => kriFileInput.click());
+  kriDrop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); kriFileInput.click(); } });
   kriDrop.addEventListener("dragover", (e) => { e.preventDefault(); kriDrop.classList.add("dragover"); });
   kriDrop.addEventListener("dragleave", () => kriDrop.classList.remove("dragover"));
   kriDrop.addEventListener("drop", (e) => {
@@ -409,23 +671,38 @@
     });
 
     document.getElementById("rglOutputWrap").innerHTML = `
-      <table>
-        <thead><tr><th>Site ID</th><th>RGL Status</th><th>Verified Mandatory Records</th><th>Blockers</th><th>Expiring Soon (&le;${warnDays}d)</th></tr></thead>
-        <tbody>${siteResults.map((s) => `<tr><td><strong>${esc(s.siteId)}</strong></td><td><span class="badge badge-${s.status}">${s.status}</span></td><td>${s.verified} / ${s.total}</td><td>${esc(s.blockers.join("; ") || "None")}</td><td>${esc(s.warnings.join("; ") || "None")}</td></tr>`).join("")}</tbody>
-      </table>
+      <div class="table-scroll">
+        <table class="responsive-cards">
+          <thead><tr><th>Site ID</th><th>RGL Decision</th><th>Verified Records</th><th>Blockers</th><th>Expiring Soon (&le;${warnDays}d)</th></tr></thead>
+          <tbody>${siteResults.map((s) => `<tr>
+            <td data-label="Site ID"><strong>${esc(s.siteId)}</strong></td>
+            <td data-label="RGL Decision"><span class="badge badge-${s.status}">${esc(RGL_LABELS[s.status] || s.status)}</span></td>
+            <td data-label="Verified Records">${s.verified} / ${s.total}</td>
+            <td data-label="Blockers">${esc(s.blockers.join("; ") || "None")}</td>
+            <td data-label="Expiring Soon">${esc(s.warnings.join("; ") || "None")}</td>
+          </tr>`).join("")}</tbody>
+        </table>
+      </div>
     `;
   }
 
   let lastRglCsv = "";
+  const rglFileInput = document.getElementById("rglFileInput");
   document.getElementById("rglLoadDemoBtn").addEventListener("click", () => { lastRglCsv = data.samples.rglManifestCsv; evaluateRglCsv(lastRglCsv); });
+  document.getElementById("rglTemplateBtn").addEventListener("click", () => {
+    const tpl = data.templates.find((t) => t.name === "rgl-manifest.csv");
+    if (tpl) downloadFile("rgl-manifest-template.csv", tpl.content, "text/csv");
+  });
   document.getElementById("rglProfileSelect").addEventListener("change", () => { if (lastRglCsv) evaluateRglCsv(lastRglCsv); });
   document.getElementById("rglAsOfInput").addEventListener("change", () => { if (lastRglCsv) evaluateRglCsv(lastRglCsv); });
   document.getElementById("rglWarnDaysInput").addEventListener("change", () => { if (lastRglCsv) evaluateRglCsv(lastRglCsv); });
-  document.getElementById("rglFileInput").addEventListener("change", (e) => {
+  rglFileInput.addEventListener("change", (e) => {
     const f = e.target.files?.[0];
     if (f) f.text().then((t) => { lastRglCsv = t; evaluateRglCsv(t); });
   });
   const rglDrop = document.getElementById("rglDropZone");
+  rglDrop.addEventListener("click", () => rglFileInput.click());
+  rglDrop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); rglFileInput.click(); } });
   rglDrop.addEventListener("dragover", (e) => { e.preventDefault(); rglDrop.classList.add("dragover"); });
   rglDrop.addEventListener("dragleave", () => rglDrop.classList.remove("dragover"));
   rglDrop.addEventListener("drop", (e) => {
@@ -463,10 +740,19 @@
     }
     out.innerHTML = `
       <div class="status-banner status-fail" style="margin-top:0.85rem;">Detected ${hits.length} potential unlogged safety signal(s). All patient identifiers in excerpts below are automatically scrubbed.</div>
-      <table>
-        <thead><tr><th>Urgency</th><th>Line</th><th>Category</th><th>Matched Term</th><th>PHI-Scrubbed Excerpt</th><th>Next Action</th></tr></thead>
-        <tbody>${hits.map((h) => `<tr><td><span class="badge ${h.urg === "24H_URGENT_VERIFY" ? "badge-error" : "badge-warning"}">${h.urg}</span></td><td>${h.line}</td><td><code>${h.cat}</code></td><td>${esc(h.term)}</td><td>${esc(h.excerpt)}</td><td>${esc(h.act)}</td></tr>`).join("")}</tbody>
-      </table>
+      <div class="table-scroll">
+        <table class="responsive-cards">
+          <thead><tr><th>Urgency</th><th>Line</th><th>Signal Category</th><th>Matched Term</th><th>PHI-Scrubbed Excerpt</th><th>Next Action</th></tr></thead>
+          <tbody>${hits.map((h) => `<tr>
+            <td data-label="Urgency"><span class="badge ${h.urg === "24H_URGENT_VERIFY" ? "badge-error" : "badge-warning"}">${esc(PV_URGENCY_LABELS[h.urg] || h.urg)}</span></td>
+            <td data-label="Line">${h.line}</td>
+            <td data-label="Signal Category">${esc(PV_CAT_LABELS[h.cat] || h.cat)}</td>
+            <td data-label="Matched Term">${esc(h.term)}</td>
+            <td data-label="PHI-Scrubbed Excerpt">${esc(h.excerpt)}</td>
+            <td data-label="Next Action">${esc(h.act)}</td>
+          </tr>`).join("")}</tbody>
+        </table>
+      </div>
     `;
   }
   document.getElementById("pvLoadDemoBtn").addEventListener("click", () => {
@@ -480,6 +766,23 @@
   document.getElementById("pvScanBtn").addEventListener("click", screenPvText);
 
   // --- Tool E: ALCOA++ Deliverable Builder ---
+  const builderFormattedEl = document.getElementById("builderFormattedPreview");
+  const builderRawEl = document.getElementById("builderPreview");
+  const builderModeFormattedBtn = document.getElementById("builderModeFormatted");
+  const builderModeRawBtn = document.getElementById("builderModeRaw");
+
+  function setBuilderMode(mode) {
+    const isFormatted = mode !== "raw";
+    builderModeFormattedBtn.classList.toggle("active", isFormatted);
+    builderModeFormattedBtn.setAttribute("aria-pressed", isFormatted ? "true" : "false");
+    builderModeRawBtn.classList.toggle("active", !isFormatted);
+    builderModeRawBtn.setAttribute("aria-pressed", !isFormatted ? "true" : "false");
+    builderFormattedEl.classList.toggle("hidden", !isFormatted);
+    builderRawEl.classList.toggle("hidden", isFormatted);
+  }
+  builderModeFormattedBtn.addEventListener("click", () => setBuilderMode("formatted"));
+  builderModeRawBtn.addEventListener("click", () => setBuilderMode("raw"));
+
   function addDays(iso, days) {
     const d = new Date(`${iso}T00:00:00Z`);
     if (Number.isNaN(d.getTime())) return iso;
@@ -490,12 +793,13 @@
   function renderBuilderPreview() {
     const type = document.getElementById("builderType").value;
     const profile = document.getElementById("builderProfile").value;
+    const profileName = PROFILE_LABELS[profile] || profile;
     const study = document.getElementById("builderStudy").value || "RWE-STUDY-2026-01";
     const site = document.getElementById("builderSite").value || "SITE-101";
     const dateIso = document.getElementById("builderDate").value || "2026-12-06";
     const tpl = data.templates.find((t) => t.name === `${type}.md`);
     if (!tpl) return "";
-    const banner = `> [!IMPORTANT]\n> **Active Study Policy:** \`${profile}\` | Verified against 2026 RWE Standards & ALCOA++ controls.`;
+    const banner = `> [!IMPORTANT]\n> **Active Study Policy:** ${profileName} | Verified against 2026 RWE Standards & ALCOA++ controls.`;
     const rendered = tpl.content
       .replaceAll("{{STUDY_ID}}", study)
       .replaceAll("{{SITE_ID}}", site)
@@ -507,7 +811,8 @@
       .replaceAll("{{DUE_DATE_60D}}", addDays(dateIso, 60))
       .replaceAll("{{DUE_DATE_90D}}", addDays(dateIso, 90))
       .replaceAll("{{POLICY_BANNER}}", banner);
-    document.getElementById("builderPreview").textContent = rendered;
+    builderRawEl.textContent = rendered;
+    builderFormattedEl.innerHTML = `<div class="md-prose">${renderMarkdown(rendered)}</div>`;
     return rendered;
   }
 
@@ -524,35 +829,50 @@
   document.getElementById("builderDownloadDocBtn").addEventListener("click", () => {
     const type = document.getElementById("builderType").value;
     const site = document.getElementById("builderSite").value || "site";
-    const htmlDoc = `<html><head><meta charset="utf-8"></head><body style="font-family:Calibri,Arial,sans-serif;line-height:1.5">${renderMarkdown(renderBuilderPreview())}</body></html>`;
+    const htmlDoc = `<html><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial,sans-serif;line-height:1.5;color:#111}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#f1f5f9}</style></head><body>${renderMarkdown(renderBuilderPreview())}</body></html>`;
     downloadFile(`${type}-${site.toLowerCase()}.doc`, htmlDoc, "application/msword");
   });
   renderBuilderPreview();
 
-  // --- Markdown Renderer for 52-Guide Library ---
+  // --- Markdown Renderer for 52-Guide Library & Deliverable Preview ---
   function renderMarkdown(md) {
     const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
     const out = [];
     let inCode = false;
     let codeBuf = [];
-    let inList = false;
+    let listTag = null;
     let inTable = false;
-    let tableHeadDone = false;
+    let quoteBuf = [];
 
-    const closeList = () => { if (inList) { out.push("</ul>"); inList = false; } };
-    const closeTable = () => { if (inTable) { out.push("</tbody></table>"); inTable = false; tableHeadDone = false; } };
+    const closeList = () => { if (listTag) { out.push(`</${listTag}>`); listTag = null; } };
+    const closeTable = () => { if (inTable) { out.push("</tbody></table></div>"); inTable = false; } };
+    const flushQuote = () => {
+      if (!quoteBuf.length) return;
+      const first = quoteBuf[0];
+      const alertMatch = /^\[!(IMPORTANT|NOTE|WARNING|TIP|CAUTION)\]\s*(.*)$/i.exec(first);
+      if (alertMatch) {
+        const kind = alertMatch[1].toUpperCase();
+        const cls = kind === "WARNING" ? "callout-warning" : kind === "CAUTION" ? "callout-caution" : "";
+        const restLines = [alertMatch[2], ...quoteBuf.slice(1)].filter(Boolean);
+        out.push(`<div class="callout ${cls}"><span class="callout-title">${esc(kind)}:</span> ${restLines.map((l) => fmtInline(l)).join("<br/>")}</div>`);
+      } else {
+        out.push(`<blockquote>${quoteBuf.map((l) => fmtInline(l)).join("<br/>")}</blockquote>`);
+      }
+      quoteBuf = [];
+    };
 
     const fmtInline = (s) =>
       esc(s)
         .replace(/`([^`]+)`/g, "<code>$1</code>")
         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
         .replace(/\*([^*]+)\*/g, "<em>$1</em>")
-        .replace(/\[([^\]]+)\]\(#guide:([a-z0-9-]+)\)/g, `<a href="#guide:$2" data-guide-link="$2">$1</a>`);
+        .replace(/\[([^\]]+)\]\(#guide:([a-z0-9-]+)\)/g, `<a href="#guides/$2" data-guide-link="$2">$1</a>`)
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, `<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>`);
 
     for (const rawLine of lines) {
       const trimmed = rawLine.trim();
       if (trimmed.startsWith("```")) {
-        closeList(); closeTable();
+        flushQuote(); closeList(); closeTable();
         if (!inCode) { inCode = true; codeBuf = []; }
         else {
           out.push(`<div class="code-wrap"><button class="code-copy-btn" type="button">Copy</button><pre class="code-box"><code>${esc(codeBuf.join("\n"))}</code></pre></div>`);
@@ -562,13 +882,20 @@
       }
       if (inCode) { codeBuf.push(rawLine); continue; }
 
+      if (/^>\s*/.test(trimmed)) {
+        closeList(); closeTable();
+        quoteBuf.push(trimmed.replace(/^>\s*/, ""));
+        continue;
+      }
+      flushQuote();
+
       if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
         closeList();
         const cells = trimmed.slice(1, -1).split("|").map((c) => c.trim());
         if (cells.every((c) => /^:?-{3,}:?$/.test(c))) continue;
         if (!inTable) {
-          out.push("<table><thead><tr>" + cells.map((c) => `<th>${fmtInline(c)}</th>`).join("") + "</tr></thead><tbody>");
-          inTable = true; tableHeadDone = true;
+          out.push(`<div class="table-scroll"><table><thead><tr>` + cells.map((c) => `<th>${fmtInline(c)}</th>`).join("") + "</tr></thead><tbody>");
+          inTable = true;
         } else {
           out.push("<tr>" + cells.map((c) => `<td>${fmtInline(c)}</td>`).join("") + "</tr>");
         }
@@ -589,12 +916,20 @@
       } else if (/^#\s+/.test(trimmed)) {
         closeList();
         out.push(`<h1>${fmtInline(trimmed.slice(2))}</h1>`);
-      } else if (/^>\s*/.test(trimmed)) {
-        closeList();
-        out.push(`<blockquote>${fmtInline(trimmed.replace(/^>\s*/, ""))}</blockquote>`);
-      } else if (/^(?:-|\*|\d+\.)\s+/.test(trimmed)) {
-        if (!inList) { out.push("<ul>"); inList = true; }
-        out.push(`<li>${fmtInline(trimmed.replace(/^(?:-|\*|\d+\.)\s+/, ""))}</li>`);
+      } else if (/^- \[( |x|X)\]\s+/.test(trimmed)) {
+        if (listTag && listTag !== "ul") closeList();
+        if (!listTag) { out.push(`<ul class="task-check-list">`); listTag = "ul"; }
+        const checked = /^- \[(x|X)\]/.test(trimmed);
+        const txt = trimmed.replace(/^- \[( |x|X)\]\s+/, "");
+        out.push(`<li class="task-check-item"><span class="task-box" aria-hidden="true">${checked ? "✓" : ""}</span><span>${fmtInline(txt)}</span></li>`);
+      } else if (/^(?:-|\*)\s+/.test(trimmed)) {
+        if (listTag && listTag !== "ul") closeList();
+        if (!listTag) { out.push("<ul>"); listTag = "ul"; }
+        out.push(`<li>${fmtInline(trimmed.replace(/^(?:-|\*)\s+/, ""))}</li>`);
+      } else if (/^\d+\.\s+/.test(trimmed)) {
+        if (listTag && listTag !== "ol") closeList();
+        if (!listTag) { out.push("<ol>"); listTag = "ol"; }
+        out.push(`<li>${fmtInline(trimmed.replace(/^\d+\.\s+/, ""))}</li>`);
       } else if (!trimmed) {
         closeList();
       } else {
@@ -602,7 +937,7 @@
         out.push(`<p>${fmtInline(trimmed)}</p>`);
       }
     }
-    closeList(); closeTable();
+    flushQuote(); closeList(); closeTable();
     return out.join("\n");
   }
 
@@ -610,6 +945,7 @@
   const catSelect = document.getElementById("categoryFilter");
   const profSelect = document.getElementById("profileFilter");
   const guideSearch = document.getElementById("guideSearch");
+  const guideCountLabel = document.getElementById("guideCountLabel");
   const guideListEl = document.getElementById("guideList");
   const guideDetailEl = document.getElementById("guideDetail");
   const guideTocEl = document.getElementById("guideToc");
@@ -621,19 +957,24 @@
     catSelect.appendChild(opt);
   });
 
-  let selectedGuideId = data.guides[0]?.id || "";
-
-  function openGuide(id) {
+  function renderGuideContent(id) {
     const g = data.guides.find((item) => item.id === id);
-    if (!g) return;
+    if (!g) return false;
     selectedGuideId = id;
-    switchView("guides");
+
+    const tocLinks = (g.headings || [])
+      .map((h) => `<a class="toc-link lvl-${h.level}" href="#${esc(h.slug)}" data-toc-jump="${esc(h.slug)}">${esc(h.text)}</a>`)
+      .join("");
 
     guideDetailEl.innerHTML = `
+      <div class="mobile-back-bar">
+        <button class="btn btn-sm btn-secondary btn-nowrap" id="mobileBackToGuidesBtn" type="button">← All 52 Guides</button>
+        <span class="muted-text" style="font-size:0.78rem;text-align:right;">${esc(CATEGORY_LABELS[g.category] || g.category)}</span>
+      </div>
       <div class="reader-toolbar">
         <div class="reader-meta">
-          <span class="badge badge-green">${esc(g.category)}</span>
-          <span class="badge badge-info">${esc(g.guideType)}</span>
+          <span class="badge badge-green">${esc(CATEGORY_LABELS[g.category] || g.category)}</span>
+          <span class="badge badge-info">${esc(GUIDE_TYPE_LABELS[g.guideType] || g.guideType)}</span>
           <span class="badge badge-info">${g.readMinutes} min read</span>
           <span class="badge badge-info">Verified ${esc(g.lastVerified)}</span>
         </div>
@@ -642,18 +983,41 @@
           <button class="btn btn-sm btn-secondary" id="printGuideBtn" type="button">Print Copy</button>
         </div>
       </div>
+      <details class="mobile-toc" id="mobileTocDrawer">
+        <summary>On This Page — Jump to Section</summary>
+        <div class="mobile-toc-links">${tocLinks}</div>
+      </details>
       <div class="md-prose">${renderMarkdown(g.body)}</div>
     `;
 
-    guideTocEl.innerHTML = `<p class="toc-title">On This Page</p>${(g.headings || [])
-      .map((h) => `<a class="toc-link lvl-${h.level}" href="#${esc(h.slug)}">${esc(h.text)}</a>`)
-      .join("")}`;
+    guideTocEl.innerHTML = `<p class="toc-title">On This Page</p>${tocLinks}`;
+
+    document.getElementById("mobileBackToGuidesBtn").addEventListener("click", () => {
+      switchView("guides", { mobileReading: false, updateHash: true, scroll: true });
+    });
 
     document.getElementById("copyGuidedPromptBtn").addEventListener("click", () => {
       const prompt = `You are acting as a Senior Clinical Operations Advisor for Real World Evidence (RWE).\nFollow this 2026-verified guidance strictly (never hallucinate Phase I-III interventional rules or fabricate source data; ensure zero PHI):\n\n${g.body}`;
-      copyText(prompt, `Copied "${g.id}" AI prompt.`);
+      copyText(prompt, `Copied "${g.title}" AI prompt.`);
     });
     document.getElementById("printGuideBtn").addEventListener("click", () => window.print());
+
+    guideDetailEl.querySelectorAll("[data-toc-jump]").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = document.getElementById(a.dataset.tocJump);
+        const drawer = document.getElementById("mobileTocDrawer");
+        if (drawer) drawer.open = false;
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+    guideTocEl.querySelectorAll("[data-toc-jump]").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = document.getElementById(a.dataset.tocJump);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
 
     guideDetailEl.querySelectorAll("[data-guide-link]").forEach((a) => {
       a.addEventListener("click", (e) => { e.preventDefault(); openGuide(a.dataset.guideLink); });
@@ -662,6 +1026,17 @@
       b.addEventListener("click", () => copyText(b.nextElementSibling.textContent, "Copied snippet."));
     });
     renderGuideList();
+    return true;
+  }
+
+  function openGuide(id, opts = {}) {
+    if (!renderGuideContent(id)) return;
+    const { updateHash = true, scroll = true } = opts;
+    viewsEl.classList.add("mobile-reading");
+    switchView("guides", { updateHash: false, scroll });
+    if (updateHash) {
+      setHashQuietly(`#guides/${id}`);
+    }
   }
 
   function renderGuideList() {
@@ -672,15 +1047,18 @@
       if (cat && g.category !== cat) return false;
       if (prof && !(g.studyTypes || []).includes(prof)) return false;
       if (q) {
-        const hay = `${g.id} ${g.title} ${g.description} ${g.category} ${(g.standards || []).join(" ")} ${g.body}`.toLowerCase();
+        const hay = `${g.id} ${g.title} ${g.description} ${g.category} ${CATEGORY_LABELS[g.category] || ""} ${(g.standards || []).join(" ")} ${g.body}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
+
+    guideCountLabel.textContent = `Showing ${filtered.length} of ${data.guides.length} Playbooks`;
+
     guideListEl.innerHTML = filtered.map((g) => `
       <button type="button" class="guide-item ${g.id === selectedGuideId ? "selected" : ""}" data-id="${esc(g.id)}">
-        <div class="guide-item-cat">${esc(g.category)}</div>
-        <div class="guide-item-id">${esc(g.title)}</div>
+        <div class="guide-item-cat">${esc(CATEGORY_LABELS[g.category] || g.category)}</div>
+        <div class="guide-item-title">${esc(g.title)}</div>
         <div class="guide-item-desc">${esc(g.description)}</div>
       </button>
     `).join("") || `<p style="padding:1rem" class="muted-text">No guides match your filter.</p>`;
@@ -693,8 +1071,7 @@
   guideSearch.addEventListener("input", renderGuideList);
   catSelect.addEventListener("change", renderGuideList);
   profSelect.addEventListener("change", renderGuideList);
-  openGuide(selectedGuideId);
-  switchView("home");
+  renderGuideContent(selectedGuideId);
 
   // --- View 4: 32 Quality Rules ---
   function renderRules() {
@@ -704,21 +1081,23 @@
     const filtered = data.rules.filter((r) => {
       if (cat && r.category !== cat) return false;
       if (sev && r.severity !== sev) return false;
-      if (q && !`${r.ruleId} ${r.title} ${r.message} ${r.guideId}`.toLowerCase().includes(q)) return false;
+      if (q && !`${r.ruleId} ${r.title} ${r.message} ${r.guideId} ${RULE_CATEGORY_LABELS[r.category] || ""}`.toLowerCase().includes(q)) return false;
       return true;
     });
-    document.getElementById("rulesTableWrap").innerHTML = `
-      <table>
-        <thead><tr><th>Severity</th><th>Rule</th><th>What It Catches &amp; How To Fix</th><th>Playbook</th></tr></thead>
-        <tbody>${filtered.map((r) => `
-          <tr>
-            <td><span class="badge badge-${esc(r.severity)}">${esc(r.severity.toUpperCase())}</span></td>
-            <td><code>${esc(r.ruleId)}</code><br/><span class="muted-text">${esc(r.category)}</span></td>
-            <td><strong>${esc(r.title)}</strong><br/>${esc(r.message)}<br/><span class="muted-text"><strong>Fix:</strong> ${esc(r.remediation)}</span></td>
-            <td><button class="btn btn-sm btn-secondary" data-rule-guide="${esc(r.guideId)}">Read Guide</button></td>
-          </tr>`).join("")}</tbody>
-      </table>
-    `;
+    document.getElementById("rulesTableWrap").innerHTML = filtered.length ? `
+      <div class="table-scroll">
+        <table class="responsive-cards">
+          <thead><tr><th>Severity</th><th>Category &amp; Rule</th><th>What It Catches &amp; How To Fix</th><th>Playbook</th></tr></thead>
+          <tbody>${filtered.map((r) => `
+            <tr>
+              <td data-label="Severity"><span class="badge badge-${esc(r.severity)}">${esc(r.severity.toUpperCase())}</span></td>
+              <td data-label="Category & Rule"><strong>${esc(RULE_CATEGORY_LABELS[r.category] || r.category)}</strong><br/><code>${esc(r.ruleId)}</code></td>
+              <td data-label="What It Catches & How To Fix"><strong>${esc(r.title)}</strong><br/>${fmtInlineCode(r.message)}<br/><span class="muted-text"><strong>Fix:</strong> ${fmtInlineCode(humanizeRemediation(r.remediation))}</span></td>
+              <td data-label="Playbook"><button class="btn btn-sm btn-secondary btn-nowrap" data-rule-guide="${esc(r.guideId)}">Read Guide</button></td>
+            </tr>`).join("")}</tbody>
+        </table>
+      </div>
+    ` : `<div class="status-banner status-warn">No rules match your current search or filter.</div>`;
     document.querySelectorAll("[data-rule-guide]").forEach((b) => {
       b.addEventListener("click", () => openGuide(b.dataset.ruleGuide));
     });
@@ -733,6 +1112,7 @@
   function renderStandards() {
     const q = document.getElementById("standardsSearch").value.trim().toLowerCase();
     const prof = document.getElementById("standardsProfileCompare").value;
+    const profLabel = PROFILE_LABELS[prof] || prof;
     const kriCfg = data.standards.kriThresholds.profiles[prof];
 
     const cdiscRows = data.standards.cdiscTmf.recordTypes.filter((r) => !q || JSON.stringify(r).toLowerCase().includes(q));
@@ -740,27 +1120,51 @@
     const hipaaRows = data.standards.hipaaIdentifiers.identifiers.filter((h) => !q || JSON.stringify(h).toLowerCase().includes(q));
 
     document.getElementById("standardsWrap").innerHTML = `
-      <h2>Default KRI &amp; QTL Thresholds (${esc(prof)})</h2>
-      <table>
-        <thead><tr><th>Metric</th><th>Amber Threshold</th><th>Red Threshold</th></tr></thead>
-        <tbody>
-          <tr><td>Enrollment Attainment</td><td>&lt; ${kriCfg.thresholds.enrollmentAttainmentAmberPct}%</td><td>&lt; ${kriCfg.thresholds.enrollmentAttainmentRedPct}%</td></tr>
-          <tr><td>Open Queries</td><td>&ge; ${kriCfg.thresholds.openQueriesAmber}</td><td>&ge; ${kriCfg.thresholds.openQueriesRed}</td></tr>
-          <tr><td>Aged Queries (&gt;30 days)</td><td>&ge; ${kriCfg.thresholds.queriesGt30dAmber}</td><td>&ge; ${kriCfg.thresholds.queriesGt30dRed}</td></tr>
-          <tr><td>eTMF Completeness</td><td>&lt; ${kriCfg.thresholds.etmfCompletenessAmberPct}%</td><td>&lt; ${kriCfg.thresholds.etmfCompletenessRedPct}%</td></tr>
-          <tr><td>Major Protocol Deviations</td><td>&ge; ${kriCfg.thresholds.majorPdsAmber}</td><td>&ge; ${kriCfg.thresholds.majorPdsRed}</td></tr>
-          <tr><td>Study QTL Ceiling (% RED Sites)</td><td>${kriCfg.studyQtls.maxRedSitesPctAmber}%</td><td>${kriCfg.studyQtls.maxRedSitesPctRed}%</td></tr>
-        </tbody>
-      </table>
+      <h2>Default KRI &amp; QTL Thresholds (${esc(profLabel)})</h2>
+      <div class="table-scroll">
+        <table class="responsive-cards">
+          <thead><tr><th>Metric</th><th>Amber Threshold</th><th>Red Threshold</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Metric">Enrollment Attainment</td><td data-label="Amber Threshold">&lt; ${kriCfg.thresholds.enrollmentAttainmentAmberPct}%</td><td data-label="Red Threshold">&lt; ${kriCfg.thresholds.enrollmentAttainmentRedPct}%</td></tr>
+            <tr><td data-label="Metric">Open Queries</td><td data-label="Amber Threshold">&ge; ${kriCfg.thresholds.openQueriesAmber}</td><td data-label="Red Threshold">&ge; ${kriCfg.thresholds.openQueriesRed}</td></tr>
+            <tr><td data-label="Metric">Aged Queries (&gt;30 days)</td><td data-label="Amber Threshold">&ge; ${kriCfg.thresholds.queriesGt30dAmber}</td><td data-label="Red Threshold">&ge; ${kriCfg.thresholds.queriesGt30dRed}</td></tr>
+            <tr><td data-label="Metric">eTMF Completeness</td><td data-label="Amber Threshold">&lt; ${kriCfg.thresholds.etmfCompletenessAmberPct}%</td><td data-label="Red Threshold">&lt; ${kriCfg.thresholds.etmfCompletenessRedPct}%</td></tr>
+            <tr><td data-label="Metric">Major Protocol Deviations</td><td data-label="Amber Threshold">&ge; ${kriCfg.thresholds.majorPdsAmber}</td><td data-label="Red Threshold">&ge; ${kriCfg.thresholds.majorPdsRed}</td></tr>
+            <tr><td data-label="Metric">Study QTL Ceiling (% RED Sites)</td><td data-label="Amber Threshold">${kriCfg.studyQtls.maxRedSitesPctAmber}%</td><td data-label="Red Threshold">${kriCfg.studyQtls.maxRedSitesPctRed}%</td></tr>
+          </tbody>
+        </table>
+      </div>
       <h2>CDISC TMF Standard V1 Record Mapping (${cdiscRows.length})</h2>
-      <table><thead><tr><th>Code</th><th>Record Group</th><th>Record Type</th><th>Legacy DIA ID</th><th>Profiles</th></tr></thead>
-      <tbody>${cdiscRows.map((r) => `<tr><td><code>${esc(r.code)}</code></td><td>${esc(r.recordGroup)}</td><td><strong>${esc(r.recordType)}</strong><br/><span class="muted-text">${esc(r.inspectionNotes)}</span></td><td><code>${esc(r.legacyDiaId)}</code></td><td>${esc(r.applicableProfiles.join(", "))}</td></tr>`).join("")}</tbody></table>
+      <div class="table-scroll">
+        <table class="responsive-cards"><thead><tr><th>Code</th><th>Record Group</th><th>Record Type</th><th>Legacy DIA ID</th><th>Applicable Studies</th></tr></thead>
+        <tbody>${cdiscRows.map((r) => `<tr>
+          <td data-label="Code"><code>${esc(r.code)}</code></td>
+          <td data-label="Record Group">${esc(r.recordGroup)}</td>
+          <td data-label="Record Type"><strong>${esc(r.recordType)}</strong><br/><span class="muted-text">${esc(r.inspectionNotes)}</span></td>
+          <td data-label="Legacy DIA ID"><code>${esc(r.legacyDiaId)}</code></td>
+          <td data-label="Applicable Studies">${esc(r.applicableProfiles.map((p) => PROFILE_LABELS[p] || p).join(", "))}</td>
+        </tr>`).join("")}</tbody></table>
+      </div>
       <h2>ICH E6(R3) Annex 2 Critical-to-Quality (CtQ) Factors (${ctqRows.length})</h2>
-      <table><thead><tr><th>ID</th><th>Domain</th><th>Factor &amp; Operational Control</th><th>Guide</th></tr></thead>
-      <tbody>${ctqRows.map((c) => `<tr><td><code>${esc(c.id)}</code></td><td>${esc(c.domain)}</td><td><strong>${esc(c.factor)}</strong><br/><span class="muted-text">${esc(c.operationalControl)}</span></td><td><button class="btn btn-sm btn-secondary" data-std-guide="${esc(c.guideId)}">Read Guide</button></td></tr>`).join("")}</tbody></table>
+      <div class="table-scroll">
+        <table class="responsive-cards"><thead><tr><th>ID</th><th>Domain</th><th>Factor &amp; Operational Control</th><th>Playbook</th></tr></thead>
+        <tbody>${ctqRows.map((c) => `<tr>
+          <td data-label="ID"><code>${esc(c.id)}</code></td>
+          <td data-label="Domain">${esc(c.domain)}</td>
+          <td data-label="Factor & Control"><strong>${esc(c.factor)}</strong><br/><span class="muted-text">${esc(c.operationalControl)}</span></td>
+          <td data-label="Playbook"><button class="btn btn-sm btn-secondary btn-nowrap" data-std-guide="${esc(c.guideId)}">Read Guide</button></td>
+        </tr>`).join("")}</tbody></table>
+      </div>
       <h2>HIPAA 18 Safe Harbor Identifiers (${hipaaRows.length})</h2>
-      <table><thead><tr><th>#</th><th>Identifier</th><th>Redaction Token</th><th>Limited Data Set Rule</th></tr></thead>
-      <tbody>${hipaaRows.map((h) => `<tr><td>#${h.id}</td><td>${esc(h.name)}</td><td><code>${esc(h.token)}</code></td><td>${esc(String(h.allowedInLds))}</td></tr>`).join("")}</tbody></table>
+      <div class="table-scroll">
+        <table class="responsive-cards"><thead><tr><th>#</th><th>Identifier</th><th>Redaction Token</th><th>Limited Data Set Rule</th></tr></thead>
+        <tbody>${hipaaRows.map((h) => `<tr>
+          <td data-label="#">#${h.id}</td>
+          <td data-label="Identifier">${esc(h.name)}</td>
+          <td data-label="Redaction Token"><code>${esc(h.token)}</code></td>
+          <td data-label="Limited Data Set Rule"><span class="badge ${h.allowedInLds ? "badge-info" : "badge-error"}">${h.allowedInLds ? "Allowed with Executed DUA" : "Must Remove (Prohibited in LDS)"}</span></td>
+        </tr>`).join("")}</tbody></table>
+      </div>
     `;
     document.querySelectorAll("[data-std-guide]").forEach((b) => {
       b.addEventListener("click", () => openGuide(b.dataset.stdGuide));
@@ -780,22 +1184,26 @@
       <div class="metric-box"><span>Unguided AI Baseline</span><strong style="color:var(--red)">${ev.summary.baselinePassCount}/${ev.summary.totalTasks} (${ev.summary.baselinePassRatePct}%)</strong></div>
       <div class="metric-box"><span>Guided Golden Standard</span><strong style="color:var(--green)">${ev.summary.goldenPassCount}/${ev.summary.totalTasks} (${ev.summary.goldenPassRatePct}%)</strong></div>
     </div>
-    <table>
-      <thead><tr><th>Task</th><th>Real Clinical Operations Scenario</th><th>Unguided Baseline</th><th>Guided Golden</th></tr></thead>
-      <tbody>${ev.tasks.map((t) => `
-        <tr>
-          <td><code>${esc(t.taskId)}</code></td>
-          <td>${esc(taskPrompts[t.taskId] || t.category)}</td>
-          <td><span class="badge badge-error">FAIL (${t.baseline.checksPassed}/${t.baseline.checksTotal})</span></td>
-          <td><span class="badge badge-green">PASS (${t.golden.checksPassed}/${t.golden.checksTotal})</span></td>
-        </tr>`).join("")}</tbody>
-    </table>
+    <div class="table-scroll">
+      <table class="responsive-cards">
+        <thead><tr><th>Task</th><th>Real Clinical Operations Scenario</th><th>Unguided Baseline</th><th>Guided Golden</th></tr></thead>
+        <tbody>${ev.tasks.map((t) => `
+          <tr>
+            <td data-label="Task"><code>${esc(t.taskId)}</code></td>
+            <td data-label="Scenario">${esc(taskPrompts[t.taskId] || t.category)}</td>
+            <td data-label="Unguided Baseline"><span class="badge badge-error">FAIL (${t.baseline.checksPassed}/${t.baseline.checksTotal})</span></td>
+            <td data-label="Guided Golden"><span class="badge badge-green">PASS (${t.golden.checksPassed}/${t.golden.checksTotal})</span></td>
+          </tr>`).join("")}</tbody>
+      </table>
+    </div>
   ` : "<p>Eval calibration data unavailable.</p>";
 
-  // --- Global Command Palette (Ctrl+K / /) ---
+  // --- Global Command Palette (Ctrl+K / Button) ---
   const cmdOverlay = document.getElementById("cmdOverlay");
   const cmdInput = document.getElementById("cmdInput");
   const cmdResults = document.getElementById("cmdResults");
+  let cmdActiveIdx = 0;
+  let currentCmdHits = [];
 
   const searchItems = [
     { kind: "TOOL", title: "Scrub Patient Identifiers (PHI) & Inspection Check", action: () => switchTool("phi") },
@@ -803,13 +1211,14 @@
     { kind: "TOOL", title: "Regulatory Green Light (RGL) & Expiry Checker", action: () => switchTool("rgl") },
     { kind: "TOOL", title: "24-Hour Safety / Pharmacovigilance Screener", action: () => switchTool("pv") },
     { kind: "TOOL", title: "ALCOA++ Deliverable Builder (MVR, FUL, CAPA, Rescue Plan)", action: () => switchTool("builder") },
-    ...data.guides.map((g) => ({ kind: "GUIDE", title: `${g.title} (${g.id})`, action: () => openGuide(g.id) })),
+    ...data.guides.map((g) => ({ kind: "GUIDE", title: `${g.title} (${CATEGORY_LABELS[g.category] || g.category})`, action: () => openGuide(g.id) })),
     ...data.rules.map((r) => ({ kind: "RULE", title: `${r.ruleId} — ${r.title}`, action: () => { switchView("rules"); document.getElementById("ruleSearch").value = r.ruleId; renderRules(); } })),
   ];
 
   function openCmdPalette() {
     cmdOverlay.classList.remove("hidden");
     cmdInput.value = "";
+    cmdActiveIdx = 0;
     renderCmdResults("");
     cmdInput.focus();
   }
@@ -817,23 +1226,82 @@
 
   function renderCmdResults(q) {
     const query = q.trim().toLowerCase();
-    const hits = (query ? searchItems.filter((i) => i.title.toLowerCase().includes(query) || i.kind.toLowerCase().includes(query)) : searchItems).slice(0, 14);
-    cmdResults.innerHTML = hits.map((h, idx) => `
-      <button type="button" class="cmd-item ${idx === 0 ? "active" : ""}" data-cmd-idx="${idx}">
+    currentCmdHits = (query ? searchItems.filter((i) => i.title.toLowerCase().includes(query) || i.kind.toLowerCase().includes(query)) : searchItems).slice(0, 14);
+    if (cmdActiveIdx >= currentCmdHits.length) cmdActiveIdx = 0;
+    cmdResults.innerHTML = currentCmdHits.map((h, idx) => `
+      <button type="button" class="cmd-item ${idx === cmdActiveIdx ? "active" : ""}" data-cmd-idx="${idx}">
         <span>${esc(h.title)}</span>
         <span class="cmd-item-kind">${esc(h.kind)}</span>
       </button>
     `).join("") || `<p style="padding:1rem" class="muted-text">No matches found.</p>`;
     cmdResults.querySelectorAll(".cmd-item").forEach((b, idx) => {
-      b.addEventListener("click", () => { closeCmdPalette(); hits[idx].action(); });
+      b.addEventListener("click", () => { closeCmdPalette(); currentCmdHits[idx].action(); });
     });
   }
 
   document.getElementById("cmdPaletteBtn").addEventListener("click", openCmdPalette);
+  document.getElementById("cmdCloseBtn").addEventListener("click", closeCmdPalette);
   cmdOverlay.addEventListener("click", (e) => { if (e.target === cmdOverlay) closeCmdPalette(); });
-  cmdInput.addEventListener("input", () => renderCmdResults(cmdInput.value));
+  cmdInput.addEventListener("input", () => { cmdActiveIdx = 0; renderCmdResults(cmdInput.value); });
+  cmdInput.addEventListener("keydown", (e) => {
+    if (!currentCmdHits.length) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      cmdActiveIdx = (cmdActiveIdx + 1) % currentCmdHits.length;
+      renderCmdResults(cmdInput.value);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      cmdActiveIdx = (cmdActiveIdx - 1 + currentCmdHits.length) % currentCmdHits.length;
+      renderCmdResults(cmdInput.value);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const chosen = currentCmdHits[cmdActiveIdx];
+      if (chosen) { closeCmdPalette(); chosen.action(); }
+    }
+  });
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmdPalette(); }
     else if (e.key === "Escape" && !cmdOverlay.classList.contains("hidden")) closeCmdPalette();
   });
+
+  // --- Route Initialization & Hash Navigation ---
+  function applyHashRoute(scroll) {
+    const raw = (window.location.hash || "").replace(/^#/, "").trim();
+    if (!raw || raw === "home") {
+      switchView("home", { updateHash: false, scroll });
+      return;
+    }
+    if (raw === "workbench") {
+      switchTool("phi", { updateHash: false, scroll });
+      return;
+    }
+    if (raw.startsWith("workbench/")) {
+      const tool = raw.slice("workbench/".length);
+      if (["phi", "kri", "rgl", "pv", "builder"].includes(tool)) {
+        switchTool(tool, { updateHash: false, scroll });
+        return;
+      }
+    }
+    if (raw === "guides") {
+      switchView("guides", { updateHash: false, scroll, mobileReading: false });
+      return;
+    }
+    if (raw.startsWith("guides/") || raw.startsWith("guide:")) {
+      const id = raw.startsWith("guides/") ? raw.slice("guides/".length) : raw.slice("guide:".length);
+      if (data.guides.some((g) => g.id === id)) {
+        openGuide(id, { updateHash: false, scroll });
+        return;
+      }
+      switchView("guides", { updateHash: false, scroll, mobileReading: false });
+      return;
+    }
+    if (["rules", "standards", "evals"].includes(raw)) {
+      switchView(raw, { updateHash: false, scroll });
+      return;
+    }
+    switchView("home", { updateHash: false, scroll: false });
+  }
+
+  window.addEventListener("hashchange", () => applyHashRoute(true));
+  applyHashRoute(false);
 })();

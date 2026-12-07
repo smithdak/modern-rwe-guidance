@@ -21,8 +21,14 @@ test("docs/ workbench passes syntax check, DOM ID parity, zero-CDN check, and da
 
   assert.equal(/https?:\/\/(?:cdn\.|fonts\.googleapis|unpkg\.com|cdnjs\.)/i.test(html + css + js), false);
   assert.match(css, /\[data-theme="dark"\]/);
+  assert.match(css, /color-scheme:\s*dark/);
+  assert.match(css, /\.table-scroll/);
+  assert.match(css, /\.responsive-cards/);
+  assert.match(css, /font-size:\s*16px/);
+  assert.match(css, /mobile-reading/);
   assert.match(css, /@media print/);
   assert.match(html, /class="skip-link"/);
+  assert.match(js, /hashchange/);
 
   // Every document.getElementById("...") in docs/app.js must exist in docs/index.html or be dynamically rendered in docs/app.js
   const combinedDom = html + "\n" + js;

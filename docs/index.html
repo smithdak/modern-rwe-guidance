@@ -2,14 +2,16 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111e24" media="(prefers-color-scheme: dark)" />
   <title>Modern RWE Guidance — Zero-Code Clinical Site Management Workbench</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#mainContent">Skip to workspace</a>
 
-  <header class="topbar">
+  <header class="topbar-bar">
     <div class="topbar-inner">
       <button class="brand-btn" id="brandHomeBtn" type="button" aria-label="Go to Start Here home">
         <svg class="brand-logo" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
@@ -19,7 +21,7 @@
         </svg>
         <span class="brand-copy">
           <span class="brand-title">Modern RWE Guidance</span>
-          <span class="brand-sub">Zero-Code Clinical Site Management Workbench</span>
+          <span class="brand-sub">Zero-Code Clinical Site Management</span>
         </span>
       </button>
 
@@ -33,38 +35,46 @@
         </span>
 
         <button class="cmd-trigger" id="cmdPaletteBtn" type="button" aria-label="Search guides, tools, rules, and standards (Ctrl+K)">
-          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="9" cy="9" r="5.5" />
             <path d="m13.5 13.5 3.5 3.5" />
           </svg>
-          <span>Search anything…</span>
-          <kbd>Ctrl K</kbd>
+          <span class="cmd-trigger-text">Search anything…</span>
+          <kbd class="cmd-trigger-kbd">Ctrl K</kbd>
         </button>
 
-        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Toggle dark and light theme" title="Switch theme">
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
           <svg id="themeIcon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="10" cy="10" r="3.5" />
-            <path d="M10 2.5v1.5M10 16v1.5M2.5 10H4M16 10h1.5M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M15.3 4.7l-1.1 1.1M5.8 14.2l-1.1 1.1" />
+            <path d="M16.5 11.4A6.8 6.8 0 0 1 8.6 3.5a6.8 6.8 0 1 0 7.9 7.9Z" />
           </svg>
         </button>
       </div>
     </div>
-
-    <nav class="primary-nav" role="tablist" aria-label="Workbench Sections">
-      <button class="nav-tab active" role="tab" aria-selected="true" data-view="home">Start Here</button>
-      <button class="nav-tab" role="tab" aria-selected="false" data-view="workbench">Site Ops Workbench</button>
-      <button class="nav-tab" role="tab" aria-selected="false" data-view="guides">52-Guide Library</button>
-      <button class="nav-tab" role="tab" aria-selected="false" data-view="rules">32 Quality Rules</button>
-      <button class="nav-tab" role="tab" aria-selected="false" data-view="standards">2026 Standards &amp; KRIs</button>
-      <button class="nav-tab" role="tab" aria-selected="false" data-view="evals">Quality Proof</button>
-    </nav>
   </header>
+
+  <nav class="primary-nav" role="tablist" aria-label="Workbench Sections">
+    <div class="primary-nav-inner">
+      <button class="nav-tab active" role="tab" aria-selected="true" data-view="home">Start Here</button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="workbench">Workbench</button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="guides">52 Guides</button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="rules">32 Rules</button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="standards">2026 Standards</button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="evals">Quality Proof</button>
+    </div>
+  </nav>
 
   <main id="mainContent" class="workspace" tabindex="-1">
     <!-- VIEW 1: START HERE (NON-TECHNICAL HOME) -->
     <section id="view-home" class="view active" aria-label="Start Here">
       <div class="hero-band">
         <div class="hero-copy">
+          <span class="mobile-trust-pill">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 2.5 16 5v4.8c0 3.8-2.6 6.8-6 7.9-3.4-1.1-6-4.1-6-7.9V5l6-2.5Z" />
+              <path d="m7.3 10.2 1.8 1.8 3.6-3.7" />
+            </svg>
+            <span>100% Private · Zero Uploads · Runs Offline</span>
+          </span>
           <h1>Everything a Senior Site Manager needs in Real World Evidence—with zero code.</h1>
           <p class="lead">
             Scrub patient identifiers before using AI, turn Excel site trackers into Sponsor-ready KRI rollups, verify CDISC TMF V1 activation gates, catch missed 24-hour safety signals, and generate inspection-ready MVRs or CAPAs right inside this browser tab.
@@ -93,6 +103,9 @@
             <span>Paste call notes or upload a document to mask all 18 HIPAA identifiers and check ALCOA++ quality.</span>
           </span>
           <span class="task-cta">Open Scrubber</span>
+          <span class="task-chevron" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg>
+          </span>
         </button>
 
         <button class="task-row" type="button" data-jump-workbench="kri">
@@ -104,6 +117,9 @@
             <span>Drop your site tracker to get RED/AMBER/GREEN scores, QTL alerts, and a copy-ready weekly summary.</span>
           </span>
           <span class="task-cta">Open KRI Scorer</span>
+          <span class="task-chevron" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg>
+          </span>
         </button>
 
         <button class="task-row" type="button" data-jump-workbench="rgl">
@@ -115,6 +131,9 @@
             <span>Verify mandatory CDISC TMF Standard V1 Essential Records and flag 60-day credential expirations.</span>
           </span>
           <span class="task-cta">Open RGL Checker</span>
+          <span class="task-chevron" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg>
+          </span>
         </button>
 
         <button class="task-row" type="button" data-jump-workbench="pv">
@@ -126,6 +145,9 @@
             <span>Spot unlogged hospitalizations, deaths, SAEs, pregnancies, or device malfunctions with PHI-safe snippets.</span>
           </span>
           <span class="task-cta">Open PV Screener</span>
+          <span class="task-chevron" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg>
+          </span>
         </button>
 
         <button class="task-row" type="button" data-jump-workbench="builder">
@@ -137,6 +159,9 @@
             <span>Fill in Study ID, Site ID, and Date to download a clean Word-ready or Markdown draft that passes all 32 checks.</span>
           </span>
           <span class="task-cta">Open Builder</span>
+          <span class="task-chevron" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg>
+          </span>
         </button>
       </div>
 
@@ -144,15 +169,15 @@
         <div class="editorial-block">
           <h3>Using Playbooks with Claude, ChatGPT, or Copilot</h3>
           <ol class="step-list">
-            <li>Open the <strong>52-Guide Library</strong> and search any topic (for example, <em>ICH M14</em> or <em>zero enroller</em>).</li>
-            <li>Click <strong>Copy Guided AI Prompt</strong> at the top of the guide.</li>
+            <li>Open the <strong>52 Guides</strong> library and search any topic (for example, <em>ICH M14</em> or <em>zero enroller</em>).</li>
+            <li>Tap <strong>Copy Guided AI Prompt</strong> at the top of the guide.</li>
             <li>First scrub any notes in the <strong>Workbench</strong>, then paste both into your AI assistant.</li>
           </ol>
         </div>
         <div class="editorial-block">
           <h3>How Offline &amp; Privacy Guarantees Work</h3>
           <p>
-            No account, login, or server upload exists here. When you drag an Excel CSV or paste call notes into this page, JavaScript inside your own browser processes everything locally and discards it the moment you close the tab.
+            No account, login, or server upload exists here. When you load an Excel CSV or paste call notes into this page, your own browser processes everything locally and discards it the moment you close the tab.
           </p>
         </div>
       </div>
@@ -168,11 +193,11 @@ node skills/modern-rwe-guidance/modern-rwe.mjs kri-report examples/sample-rwe-st
     <!-- VIEW 2: INTERACTIVE ZERO-CODE WORKBENCH -->
     <section id="view-workbench" class="view" aria-label="Site Operations Workbench">
       <div class="subtabs" role="tablist" aria-label="Site Operations Tools">
-        <button class="subtab active" role="tab" aria-selected="true" data-tool="phi">1. Scrub PHI &amp; Inspection Check</button>
-        <button class="subtab" role="tab" aria-selected="false" data-tool="kri">2. Site Tracker KRI &amp; Sponsor Brief</button>
-        <button class="subtab" role="tab" aria-selected="false" data-tool="rgl">3. Regulatory Green Light (RGL)</button>
-        <button class="subtab" role="tab" aria-selected="false" data-tool="pv">4. 24-Hour Safety / PV Screener</button>
-        <button class="subtab" role="tab" aria-selected="false" data-tool="builder">5. ALCOA++ Deliverable Builder</button>
+        <button class="subtab active" role="tab" aria-selected="true" data-tool="phi">1. Scrub PHI &amp; Audit</button>
+        <button class="subtab" role="tab" aria-selected="false" data-tool="kri">2. KRI Tracker</button>
+        <button class="subtab" role="tab" aria-selected="false" data-tool="rgl">3. RGL Check</button>
+        <button class="subtab" role="tab" aria-selected="false" data-tool="pv">4. 24h Safety</button>
+        <button class="subtab" role="tab" aria-selected="false" data-tool="builder">5. Doc Builder</button>
       </div>
 
       <!-- TOOL A: PHI SCRUBBER & 32-RULE AUDIT -->
@@ -180,18 +205,18 @@ node skills/modern-rwe-guidance/modern-rwe.mjs kri-report examples/sample-rwe-st
         <div class="tool-header">
           <div>
             <h2>Scrub Patient Identifiers &amp; Run 32-Rule Inspection Check</h2>
-            <p class="muted-text">Paste clinical notes, site emails, or draft MVRs—or drop a <code>.txt</code>, <code>.md</code>, or <code>.csv</code> file. Runs 100% locally in your browser.</p>
+            <p class="muted-text">Paste clinical notes, site emails, or draft MVRs—or upload a <code>.txt</code>, <code>.md</code>, or <code>.csv</code> file. Runs 100% locally in your browser.</p>
           </div>
           <div class="tool-actions-row">
             <button class="btn btn-secondary" id="phiLoadDemoBtn" type="button">Load Demo Call Notes</button>
-            <button class="btn btn-secondary" id="phiLoadCleanBtn" type="button">Load Clean MVR Example</button>
+            <button class="btn btn-secondary" id="phiLoadCleanBtn" type="button">Load Clean MVR</button>
             <label class="btn btn-secondary file-label">Upload File<input id="phiFileInput" type="file" accept=".txt,.md,.csv,.log" hidden /></label>
           </div>
         </div>
         <div class="workbench-split">
           <div class="panel-col">
             <label class="field-label" for="phiInput">Original Text (Stays Private On Your Computer)</label>
-            <textarea id="phiInput" class="work-textarea" rows="12" placeholder="Paste site call notes, monitoring observations, or correspondence here..."></textarea>
+            <textarea id="phiInput" class="work-textarea" rows="10" placeholder="Paste site call notes, monitoring observations, or correspondence here..."></textarea>
             <div class="btn-bar">
               <button class="btn btn-primary" id="phiScrubBtn" type="button">Scrub All 18 HIPAA Identifiers</button>
               <button class="btn btn-secondary" id="phiAuditBtn" type="button">Run 32-Rule Inspection Check</button>
@@ -199,14 +224,15 @@ node skills/modern-rwe-guidance/modern-rwe.mjs kri-report examples/sample-rwe-st
           </div>
           <div class="panel-col">
             <div class="output-header">
-              <span class="field-label">Sanitized Output / Inspection Audit</span>
+              <span class="field-label">Sanitized Output &amp; Inspection Results</span>
               <div class="btn-bar-compact">
                 <button class="btn btn-secondary btn-sm" id="phiCopyBtn" type="button">Copy Clean Text for AI</button>
                 <button class="btn btn-secondary btn-sm" id="phiDownloadBtn" type="button">Download Clean .md</button>
               </div>
             </div>
             <div id="phiSummaryBanner" class="status-banner hidden"></div>
-            <textarea id="phiOutput" class="work-textarea" rows="9" readonly placeholder="Scrubbed text with safe placeholders ([REDACTED_NAME], [REDACTED_MRN], [REDACTED_DOB]) appears here..."></textarea>
+            <div id="phiAuditBanner" class="status-banner hidden"></div>
+            <textarea id="phiOutput" class="work-textarea" rows="8" readonly placeholder="Scrubbed text with safe placeholders ([REDACTED_NAME], [REDACTED_MRN], [REDACTED_DOB]) appears here..."></textarea>
             <div id="phiFindingsWrap"></div>
           </div>
         </div>
@@ -217,20 +243,24 @@ node skills/modern-rwe-guidance/modern-rwe.mjs kri-report examples/sample-rwe-st
         <div class="tool-header">
           <div>
             <h2>Site Tracker KRI &amp; Weekly Sponsor Rollup</h2>
-            <p class="muted-text">Export your study tracker from Excel as <strong>CSV (Comma delimited)</strong> and drop it below.</p>
+            <p class="muted-text">Export your study tracker from Excel as <strong>CSV (Comma delimited)</strong> and upload or drop it below.</p>
           </div>
           <div class="tool-actions-row">
-            <select id="kriProfileSelect" aria-label="Study Type">
-              <option value="prospective-registry">Prospective Observational Registry</option>
-              <option value="pass-safety">Post-Authorisation Safety Study (PASS)</option>
-              <option value="retrospective-chart">Retrospective Chart Abstraction</option>
-              <option value="pragmatic-hybrid">Pragmatic / Hybrid DCT Study</option>
-            </select>
-            <button class="btn btn-secondary" id="kriLoadDemoBtn" type="button">Load 8-Site Demo Study</button>
+            <label class="field-group">
+              <span class="field-label">Study Type</span>
+              <select id="kriProfileSelect" aria-label="Study Type">
+                <option value="prospective-registry">Prospective Observational Registry</option>
+                <option value="pass-safety">Post-Authorisation Safety Study (PASS)</option>
+                <option value="retrospective-chart">Retrospective Chart Abstraction</option>
+                <option value="pragmatic-hybrid">Pragmatic / Hybrid DCT Study</option>
+              </select>
+            </label>
+            <button class="btn btn-secondary" id="kriLoadDemoBtn" type="button">Load 8-Site Demo</button>
+            <button class="btn btn-secondary" id="kriTemplateBtn" type="button">Blank CSV Template</button>
             <label class="btn btn-primary file-label">Upload Excel CSV<input id="kriFileInput" type="file" accept=".csv" hidden /></label>
           </div>
         </div>
-        <div id="kriDropZone" class="drop-zone">Drop your <code>.csv</code> site tracker here, or click <strong>Upload Excel CSV</strong> / <strong>Load 8-Site Demo Study</strong>.</div>
+        <div id="kriDropZone" class="drop-zone" role="button" tabindex="0" aria-label="Upload or drop Excel CSV site tracker">Tap to choose or drop your <code>.csv</code> site tracker here—or try <strong>Load 8-Site Demo</strong>.</div>
         <div id="kriOutputWrap"></div>
       </div>
 
@@ -239,22 +269,32 @@ node skills/modern-rwe-guidance/modern-rwe.mjs kri-report examples/sample-rwe-st
         <div class="tool-header">
           <div>
             <h2>Regulatory Green Light (RGL) &amp; Credential Expiry Auditor</h2>
-            <p class="muted-text">Verifies mandatory CDISC TMF Standard V1 Essential Records, signatures, protocol version alignment, and upcoming expirations.</p>
+            <p class="muted-text">Checks mandatory CDISC TMF Standard V1 Essential Records, signatures, protocol version alignment, and upcoming expirations.</p>
           </div>
           <div class="tool-actions-row">
-            <select id="rglProfileSelect" aria-label="Study Type">
-              <option value="prospective-registry">Prospective Observational Registry</option>
-              <option value="pass-safety">Post-Authorisation Safety Study (PASS)</option>
-              <option value="retrospective-chart">Retrospective Chart Abstraction</option>
-              <option value="pragmatic-hybrid">Pragmatic / Hybrid DCT Study</option>
-            </select>
-            <input id="rglAsOfInput" type="date" value="2026-12-06" aria-label="Audit As-Of Date" />
-            <input id="rglWarnDaysInput" type="number" value="60" min="1" max="365" style="width:92px" title="Expiry Warning Days" aria-label="Expiry Warning Days" />
-            <button class="btn btn-secondary" id="rglLoadDemoBtn" type="button">Load 4-Site Demo Manifest</button>
+            <label class="field-group">
+              <span class="field-label">Study Type</span>
+              <select id="rglProfileSelect" aria-label="Study Type">
+                <option value="prospective-registry">Prospective Observational Registry</option>
+                <option value="pass-safety">Post-Authorisation Safety Study (PASS)</option>
+                <option value="retrospective-chart">Retrospective Chart Abstraction</option>
+                <option value="pragmatic-hybrid">Pragmatic / Hybrid DCT Study</option>
+              </select>
+            </label>
+            <label class="field-group">
+              <span class="field-label">Check As Of</span>
+              <input id="rglAsOfInput" type="date" value="2026-12-06" aria-label="Audit As-Of Date" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">Warn Within (Days)</span>
+              <input id="rglWarnDaysInput" type="number" value="60" min="1" max="365" aria-label="Expiry Warning Days" />
+            </label>
+            <button class="btn btn-secondary" id="rglLoadDemoBtn" type="button">Load 4-Site Demo</button>
+            <button class="btn btn-secondary" id="rglTemplateBtn" type="button">Blank CSV Template</button>
             <label class="btn btn-primary file-label">Upload RGL CSV<input id="rglFileInput" type="file" accept=".csv" hidden /></label>
           </div>
         </div>
-        <div id="rglDropZone" class="drop-zone">Drop your <code>rgl-manifest.csv</code> here, or click <strong>Load 4-Site Demo Manifest</strong>.</div>
+        <div id="rglDropZone" class="drop-zone" role="button" tabindex="0" aria-label="Upload or drop RGL manifest CSV">Tap to choose or drop your <code>rgl-manifest.csv</code> here—or try <strong>Load 4-Site Demo</strong>.</div>
         <div id="rglOutputWrap"></div>
       </div>
 
@@ -282,7 +322,7 @@ node skills/modern-rwe-guidance/modern-rwe.mjs kri-report examples/sample-rwe-st
         <div class="tool-header">
           <div>
             <h2>ALCOA++ Inspection-Ready Deliverable Builder</h2>
-            <p class="muted-text">Generates structured drafts pre-checked against all 32 compliance rules with automatic 7/14/30/60/90-day action-item target dates.</p>
+            <p class="muted-text">Generates formatted drafts pre-checked against all 32 compliance rules with automatic 7/14/30/60/90-day target dates.</p>
           </div>
         </div>
         <div class="builder-grid">
@@ -316,15 +356,22 @@ node skills/modern-rwe-guidance/modern-rwe.mjs kri-report examples/sample-rwe-st
             <label class="field-label" for="builderDate">Visit / Report Date</label>
             <input id="builderDate" type="date" value="2026-12-06" />
 
-            <div class="btn-bar" style="margin-top:0.85rem;">
+            <div class="btn-bar builder-actions">
               <button class="btn btn-primary" id="builderCopyBtn" type="button">Copy Draft</button>
               <button class="btn btn-secondary" id="builderDownloadDocBtn" type="button">Download Word (.doc)</button>
               <button class="btn btn-secondary" id="builderDownloadMdBtn" type="button">Download .md</button>
             </div>
           </div>
           <div class="panel-col">
-            <div class="status-banner status-pass" id="builderComplianceBadge">Pre-verified: 100/100 Readiness · 0 ALCOA++ / PHI errors</div>
-            <pre class="code-box" id="builderPreview" style="max-height:560px;overflow:auto;"></pre>
+            <div class="output-header">
+              <div class="status-banner status-pass builder-status" id="builderComplianceBadge">Pre-verified: 100/100 Readiness · 0 ALCOA++ / PHI errors</div>
+              <div class="segmented-control" role="group" aria-label="Preview format">
+                <button class="seg-btn active" id="builderModeFormatted" type="button" aria-pressed="true">Formatted Document</button>
+                <button class="seg-btn" id="builderModeRaw" type="button" aria-pressed="false">Raw Text</button>
+              </div>
+            </div>
+            <div id="builderFormattedPreview" class="builder-preview-doc"></div>
+            <pre class="code-box hidden" id="builderPreview"></pre>
           </div>
         </div>
       </div>
@@ -333,7 +380,7 @@ node skills/modern-rwe-guidance/modern-rwe.mjs kri-report examples/sample-rwe-st
     <!-- VIEW 3: 52-GUIDE PLAYBOOK LIBRARY -->
     <section id="view-guides" class="view" aria-label="52-Guide Playbook Library">
       <div class="toolbar">
-        <input type="search" id="guideSearch" placeholder="Search 52 guides (e.g., ICH M14, HIPAA waiver, CDISC TMF V1, zero enroller, ALCOA MVR)..." aria-label="Search guides" />
+        <input type="search" id="guideSearch" placeholder="Search 52 guides (e.g., ICH M14, HIPAA waiver, CDISC TMF V1, zero enroller)..." aria-label="Search guides" />
         <select id="categoryFilter" aria-label="Filter by category"><option value="">All 11 Categories (52)</option></select>
         <select id="profileFilter" aria-label="Filter by study type">
           <option value="">All Study Types</option>
@@ -343,6 +390,7 @@ node skills/modern-rwe-guidance/modern-rwe.mjs kri-report examples/sample-rwe-st
           <option value="pragmatic-hybrid">Pragmatic / Hybrid DCT</option>
         </select>
       </div>
+      <p id="guideCountLabel" class="results-count">Showing 52 of 52 Playbooks</p>
       <div class="library-layout">
         <aside class="guide-rail" id="guideList" aria-label="Guide Index"></aside>
         <article class="guide-reader" id="guideDetail"></article>
@@ -400,9 +448,10 @@ node skills/modern-rwe-guidance/modern-rwe.mjs kri-report examples/sample-rwe-st
           <circle cx="9" cy="9" r="5.5" />
           <path d="m13.5 13.5 3.5 3.5" />
         </svg>
-        <input id="cmdInput" type="search" placeholder="Jump to any guide, browser tool, scanner rule, or 2026 standard..." aria-label="Command palette search" />
+        <input id="cmdInput" type="search" placeholder="Jump to any guide, browser tool, rule, or standard..." aria-label="Command palette search" />
         <span id="cmdInputLabel" class="sr-only">Command Palette Search</span>
-        <kbd>Esc</kbd>
+        <kbd class="desktop-kbd">Esc</kbd>
+        <button class="cmd-close-btn" id="cmdCloseBtn" type="button" aria-label="Close search">Close</button>
       </div>
       <div id="cmdResults" class="cmd-results" role="listbox"></div>
     </div>
