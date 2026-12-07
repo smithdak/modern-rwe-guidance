@@ -706,8 +706,11 @@ tr:last-child td { border-bottom: none; }
 }
 
 @media print {
-  .topbar-bar, .primary-nav, .toolbar, .results-count, .guide-rail, .toc-rail, .reader-toolbar, .mobile-back-bar, .mobile-toc, .toast, .cmd-overlay { display: none !important; }
+  .topbar-bar, .primary-nav, .toolbar, .results-count, .guide-rail, .toc-rail, .reader-toolbar, .mobile-back-bar, .mobile-toc, .toast, .cmd-overlay, .subtabs, .tool-header, .btn-bar, .btn-bar-compact, .builder-form, .drop-zone, .segmented-control, .mobile-trust-pill, .tech-disclosure { display: none !important; }
   body { background: #ffffff; color: #000000; }
-  .guide-reader { border: none; padding: 0; display: block !important; }
-  .library-layout { display: block; }
+  .workspace { margin: 0; padding: 0; }
+  .guide-reader, .tool-pane, .builder-preview-doc { border: none; padding: 0; background: #ffffff; }
+  .guide-reader { display: block !important; }
+  .library-layout, .builder-grid { display: block; }
+  .builder-preview-doc { max-height: none; overflow: visible; }
 }

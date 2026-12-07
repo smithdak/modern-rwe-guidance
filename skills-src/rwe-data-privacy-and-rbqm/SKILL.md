@@ -23,7 +23,7 @@ Use this skill pack when designing or troubleshooting site RWD capture (chart ab
 1. Scan and redact all local correspondence or clinical extracts first:
    ```bash
    modern-rwe-guidance compliance-scan <path> --phi-only --format markdown
-   modern-rwe-guidance redact <file> --out <clean-file>
+   modern-rwe-guidance redact <file> --out <clean-dir>
    modern-rwe-guidance pv-triage <path> --format markdown
    ```
 2. Verify active `.mrgrc` profile and jurisdictions (`US-FDA`, `EU-EMA`, etc.):
@@ -40,7 +40,7 @@ Use this skill pack when designing or troubleshooting site RWD capture (chart ab
 4. Execute deterministic RBQM KRI/QTL reporting and scaffold trackers:
    ```bash
    modern-rwe-guidance kri-report <site-portfolio-tracker.csv> --format markdown
-   modern-rwe-guidance scaffold site-tracker --study <STUDY_ID> --out <path>
+   modern-rwe-guidance scaffold study-workspace --study <STUDY_ID> --output <dir>
    ```
 5. Validate final outputs before sharing with Data Management, Privacy, or Sponsor teams:
    ```bash

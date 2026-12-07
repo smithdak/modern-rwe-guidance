@@ -16,24 +16,24 @@
 
 > **Zero-code browser workbench, 52-guide 2026 regulatory corpus, 32-rule PHI/PV/ALCOA++ compliance scanner, and offline task-automation suite for Senior Site Managers in Real World Evidence (RWE), Non-Interventional Studies (NIS), Late-Phase Registries, PASS, and Pragmatic/Hybrid Research.**
 
-Built so **non-technical clinical site managers who have never touched code** can run every tool right in their web browser—with **zero uploads, zero accounts, and zero setup**—while giving technical and AI-agent teams a zero-dependency Node.js `>=22` CLI and 10-ecosystem skill suite.
+Built so **non-technical clinical site managers who have never touched code** can run every tool right in their web browser—with **zero uploads, zero accounts, and zero setup**—while giving technical and AI-agent teams a zero-dependency Node.js `>=22` CLI and skill suite across 10 coding-agent ecosystems (12 manifests).
 
 ---
 
 ## Start Here Without Writing Any Code (For Senior Site Managers)
 
-> **100% Private:** Everything in the browser workbench runs inside your own computer's memory. Patient notes, Excel CSV trackers, and correspondence **never leave your browser tab**.
+> **100% Private · Runs Offline:** Everything in the browser workbench runs inside your own computer's memory. Patient notes, Excel CSV trackers, and correspondence **never leave your browser tab**.
 
 - **Option 1 — Open Online (No Downloads):** Launch the **[Zero-Code Clinical Site Workbench](https://smithdak.github.io/modern-rwe-guidance/)** in Edge, Chrome, Safari, or Firefox.
 - **Option 2 — Run 100% Offline on Any Laptop:** Click **`<> Code` -> `Download ZIP`**, unzip it, open the `docs` folder, and double-click **`index.html`**.
-- **Step-by-Step Plain-English Guide:** Read **[GETTING_STARTED_NO_CODE.md](GETTING_STARTED_NO_CODE.md)** for 5-minute walkthroughs with screenshots-free plain-English steps.
+- **Step-by-Step Plain-English Guide:** Read **[GETTING_STARTED_NO_CODE.md](GETTING_STARTED_NO_CODE.md)** for 5-minute plain-English walkthroughs with clear step-by-step instructions.
 
 ### What You Can Do in 30 Seconds in the Browser Workbench
 
 | Everyday Task | How It Works (Point, Click, Copy) | Output Ready For |
 | --- | --- | --- |
 | **1. Scrub PHI Before AI** | Paste call notes or drop a file; click **Scrub All 18 HIPAA Identifiers** | Safe pasting into Claude, ChatGPT, or Copilot |
-| **2. Weekly KRI & Sponsor Brief** | Drop your Excel-exported `.csv` site tracker (or click **Load Demo Study**) | Ranked `RED`/`AMBER`/`GREEN` queue & Sponsor email |
+| **2. Weekly KRI & Sponsor Brief** | Drop your Excel-exported `.csv` site tracker (or click **Load 8-Site Demo**) | Ranked `RED`/`AMBER`/`GREEN` queue & Sponsor email |
 | **3. Regulatory Green Light (RGL)** | Drop your site RGL `.csv` sheet; pick study type & 60-day expiry window | Exact `BLOCKED` reasons & expiring credentials |
 | **4. 24-Hour Safety Screener** | Paste site emails/notes; automatically redacts PHI in flagged excerpts | Urgent `24H_URGENT_VERIFY` PV reconciliation log |
 | **5. ALCOA++ Deliverable Builder** | Pick MVR, Follow-Up Letter, CAPA, Rescue Plan, or Close-Out Checklist | Copy-ready or downloadable `.md` / Word-ready `.doc` |
@@ -121,10 +121,10 @@ All 32 deterministic rules include `keepWhen` positive detectors and `dropWhen` 
 
 ---
 
-## For Technical Teams & AI Coding Agents (CLI & 10-Ecosystem Skills)
+## For Technical Teams & AI Coding Agents (CLI & 12-Manifest Skills)
 
 <details>
-<summary>Expand CLI commands, <code>.mrgrc</code> config, and 10-ecosystem installation instructions (Node.js &gt;= 22.0.0)</summary>
+<summary>Expand CLI commands, <code>.mrgrc</code> config, and 12-manifest installation instructions across 10 coding-agent ecosystems (Node.js &gt;= 22.0.0)</summary>
 
 ### Day-1 CLI Quickstart (`examples/sample-rwe-study/`)
 
@@ -140,7 +140,7 @@ node skills/modern-rwe-guidance/modern-rwe.mjs pv-triage examples/sample-rwe-stu
 node skills/modern-rwe-guidance/modern-rwe.mjs scaffold mvr --site SITE-109 --study RWE-DEMO-2026-01 --output ./tmp/mvr-site-109.md
 ```
 
-### Multi-Ecosystem Installation (10 Agent Ecosystems)
+### Multi-Ecosystem Installation (10 Coding-Agent Ecosystems · 12 Manifests)
 
 - **Vercel Skills CLI (macOS/Linux):** `npx skills add https://github.com/smithdak/modern-rwe-guidance`
 - **Windows PowerShell:** `npx.cmd skills add https://github.com/smithdak/modern-rwe-guidance`

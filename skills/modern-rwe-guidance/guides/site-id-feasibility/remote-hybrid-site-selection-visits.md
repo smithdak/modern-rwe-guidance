@@ -7,7 +7,7 @@ Under ICH E6(R3) Annex 2, physical Pre-Study / Site Selection Visits (PSVs) to i
 
 - After a site scores Tier A or Tier B on the objective SFQ and returns an executed Confidentiality Disclosure Agreement (CDA).
 - When qualifying sites for EHR chart abstraction, registry eCRF entry, linked claims/EHR feeds, or hybrid eConsent/ePRO deployment.
-- When determining whether a site qualifies for remote EHR-assisted Source Data Review (SDR) vs. requiring on-site monitoring visits (`monitoring-oversight`).
+- When determining whether a site qualifies for remote EHR-assisted Source Data Review (SDR) vs. requiring on-site monitoring visits (`monitoring-oversight` (`modern-rwe-guidance retrieve monitoring-oversight`)).
 - Before issuing formal Site Selection Confirmation Letters and triggering full Start-Up (SSU) package distribution.
 
 ## Recommended Operating Model & Implementation

@@ -70,8 +70,8 @@ Require coordinators to execute an end-to-end "Day-in-the-Life" simulation in th
 Use CLI automation to validate synthetic training packages before distribution so zero PHI patterns ever enter training materials:
 
 ```bash
-modern-rwe-guidance compliance-scan ./training-pack --rules phi,alcoa
-modern-rwe-guidance scaffold onboarding-checklist --role abstractor --study-type retrospective-chart
+modern-rwe-guidance compliance-scan ./training-pack --phi-only --format markdown
+modern-rwe-guidance scaffold study-workspace --study RWE-CHART-01 --profile retrospective-chart --output ./training-pack
 ```
 
 ## Anti-Patterns & Inspection Findings

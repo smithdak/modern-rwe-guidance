@@ -83,6 +83,7 @@
     SAE_HOSPITALIZATION_DEATH: "Hospitalization / Death / SAE",
     PREGNANCY_EXPOSURE: "Pregnancy Exposure",
     DEVICE_MALFUNCTION: "Device Malfunction",
+    OVERDOSE_OFF_LABEL_LOE: "Overdose / Off-Label / Medication Error",
     AE_ADR_MENTION: "Adverse Event / Drug Reaction",
   };
 
@@ -140,14 +141,28 @@
     themeBtn.setAttribute("title", label);
   }
 
-  const savedTheme = localStorage.getItem("mrg_theme");
-  const initialTheme = savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  function readSavedTheme() {
+    try {
+      return localStorage.getItem("mrg_theme");
+    } catch {
+      return null;
+    }
+  }
+
+  function writeSavedTheme(next) {
+    try {
+      localStorage.setItem("mrg_theme", next);
+    } catch {}
+  }
+
+  const savedTheme = readSavedTheme();
+  const initialTheme = savedTheme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   applyTheme(initialTheme);
 
   themeBtn.addEventListener("click", () => {
     const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
     applyTheme(next);
-    localStorage.setItem("mrg_theme", next);
+    writeSavedTheme(next);
   });
 
   // View, Tool & URL Hash Routing
@@ -266,7 +281,17 @@
       });
     }
     if (total > 0 && !/PHI_CHECK\s*:/i.test(out)) {
-      out = "- **PHI_CHECK:** REDACTED\n\n" + out;
+      const normalized = out.replace(/\r\n/g, "\n");
+      if (normalized.startsWith("# ")) {
+        const firstNewline = normalized.indexOf("\n");
+        if (firstNewline !== -1) {
+          out = normalized.slice(0, firstNewline + 1) + "\n- **PHI_CHECK:** REDACTED\n" + normalized.slice(firstNewline + 1);
+        } else {
+          out = "- **PHI_CHECK:** REDACTED\n\n" + out;
+        }
+      } else {
+        out = "- **PHI_CHECK:** REDACTED\n\n" + out;
+      }
     }
     return { redacted: out, total, counts };
   }
@@ -455,7 +480,7 @@
   function doPhiAudit() {
     const res = runBrowserAudit(phiInput.value);
     phiAuditBanner.className = "status-banner " + (res.findings.length === 0 ? "status-pass" : res.errors > 0 ? "status-fail" : "status-warn");
-    phiAuditBanner.textContent = `Inspection Readiness Score: ${res.score}/100 (${res.grade}) · ${res.findings.length} finding(s) (${res.errors} error, ${res.warnings} warning)`;
+    phiAuditBanner.textContent = `Inspection Readiness Score: ${res.score}/100 (${res.grade}) · ${res.findings.length} finding(s) (${res.errors} error, ${res.warnings} warning${res.notes ? `, ${res.notes} note` : ""})`;
     phiAuditBanner.classList.remove("hidden");
     if (!res.findings.length) {
       phiFindingsWrap.innerHTML = "";
@@ -510,37 +535,63 @@
     const cfg = data.standards.kriThresholds.profiles[profile];
     const th = cfg.thresholds;
     const qtls = cfg.studyQtls;
-    const rows = parseCsv(csvText);
+    const trimmed = String(csvText || "").trim();
+    let rows = [];
+    if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        rows = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.sites) ? parsed.sites : []);
+      } catch {
+        document.getElementById("kriOutputWrap").innerHTML = `<div class="status-banner status-fail">Could not read that JSON site tracker. Check that the file is valid JSON (a site array or <code>{"sites": [...]}</code>), or export a comma-separated <code>.csv</code> from Excel.</div>`;
+        return;
+      }
+    } else {
+      rows = parseCsv(csvText);
+    }
     if (!rows.length) {
-      document.getElementById("kriOutputWrap").innerHTML = `<div class="status-banner status-fail">Could not parse CSV rows. Ensure Excel exported a comma-separated <code>.csv</code> file with column headers.</div>`;
+      document.getElementById("kriOutputWrap").innerHTML = `<div class="status-banner status-fail">Could not parse any site rows. Ensure Excel exported a comma-separated <code>.csv</code> file with column headers (or upload a valid site tracker <code>.json</code>).</div>`;
       return;
     }
 
     const pick = (r, keys) => {
       const m = {};
-      Object.entries(r).forEach(([k, v]) => { m[k.toLowerCase().replace(/[\s-]+/g, "_")] = v; });
+      Object.entries(r || {}).forEach(([k, v]) => { m[k.trim().toLowerCase().replace(/[\s-]+/g, "_")] = String(v ?? "").trim(); });
       for (const k of keys) if (m[k] !== undefined && m[k] !== "") return m[k];
       return "";
+    };
+    const pickNum = (r, keys, fallback = 0) => {
+      const raw = pick(r, keys).replace(/%$/, "");
+      if (!raw) return fallback;
+      const n = Number(raw);
+      return Number.isFinite(n) ? n : fallback;
     };
 
     const sites = rows.map((r, i) => {
       const siteId = pick(r, ["site_id", "siteid", "id"]) || `SITE-${i + 1}`;
       const siteName = pick(r, ["site_name", "name", "institution"]) || siteId;
-      const target = Math.max(1, Number(pick(r, ["target_enrollment", "target"])) || 20);
-      const enrolled = Number(pick(r, ["enrolled", "actual_enrollment"])) || 0;
-      const actDays = Number(pick(r, ["activation_days", "ssu_days"])) || 0;
-      const openQ = Number(pick(r, ["open_queries"])) || 0;
-      const agedQ = Number(pick(r, ["queries_gt_30d", "aged_queries"])) || 0;
-      const overdue = Number(pick(r, ["overdue_action_items"])) || 0;
-      const etmf = Number(String(pick(r, ["etmf_completeness_pct", "etmf_pct"]) || "100").replace(/%$/, "")) || 100;
-      const pds = Number(pick(r, ["major_pds", "important_pds"])) || 0;
+      const status = pick(r, ["status", "site_status"]) || "Enrolling";
+      const target = Math.max(1, pickNum(r, ["target_enrollment", "target", "planned_enrollment"], 20));
+      const enrolled = pickNum(r, ["enrolled", "actual_enrollment", "subjects_enrolled"], 0);
+      const actDays = pickNum(r, ["activation_days", "ssu_days", "cycle_time_days"], 0);
+      const daysSinceLast = pickNum(r, ["days_since_last_enrollment", "days_since_fpi_or_lpi", "stagnant_days"], 0);
+      const openQ = pickNum(r, ["open_queries", "queries_open"], 0);
+      const agedQ = pickNum(r, ["queries_gt_30d", "queries_over_30d", "aged_queries"], 0);
+      const overdue = pickNum(r, ["overdue_action_items", "overdue_actions", "open_overdue_items"], 0);
+      const etmf = pickNum(r, ["etmf_completeness_pct", "etmf_pct", "eisf_completeness_pct"], 100);
+      const pds = pickNum(r, ["major_pds", "important_pds", "protocol_deviations_major"], 0);
       const attPct = Math.round((enrolled / target) * 1000) / 10;
 
       let score = 0;
       const flags = [];
-      if (enrolled === 0) { flags.push("ZERO_ENROLLER"); score += 28; }
-      else if (attPct < th.enrollmentAttainmentRedPct) score += 22;
-      else if (attPct < th.enrollmentAttainmentAmberPct) score += 10;
+      const statusLower = status.toLowerCase();
+      if (enrolled === 0 && (daysSinceLast >= th.daysSinceLastEnrollmentAmber || statusLower.includes("enroll") || statusLower.includes("activ"))) {
+        flags.push("ZERO_ENROLLER");
+        score += 28;
+      } else if (attPct < th.enrollmentAttainmentRedPct) {
+        score += 22;
+      } else if (attPct < th.enrollmentAttainmentAmberPct) {
+        score += 10;
+      }
 
       if (agedQ >= th.queriesGt30dRed || openQ >= th.openQueriesRed) { flags.push("QUERY_AGING_BREACH"); score += 22; }
       else if (agedQ >= th.queriesGt30dAmber || openQ >= th.openQueriesAmber) { flags.push("QUERY_AGING_BREACH"); score += 10; }
@@ -568,11 +619,29 @@
     const totalEnr = sites.reduce((a, s) => a + s.enrolled, 0);
     const totalTgt = sites.reduce((a, s) => a + s.target, 0);
     const meanEtmf = Math.round((sites.reduce((a, s) => a + s.etmf, 0) / sites.length) * 10) / 10;
+    const totalAgedQ = sites.reduce((a, s) => a + s.agedQ, 0);
+    const avgAgedQ = totalAgedQ / sites.length;
     const redPct = (red / sites.length) * 100;
-    const qtlBreach = redPct >= qtls.maxRedSitesPctRed || meanEtmf < qtls.minPortfolioEtmfPct;
-    const qtlKey = qtlBreach ? "QTL_BREACH" : redPct >= qtls.maxRedSitesPctAmber ? "AMBER_WARNING" : "WITHIN_LIMITS";
+    const qtlAlerts = [];
+    let qtlKey = "WITHIN_LIMITS";
+    if (redPct >= qtls.maxRedSitesPctRed) {
+      qtlKey = "QTL_BREACH";
+      qtlAlerts.push(`RED sites (${redPct.toFixed(1)}%) exceed ceiling (${qtls.maxRedSitesPctRed}%).`);
+    } else if (redPct >= qtls.maxRedSitesPctAmber) {
+      qtlKey = "AMBER_WARNING";
+      qtlAlerts.push(`RED sites (${redPct.toFixed(1)}%) exceed amber warning (${qtls.maxRedSitesPctAmber}%).`);
+    }
+    if (meanEtmf < qtls.minPortfolioEtmfPct) {
+      qtlKey = "QTL_BREACH";
+      qtlAlerts.push(`Mean eTMF (${meanEtmf}%) is below floor (${qtls.minPortfolioEtmfPct}%).`);
+    }
+    if (avgAgedQ > qtls.maxPortfolioQueriesGt30dPerSite) {
+      if (qtlKey === "WITHIN_LIMITS") qtlKey = "AMBER_WARNING";
+      qtlAlerts.push(`Mean aged queries >30d/site (${avgAgedQ.toFixed(1)}) exceed target (${qtls.maxPortfolioQueriesGt30dPerSite}).`);
+    }
+    const qtlBannerClass = qtlKey === "QTL_BREACH" ? "status-fail" : qtlKey === "AMBER_WARNING" ? "status-warn" : "status-pass";
     const qtlDisplay = QTL_LABELS[qtlKey] || qtlKey;
-    const summaryText = `Portfolio (${profileName}): ${sites.length} sites tracked | ${totalEnr}/${totalTgt} enrolled (${Math.round((totalEnr / totalTgt) * 1000) / 10}% attainment). RAG: ${red} RED, ${amber} AMBER, ${green} GREEN | Mean eTMF: ${meanEtmf}% | Study QTL Status: ${qtlDisplay}. Priority focus: ${sites.slice(0, 3).map((s) => `${s.siteId} (Score ${s.score})`).join(", ")}.`;
+    const summaryText = `Portfolio (${profileName}): ${sites.length} sites tracked | ${totalEnr}/${totalTgt} enrolled (${Math.round((totalEnr / totalTgt) * 1000) / 10}% attainment). RAG: ${red} RED, ${amber} AMBER, ${green} GREEN | Mean eTMF: ${meanEtmf}% | Queries >30d: ${totalAgedQ} | Study QTL Status: ${qtlDisplay}${qtlAlerts.length ? ` (${qtlAlerts.join(" ")})` : ""}. Priority focus: ${sites.slice(0, 3).map((s) => `${s.siteId} (Score ${s.score})`).join(", ")}.`;
 
     document.getElementById("kriOutputWrap").innerHTML = `
       <div class="summary-grid">
@@ -581,7 +650,7 @@
         <div class="metric-box"><span>Mean eTMF</span><strong>${meanEtmf}%</strong></div>
         <div class="metric-box"><span>Study QTL Status</span><strong>${esc(qtlDisplay)}</strong></div>
       </div>
-      <div class="status-banner ${qtlBreach ? "status-fail" : "status-pass"}">
+      <div class="status-banner ${qtlBannerClass}">
         <strong>Sponsor Weekly Executive Summary:</strong> ${esc(summaryText)}
         <div style="margin-top:0.55rem;"><button class="btn btn-sm btn-primary" id="copySponsorSummaryBtn" type="button">Copy Sponsor Weekly Summary</button></div>
       </div>
@@ -629,23 +698,49 @@
   // --- Tool C: RGL Checker ---
   function evaluateRglCsv(csvText) {
     const profile = document.getElementById("rglProfileSelect").value;
-    const asOf = document.getElementById("rglAsOfInput").value || "2026-12-06";
+    const asOfRaw = document.getElementById("rglAsOfInput").value;
+    const asOf = asOfRaw && /^\d{4}-\d{2}-\d{2}$/.test(asOfRaw) ? asOfRaw : "2026-12-06";
     const warnDays = Number(document.getElementById("rglWarnDaysInput").value) || 60;
     const specs = data.standards.cdiscTmf.recordTypes.filter((r) => r.rglMandatory && r.applicableProfiles.includes(profile));
-    const rows = parseCsv(csvText);
-    if (!rows.length) {
-      document.getElementById("rglOutputWrap").innerHTML = `<div class="status-banner status-fail">Could not parse RGL manifest CSV.</div>`;
+    const trimmed = String(csvText || "").trim();
+    let rawRows = [];
+    if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        rawRows = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.records) ? parsed.records : []);
+      } catch {
+        document.getElementById("rglOutputWrap").innerHTML = `<div class="status-banner status-fail">Could not read that JSON RGL manifest. Check that the file is valid JSON (a record array or <code>{"records": [...]}</code>), or upload a <code>.csv</code> manifest.</div>`;
+        return;
+      }
+    } else {
+      rawRows = parseCsv(csvText);
+    }
+    if (!rawRows.length) {
+      document.getElementById("rglOutputWrap").innerHTML = `<div class="status-banner status-fail">Could not find any RGL manifest records. Ensure you uploaded a valid <code>.csv</code> or <code>.json</code> RGL manifest with column headers.</div>`;
       return;
     }
+
+    const rows = rawRows.map((raw) => {
+      const get = (k) => String(raw?.[k] ?? "").trim();
+      return {
+        site_id: get("site_id") || get("siteId") || "SITE-UNKNOWN",
+        record_code: get("record_code") || get("recordCode") || "",
+        document_title: get("document_title") || get("title") || "",
+        status: get("status") || "",
+        signed: get("signed") || "",
+        date_iso: get("date_iso") || get("date") || "",
+        expiry_date_iso: get("expiry_date_iso") || get("expiry_date") || "",
+        protocol_version: get("protocol_version") || "",
+      };
+    });
 
     const expectedProto = rows.map((r) => r.protocol_version).filter(Boolean).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))[0] || "";
     const bySite = {};
     rows.forEach((r) => {
-      const sid = r.site_id || "SITE-UNKNOWN";
-      (bySite[sid] = bySite[sid] || []).push(r);
+      (bySite[r.site_id] = bySite[r.site_id] || []).push(r);
     });
 
-    const siteResults = Object.keys(bySite).sort().map((siteId) => {
+    const siteResults = Object.keys(bySite).sort((a, b) => a.localeCompare(b)).map((siteId) => {
       const map = {};
       bySite[siteId].forEach((r) => { map[r.record_code] = r; });
       const blockers = [];
@@ -654,16 +749,22 @@
 
       for (const spec of specs) {
         const rec = map[spec.code];
-        if (!rec) { blockers.push(`Missing ${spec.code} (${spec.recordType})`); continue; }
-        if (/pending|draft|missing|rejected/i.test(rec.status || "")) { blockers.push(`${spec.code} status is "${rec.status}"`); continue; }
-        if (spec.requiresSignature && !/^(true|yes)$/i.test(rec.signed || "")) { blockers.push(`${spec.code} is unsigned`); continue; }
+        if (!rec) { blockers.push(`Missing mandatory CDISC TMF V1 record ${spec.code} (${spec.recordType})`); continue; }
+        const recLabel = `${spec.code} (${rec.document_title || spec.recordType})`;
+        if (/^(pending|draft|missing|rejected)$/i.test(rec.status)) { blockers.push(`${recLabel} status is "${rec.status}" (must be Filed/Executed)`); continue; }
+        if (spec.requiresSignature && !/^(true|yes)$/i.test(rec.signed)) { blockers.push(`${recLabel} is unsigned`); continue; }
+        if (!rec.date_iso || !/^\d{4}-\d{2}-\d{2}$/.test(rec.date_iso)) { blockers.push(`${recLabel} missing ISO date (YYYY-MM-DD)`); continue; }
         if (spec.tracksExpiry && rec.expiry_date_iso) {
-          const diff = Math.round((Date.parse(`${rec.expiry_date_iso}T00:00:00Z`) - Date.parse(`${asOf}T00:00:00Z`)) / 86400000);
-          if (diff < 0) { blockers.push(`${spec.code} expired ${rec.expiry_date_iso} (${Math.abs(diff)}d overdue)`); continue; }
-          if (diff <= warnDays) warnings.push(`${spec.code} expires in ${diff}d (${rec.expiry_date_iso})`);
+          const fromMs = Date.parse(`${asOf}T00:00:00Z`);
+          const toMs = Date.parse(`${rec.expiry_date_iso}T00:00:00Z`);
+          if (Number.isFinite(fromMs) && Number.isFinite(toMs)) {
+            const diff = Math.round((toMs - fromMs) / 86400000);
+            if (diff < 0) { blockers.push(`${recLabel} expired on ${rec.expiry_date_iso} (${Math.abs(diff)}d overdue as of ${asOf})`); continue; }
+            if (diff <= warnDays) warnings.push(`${recLabel} expires in ${diff}d (${rec.expiry_date_iso})`);
+          }
         }
         if (spec.versionTracked === "protocol" && expectedProto && rec.protocol_version && rec.protocol_version !== expectedProto) {
-          blockers.push(`${spec.code} cites v${rec.protocol_version} (active v${expectedProto})`); continue;
+          blockers.push(`${recLabel} cites Protocol v${rec.protocol_version}; study active version is v${expectedProto}`); continue;
         }
         verified++;
       }
@@ -716,23 +817,27 @@
     const raw = document.getElementById("pvInput").value || "";
     const lines = raw.replace(/\r\n/g, "\n").split("\n");
     const pats = [
-      { cat: "SAE_HOSPITALIZATION_DEATH", urg: "24H_URGENT_VERIFY", re: /\b(?:unplanned\s+hospitalization|hospitalized|hospitalization|patient\s+died|fatal\s+outcome|serious\s+adverse\s+event)\b/i, act: "Confirm SAE Case ID and escalate to Safety Desk within 24 hours." },
-      { cat: "PREGNANCY_EXPOSURE", urg: "24H_URGENT_VERIFY", re: /\b(?:pregnancy\s+exposure|positive\s+pregnancy|became\s+pregnant)\b/i, act: "Submit Pregnancy Exposure Report within 24 hours." },
-      { cat: "DEVICE_MALFUNCTION", urg: "24H_URGENT_VERIFY", re: /\b(?:device\s+malfunction|device\s+deficiency|implant\s+failure)\b/i, act: "Log Medical Device Vigilance report within 24 hours." },
-      { cat: "AE_ADR_MENTION", urg: "CONFIRM_PV_LOGGED", re: /\b(?:infusion\s+reaction|adverse\s+drug\s+reaction|adverse\s+event|side\s+effect)\b/i, act: "Confirm EDC AE entry and Safety DB reconciliation." },
+      { cat: "SAE_HOSPITALIZATION_DEATH", urg: "24H_URGENT_VERIFY", re: /\b(?:unplanned\s+hospitalization|hospitalized|hospitalization|patient\s+died|fatal\s+outcome|life-?threatening|congenital\s+anomaly|serious\s+adverse\s+event)\b/i, act: "Confirm SAE Case ID with site and escalate to Study Safety Desk within 24h." },
+      { cat: "PREGNANCY_EXPOSURE", urg: "24H_URGENT_VERIFY", re: /\b(?:pregnancy\s+exposure|positive\s+pregnancy|became\s+pregnant|pregnant\s+during\s+study)\b/i, act: "Submit Pregnancy Exposure Report within 24h and obtain Safety Case ID." },
+      { cat: "DEVICE_MALFUNCTION", urg: "24H_URGENT_VERIFY", re: /\b(?:device\s+malfunction|device\s+deficiency|implant\s+failure|device-?related\s+serious\s+injury)\b/i, act: "Log Medical Device Deficiency / Vigilance report within 24h." },
+      { cat: "OVERDOSE_OFF_LABEL_LOE", urg: "CONFIRM_PV_LOGGED", re: /\b(?:overdose|off-?label\s+use|medication\s+error|lack\s+of\s+(?:efficacy|therapeutic\s+effect))\b/i, act: "Verify special-situation capture per PASS/NIS Safety Management Plan." },
+      { cat: "AE_ADR_MENTION", urg: "CONFIRM_PV_LOGGED", re: /\b(?:infusion\s+reaction|adverse\s+drug\s+reaction|suspected\s+ADR|adverse\s+event|side\s+effect)\b/i, act: "Reconcile AE/ADR entry in EDC AE log and Safety database." },
     ];
-    const loggedRe = /\b(?:PV-\d+|SAE-\d+|PREG-\d+|MDR-\d+|0\s+unreported)\b/i;
+    const loggedRe = /\b(?:PV-\d+|SAE-\d+|PREG-\d+|MDR-\d+|AE-\d+|ADR-\d+|Safety\s+Case\s+ID\s*[:#]\s*[A-Z0-9-]+|0\s+unreported)\b/i;
+    const benignRe = /\b(?:0\s+unreported|no\s+hospitalization|reconciled\s+0|newly\s+identified|please\s+escalate|safety\s+reminder)\b/i;
     const hits = [];
     lines.forEach((line, idx) => {
-      if (!line.trim() || loggedRe.test(line)) return;
+      if (!line.trim() || benignRe.test(line)) return;
       for (const p of pats) {
         const m = p.re.exec(line);
-        if (m) {
-          hits.push({ line: idx + 1, cat: p.cat, urg: p.urg, term: m[0], excerpt: redactPhiBrowser(line.trim()).redacted.slice(0, 150), act: p.act });
-          break;
-        }
+        if (!m) continue;
+        const contextWindow = `${lines[idx - 1] || ""} ${line} ${lines[idx + 1] || ""}`;
+        if (loggedRe.test(contextWindow)) continue;
+        hits.push({ line: idx + 1, cat: p.cat, urg: p.urg, term: m[0], excerpt: redactPhiBrowser(line.trim()).redacted.slice(0, 160), act: p.act });
+        break;
       }
     });
+    hits.sort((a, b) => (a.urg === "24H_URGENT_VERIFY" ? 0 : 1) - (b.urg === "24H_URGENT_VERIFY" ? 0 : 1) || a.line - b.line);
     const out = document.getElementById("pvOutputWrap");
     if (!hits.length) {
       out.innerHTML = `<div class="status-banner status-pass" style="margin-top:0.85rem;">No unlogged Safety / PV signals detected.</div>`;
@@ -813,6 +918,17 @@
       .replaceAll("{{POLICY_BANNER}}", banner);
     builderRawEl.textContent = rendered;
     builderFormattedEl.innerHTML = `<div class="md-prose">${renderMarkdown(rendered)}</div>`;
+    const badgeEl = document.getElementById("builderComplianceBadge");
+    if (badgeEl) {
+      const audit = runBrowserAudit(rendered);
+      if (audit.findings.length === 0) {
+        badgeEl.className = "status-banner status-pass builder-status";
+        badgeEl.textContent = `Verified Live: ${audit.score}/100 (${audit.grade}) · 0 ALCOA++ / PHI errors`;
+      } else {
+        badgeEl.className = `status-banner ${audit.errors > 0 ? "status-fail" : "status-warn"} builder-status`;
+        badgeEl.textContent = `Live Check: ${audit.score}/100 (${audit.grade}) · ${audit.findings.length} finding(s) — ${audit.findings[0].message}`;
+      }
+    }
     return rendered;
   }
 
@@ -1131,6 +1247,8 @@
             <tr><td data-label="Metric">eTMF Completeness</td><td data-label="Amber Threshold">&lt; ${kriCfg.thresholds.etmfCompletenessAmberPct}%</td><td data-label="Red Threshold">&lt; ${kriCfg.thresholds.etmfCompletenessRedPct}%</td></tr>
             <tr><td data-label="Metric">Major Protocol Deviations</td><td data-label="Amber Threshold">&ge; ${kriCfg.thresholds.majorPdsAmber}</td><td data-label="Red Threshold">&ge; ${kriCfg.thresholds.majorPdsRed}</td></tr>
             <tr><td data-label="Metric">Study QTL Ceiling (% RED Sites)</td><td data-label="Amber Threshold">${kriCfg.studyQtls.maxRedSitesPctAmber}%</td><td data-label="Red Threshold">${kriCfg.studyQtls.maxRedSitesPctRed}%</td></tr>
+            <tr><td data-label="Metric">Study QTL Portfolio eTMF Floor</td><td data-label="Amber Threshold">&mdash;</td><td data-label="Red Threshold">&lt; ${kriCfg.studyQtls.minPortfolioEtmfPct}%</td></tr>
+            <tr><td data-label="Metric">Study QTL Mean Aged Queries (&gt;30d / site)</td><td data-label="Amber Threshold">&gt; ${kriCfg.studyQtls.maxPortfolioQueriesGt30dPerSite}</td><td data-label="Red Threshold">&mdash;</td></tr>
           </tbody>
         </table>
       </div>

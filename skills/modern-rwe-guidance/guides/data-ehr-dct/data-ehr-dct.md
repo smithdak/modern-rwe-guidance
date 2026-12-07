@@ -25,7 +25,7 @@ Regulatory agencies evaluate RWD fitness-for-use across two primary dimensionsâ€
 | **Chart Abstraction** | Hospital/clinic EHR (Epic, Cerner/Oracle Health, flat-file scans) | Manual eCRF entry (Medidata Rave, Veeva Vault EDC, Castor, REDCap) | Source Data Agreement (SDA), dual-abstractor IRR checks, timestamped audit trails | Targeted SDR on CTQ fields (index date, exposure, outcome) |
 | **Direct EHR / FHIR** | EHR clinical repository or health system data warehouse | HL7 FHIR R4 API or OMOP CDM extract with ETL mapping | Versioned ETL specifications, mapping verification log, schema drift alerts | Coordinate site IT + central Data Engineering; verify completeness vs. chart |
 | **Claims & Pharmacy** | Payer adjudication feeds, specialty pharmacy hubs | Tokenized privacy-preserving record linkage (PPRL) | Executed DUA (`RG-03.RT-02`), HIPAA/GDPR pathway, deterministic linkage rate check | Confirm site consent/waiver permits external linkage; reconcile gaps |
-| **Patient-Reported / DHT** | Patient smartphone, web portal, wearable sensor | 21 CFR Part 11 / EU Annex 11 validated ePRO/eCOA/DHT platform |CSA risk-based testing, device calibration/sync logs, patient attribution | Monitor compliance KRIs, device provisioning, and dropout risk |
+| **Patient-Reported / DHT** | Patient smartphone, web portal, wearable sensor | 21 CFR Part 11 / EU Annex 11 validated ePRO/eCOA/DHT platform | CSA risk-based testing, device calibration/sync logs, patient attribution | Monitor compliance KRIs, device provisioning, and dropout risk |
 
 ### 2. Source Data Agreement (SDA) & Traceability Specification
 

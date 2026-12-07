@@ -38,7 +38,7 @@ Use this skill pack when aligning site operations to 2026 global RWE regulations
 4. Validate CDISC TMF V1 RGL manifests and scaffold PD/CAPA records deterministically:
    ```bash
    modern-rwe-guidance rgl-check <rgl-manifest.csv> --as-of YYYY-MM-DD --format markdown
-   modern-rwe-guidance scaffold pd-capa --study <STUDY_ID> --site <SITE_ID> --out <path>
+   modern-rwe-guidance scaffold pd-capa --study <STUDY_ID> --site <SITE_ID> --output <path>
    ```
 5. Verify completed PD/CAPA, MVR, or regulatory audit summaries via `compliance-scan` prior to QA/Sponsor submission:
    ```bash

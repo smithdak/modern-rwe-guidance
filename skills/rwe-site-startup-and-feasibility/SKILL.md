@@ -38,9 +38,9 @@ Use this skill pack when sourcing real-world clinical sites, executing objective
 4. Execute deterministic RGL validation and scaffold startup deliverables:
    ```bash
    modern-rwe-guidance rgl-check <rgl-manifest.csv> --as-of YYYY-MM-DD --format markdown
-   modern-rwe-guidance scaffold feasibility-scorecard --study <STUDY_ID> --site <SITE_ID> --out <path>
-   modern-rwe-guidance scaffold rgl-manifest --study <STUDY_ID> --site <SITE_ID> --out <path>
-   modern-rwe-guidance scaffold siv-agenda --study <STUDY_ID> --site <SITE_ID> --out <path>
+   modern-rwe-guidance scaffold feasibility-scorecard --study <STUDY_ID> --site <SITE_ID> --output <path>
+   modern-rwe-guidance scaffold study-workspace --study <STUDY_ID> --site <SITE_ID> --output <dir>
+   modern-rwe-guidance scaffold siv-agenda --study <STUDY_ID> --site <SITE_ID> --output <path>
    ```
 5. Verify generated SIV agendas, feasibility scorecards, or RGL summaries before delivery:
    ```bash

@@ -39,7 +39,7 @@ Use this skill pack when coordinating cross-functional CRO matrix teams (SSU, CR
    ```bash
    modern-rwe-guidance kri-report <site-portfolio-tracker.csv> --format markdown
    modern-rwe-guidance rgl-check <rgl-manifest.csv> --as-of YYYY-MM-DD --format markdown
-   modern-rwe-guidance scaffold sponsor-update --study <STUDY_ID> --out <path>
+   modern-rwe-guidance scaffold sponsor-update --study <STUDY_ID> --output <path>
    ```
 5. Validate every Sponsor Update, escalation memo, or SOP coaching guide before distribution:
    ```bash

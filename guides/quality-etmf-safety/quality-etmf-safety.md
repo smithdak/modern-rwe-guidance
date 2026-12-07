@@ -36,7 +36,7 @@ Apply this architectural overview when establishing or evaluating the site quali
 - **Trigger-Based Quality Escalations:** When a site breaches Quality Tolerance Limits (QTLs), experiences systemic abstraction errors, or misses a 24-hour SAE/ADR reporting clock.
 - **Pre-Inspection Readiness Sweeps:** Within 90 days of regulatory submission, database lock, or announced FDA/EMA GCP/GVP inspection.
 
-For detailed execution protocols within this domain, consult {{ GUIDE_REF('cdisc-tmf-standard-v1-essential-records') }}, {{ GUIDE_REF('etmf-eisf-inspection-readiness') }}, {{ GUIDE_REF('protocol-deviations-triage-reporting') }} (paired with `root-cause-analysis-smart-capas`), and {{ GUIDE_REF('pharmacovigilance-safety-rwe-pass') }}.
+For detailed execution protocols within this domain, consult {{ GUIDE_REF('cdisc-tmf-standard-v1-essential-records') }}, {{ GUIDE_REF('etmf-eisf-inspection-readiness') }}, {{ GUIDE_REF('protocol-deviations-triage-reporting') }} (paired with {{ GUIDE_REF('root-cause-analysis-smart-capas') }}), and {{ GUIDE_REF('pharmacovigilance-safety-rwe-pass') }}.
 
 ## Recommended Operating Model & Implementation
 

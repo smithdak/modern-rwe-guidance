@@ -18,14 +18,14 @@
     <path d="M30 52 H39 L44 40 L50 61 L55 46 L59 52 H66" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="88" y="264" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="60" font-weight="700" fill="#ffffff">Modern RWE Guidance</text>
-  <text x="88" y="324" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" fill="#bfeef0">Offline-First RWE &amp; Clinical Site Management Corpus, Scanner &amp; CLI</text>
+  <text x="88" y="324" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" fill="#bfeef0">Zero-Code Clinical Site Management Workbench · 52 Guides · Offline Scanner</text>
   <g transform="translate(88, 386)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="600">
     <rect x="0" y="0" width="210" height="48" rx="10" fill="#0d3b46" stroke="#56cfe1"/>
     <text x="105" y="31" text-anchor="middle" fill="#e0fbfc">52 Guides (2026)</text>
     <rect x="230" y="0" width="230" height="48" rx="10" fill="#0d3b46" stroke="#56cfe1"/>
     <text x="345" y="31" text-anchor="middle" fill="#e0fbfc">32 PHI / PV Rules</text>
     <rect x="480" y="0" width="250" height="48" rx="10" fill="#0d3b46" stroke="#56cfe1"/>
-    <text x="605" y="31" text-anchor="middle" fill="#e0fbfc">5 Site-Ops CLI Tools</text>
+    <text x="605" y="31" text-anchor="middle" fill="#e0fbfc">5 Browser &amp; CLI Tools</text>
     <rect x="750" y="0" width="240" height="48" rx="10" fill="#0d3b46" stroke="#56cfe1"/>
     <text x="870" y="31" text-anchor="middle" fill="#e0fbfc">Zero Runtime Deps</text>
   </g>

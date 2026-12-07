@@ -27,7 +27,7 @@ Follow this exact sequence for every RWE operational request, site visit review,
      modern-rwe-guidance redact <file> --check
      modern-rwe-guidance pv-triage <path> --format markdown
      ```
-   - If PHI is detected, sanitize locally with `modern-rwe-guidance redact <file> --out <clean-file>` (or `--in-place` on working copies) prior to analysis.
+   - If PHI is detected, sanitize locally with `modern-rwe-guidance redact <path> --out <clean-dir>` (or `--in-place` on working copies) prior to analysis.
    - If `pv-triage` flags any Serious Adverse Event (SAE), Adverse Drug Reaction (ADR), pregnancy exposure, or medical device deficiency, trigger the **24-hour pharmacovigilance escalation workflow immediately** before proceeding with routine monitoring tasks.
 
 2. **Inspect Study Context**
@@ -51,7 +51,7 @@ Follow this exact sequence for every RWE operational request, site visit review,
      ```bash
      modern-rwe-guidance kri-report <site-tracker.csv> --format markdown
      modern-rwe-guidance rgl-check <rgl-manifest.csv> --as-of YYYY-MM-DD --format markdown
-     modern-rwe-guidance scaffold <template-type> --study <STUDY_ID> --site <SITE_ID> --out <output-path>
+     modern-rwe-guidance scaffold <artifact-type> --study <STUDY_ID> --site <SITE_ID> --output <output-path>
      ```
 
 5. **Verify Before Delivery**
@@ -69,18 +69,18 @@ All commands run 100% offline with zero network calls and zero telemetry (`DISAB
 
 | Command | Purpose | Key Flags & Usage |
 | --- | --- | --- |
-| `search <query>` | Hybrid BM25 + TF-IDF search over all 52 RWE guides | `--category <slug>`, `--limit <n>`, `--json` |
-| `list` | List all available guides and categories | `--category <slug>`, `--study-type <profile>`, `--json` |
-| `retrieve <ids...>` | Load full Markdown guides with `.mrgrc` policy banner | `--inline`, `--json` (auto-spills payloads > 9.5 KB to temp file) |
-| `doctor [dir]` | Verify `.mrgrc`, active study profile, jurisdictions, and asset integrity | `--json` |
-| `compliance-scan <path>` | Scan files/directories for HIPAA PHI, GDPR gaps, PV signals, ALCOA++ violations, placeholders, and superseded terminology | `--phi-only`, `--format markdown\|json\|sarif`, `--fail-on error\|warning` |
-| `redact <file>` | Deterministically detect and mask HIPAA 18 identifiers in site text | `--check`, `--out <path>`, `--in-place`, `--json` |
-| `kri-report <csv>` | Compute site & portfolio KRI/QTL Amber/Red tiers from tracker CSV | `--profile <study-profile>`, `--format markdown\|json` |
-| `rgl-check <csv>` | Validate Regulatory Green Light & CDISC TMF V1 readiness, signatures, expiries, and version alignment | `--as-of YYYY-MM-DD`, `--profile <study-profile>`, `--format markdown\|json` |
-| `pv-triage <path>` | Screen correspondence, clinic notes, and logs for 24h PV/safety triggers | `--format markdown\|json` |
-| `scaffold <type>` | Generate ALCOA++-ready templates stamped with study profile & policy banner | `mvr`, `ful`, `pd-capa`, `siv-agenda`, `sponsor-update`, `site-rescue-plan`, `closeout-checklist`, `feasibility-scorecard`, `rgl-manifest`, `site-tracker` |
+| `search <query>` | Hybrid BM25 + TF-IDF search over all 52 RWE guides (outputs JSON) | `-c/--category <slug>` |
+| `list` | List all available guides and categories (outputs JSON) | `-c/--category <slug>`, `--categories` |
+| `retrieve <ids...>` | Load full Markdown guides with `.mrgrc` policy banner | `--inline` (auto-spills payloads > 9.5 KB to temp file) |
+| `doctor [path]` | Verify `.mrgrc`, active study profile, jurisdictions, and asset integrity | `--json` |
+| `compliance-scan <path>` | Scan files/directories for HIPAA PHI, GDPR gaps, PV signals, ALCOA++ violations, placeholders, and superseded terminology | `--phi-only`, `--format text\|markdown\|json\|sarif`, `--category <cat>`, `--guide <id>`, `--output <path>`, `--fail-on-findings` |
+| `redact <path>` | Deterministically detect and mask HIPAA 18 identifiers in site files/dirs | `--check`, `--out <dir>` (writes sanitized copy to output dir), `--in-place`, `--json` |
+| `kri-report <csv>` | Compute site & portfolio KRI/QTL Amber/Red tiers from tracker CSV | `--profile <study-profile>`, `--format text\|markdown\|json`, `--output <path>` |
+| `rgl-check <csv>` | Validate Regulatory Green Light & CDISC TMF V1 readiness, signatures, expiries, and version alignment | `--as-of YYYY-MM-DD`, `--profile <study-profile>`, `--format text\|markdown\|json`, `--output <path>` |
+| `pv-triage <path>` | Screen correspondence, clinic notes, and logs for 24h PV/safety triggers | `--format text\|markdown\|json`, `--output <path>` |
+| `scaffold <type>` | Generate ALCOA++-ready templates/workspaces with study profile & banner | `study-workspace`, `mvr`, `ful`, `pd-capa`, `siv-agenda`, `sponsor-update`, `site-rescue-plan`, `closeout-checklist`, `feasibility-scorecard`; `--study <id>`, `--site <id>`, `--output <path>`, `--force` |
 | `set-study-profile <profile>` | Persist active `.mrgrc` study profile | `retrospective-chart`, `prospective-registry`, `pass-safety`, `pragmatic-hybrid` |
-| `set-jurisdictions <codes...>` | Persist active regulatory jurisdictions in `.mrgrc` | `US-FDA`, `EU-EMA`, `UK-MHRA`, `JP-PMDA`, `CA-HC` |
+| `set-jurisdictions <csv>` | Persist active comma-separated regulatory jurisdictions in `.mrgrc` | e.g. `US-FDA,EU-EMA,UK-MHRA` |
 
 ---
 

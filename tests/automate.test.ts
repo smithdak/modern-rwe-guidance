@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -104,6 +104,69 @@ test("scaffold generates all 9 artifact types passing compliance-scan with 0 err
         `Scaffold "${type}" produced compliance-scan errors: ${scan.findings.map((f) => f.ruleId).join(", ")}`,
       );
     }
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test("automations handle PV special situations, RGL missing date_iso, and KRI maxPortfolioQueriesGt30dPerSite", () => {
+  const tmp = mkdtempSync(path.join(os.tmpdir(), "mrg-auto-edge-"));
+  try {
+    // 1. pv-triage OVERDOSE_OFF_LABEL_LOE detection + 3-line logged context suppression
+    const pvNote = path.join(tmp, "pv-special.md");
+    writeFileSync(
+      pvNote,
+      [
+        "Subject reported off-label use during visit 2 without a safety reference.",
+        "Another subject had an overdose.",
+        "Safety Case ID PV-44210 logged for the overdose.",
+      ].join("\n"),
+      "utf8",
+    );
+    const pvReport = runPvTriage([pvNote], { baseDir: tmp });
+    assert.equal(pvReport.totalSignals, 1);
+    assert.equal(pvReport.confirmLoggedCount, 1);
+    assert.equal(pvReport.findings[0].signalCategory, "OVERDOSE_OFF_LABEL_LOE");
+    assert.equal(pvReport.findings[0].urgency, "CONFIRM_PV_LOGGED");
+
+    // 2. rgl-check blocks Executed/Filed record missing date_iso
+    const rglCsv = path.join(tmp, "rgl-missing-date.csv");
+    writeFileSync(
+      rglCsv,
+      [
+        "site_id,record_code,document_title,status,signed,date_iso,expiry_date_iso,protocol_version,icf_version",
+        "SITE-901,RG-01.RT-01,Signed Protocol v2.0,Filed,true,,,2.0,2.0",
+      ].join("\n"),
+      "utf8",
+    );
+    const rglReport = runRglCheck(rglCsv, {
+      profile: "prospective-registry",
+      asOfDate: "2026-12-06",
+    });
+    assert.equal(rglReport.blockedCount, 1);
+    assert.ok(
+      rglReport.sites[0].blockers.some((b) => b.includes("missing ISO date")),
+      `Expected missing ISO date blocker, got: ${rglReport.sites[0].blockers.join("; ")}`,
+    );
+
+    // 3. kri-report triggers AMBER_WARNING when mean aged queries exceed maxPortfolioQueriesGt30dPerSite (4)
+    const kriCsv = path.join(tmp, "kri-aged-queries.csv");
+    writeFileSync(
+      kriCsv,
+      [
+        "site_id,site_name,country,status,target_enrollment,enrolled,activation_days,days_since_last_enrollment,open_queries,queries_gt_30d,overdue_action_items,etmf_completeness_pct,major_pds",
+        "SITE-A,Alpha Clinic,US,Enrolling,20,18,40,5,6,5,0,98,0",
+        "SITE-B,Beta Clinic,US,Enrolling,20,18,40,5,6,5,0,98,0",
+      ].join("\n"),
+      "utf8",
+    );
+    const kriReport = generateKriReport(kriCsv, { profile: "prospective-registry" });
+    assert.equal(kriReport.redCount, 0);
+    assert.equal(kriReport.qtlStatus, "AMBER_WARNING");
+    assert.ok(
+      kriReport.qtlAlerts.some((a) => a.includes("Mean aged queries >30d per site")),
+      `Expected aged queries QTL alert, got: ${kriReport.qtlAlerts.join("; ")}`,
+    );
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }

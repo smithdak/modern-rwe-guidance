@@ -1,0 +1,192 @@
+# Modern RWE Guidance
+
+> Zero-code, 100% offline Real World Evidence (RWE) clinical site management workbench, 52-guide 2026 regulatory corpus, 32-rule PHI/PV/ALCOA++ compliance scanner, and offline task-automation CLI for Senior Site Managers.
+
+## Overview & Positioning
+
+- **Primary Audience:** Non-technical Senior Site Managers running Real World Evidence (RWE), Non-Interventional Studies (NIS), Late-Phase Registries, PASS, and Pragmatic/Hybrid studies.
+- **Offline-First & Zero Uploads:** All browser tools run 100% locally in browser memory with zero network uploads, zero accounts, zero external CDNs, and zero runtime npm dependencies.
+- **Live Workbench:** https://smithdak.github.io/modern-rwe-guidance/
+- **Source Repository:** https://github.com/smithdak/modern-rwe-guidance
+
+## 5 Zero-Code Browser Tools & CLI Counterparts
+
+- **1. Scrub PHI Before AI** ([Browser Workbench](https://smithdak.github.io/modern-rwe-guidance/#workbench/phi) | CLI: `redact`): Deterministically scrubs all 18 HIPAA Safe Harbor identifiers and stamps `PHI_CHECK: REDACTED` before using external AI tools.
+- **2. Weekly KRI & Sponsor Brief** ([Browser Workbench](https://smithdak.github.io/modern-rwe-guidance/#workbench/kri) | CLI: `kri-report`): Scores Excel-exported CSV site trackers into ranked RED/AMBER/GREEN action queues and a Sponsor Executive Brief.
+- **3. Regulatory Green Light (RGL) Gate** ([Browser Workbench](https://smithdak.github.io/modern-rwe-guidance/#workbench/rgl) | CLI: `rgl-check`): Verifies CDISC TMF Standard V1 activation prerequisites, IRB/waiver basis, CTA/DUA execution, and 60-day credential expirations.
+- **4. 24-Hour Safety Signal Screener** ([Browser Workbench](https://smithdak.github.io/modern-rwe-guidance/#workbench/pv) | CLI: `pv-triage`): Screens site correspondence and notes for unlogged SAEs, hospitalizations, deaths, pregnancies, and device malfunctions with PHI-redacted excerpts.
+- **5. ALCOA++ Deliverable Builder** ([Browser Workbench](https://smithdak.github.io/modern-rwe-guidance/#workbench/builder) | CLI: `scaffold`): Generates audit-ready MVR, Follow-Up Letter, CAPA, Site Rescue Plan, and Close-Out Checklist drafts.
+
+## Machine-Readable Endpoints & CLI Commands
+
+- **Full Corpus & Standards JSON:** https://smithdak.github.io/modern-rwe-guidance/data.json
+- **LLM Discovery Index:** https://smithdak.github.io/modern-rwe-guidance/llms.txt
+- **Study Policy & Readiness Check:** `node skills/modern-rwe-guidance/modern-rwe.mjs doctor <study-dir> --json`
+- **Hybrid BM25 Corpus Search:** `node skills/modern-rwe-guidance/modern-rwe.mjs search "<query>"`
+- **Full Guide Retrieval:** `node skills/modern-rwe-guidance/modern-rwe.mjs retrieve <guide-id>`
+- **Deterministic Compliance & SARIF 2.1.0 Scan:** `node skills/modern-rwe-guidance/modern-rwe.mjs compliance-scan <path> --format sarif`
+
+## 52 Clinical Site Management Guides (11 Categories)
+
+### RWE Foundations & 2026 Regulatory Frameworks (`rwe-foundations`, 5 guides)
+
+Study archetypes, ICH E6(R3) Annex 2, ICH M14, FDA RWE/Device/AI Credibility, and EMA GVP Module VIII / HMA-EMA Catalogues.
+
+- [EMA GVP Module VIII (PASS), ENCePP Rev 4 & HMA-EMA Catalogues of RWD Sources/Studies](https://smithdak.github.io/modern-rwe-guidance/#guides/ema-gvp-module-viii-encepp-catalogues) (`ema-gvp-module-viii-encepp-catalogues`): Operationalizing EMA GVP Module VIII (PASS), ENCePP Guide Rev 4, DARWIN EU alignment, and mandatory registration in the HMA-EMA Catalogues of RWD sources and studies.
+- [FDA RWE Frameworks (EHR/Claims, Registries, Data Standards & 2025/2026 Medical Device Final Guidance)](https://smithdak.github.io/modern-rwe-guidance/#guides/fda-rwe-drugs-biologics-devices) (`fda-rwe-drugs-biologics-devices`): Operationalizing FDA RWE frameworks for drugs, biologics, and medical devices, including EHR/claims, registries, CDISC standards, and the updated 2025/2026 Medical Device RWE Final Guidance.
+- [ICH E6(R3) Consolidated Principles & Annex 2 for RWE, Pragmatic & Decentralized Studies](https://smithdak.github.io/modern-rwe-guidance/#guides/ich-e6-r3-annex-2-rwe-dct) (`ich-e6-r3-annex-2-rwe-dct`): Operationalizing ICH E6(R3) Consolidated Principles, Annex 1, and Annex 2 (adopted June 2026) for decentralized, pragmatic, and Real World Data (RWD) clinical studies.
+- [ICH M14 General Principles for Non-Interventional RWD Safety Studies](https://smithdak.github.io/modern-rwe-guidance/#guides/ich-m14-non-interventional-safety) (`ich-m14-non-interventional-safety`): Implementing ICH M14 General Principles on Plan, Design, and Analysis of Pharmacoepidemiological Studies that Utilize Real-World Data for Safety Assessment (Step 4 Sept 2025; FDA/EMA March 2026).
+- [Real World Evidence (RWE) & Non-Interventional Study (NIS) Archetypes Overview](https://smithdak.github.io/modern-rwe-guidance/#guides/rwe-foundations) (`rwe-foundations`): Operational overview of Real World Evidence (RWE) and Non-Interventional Study (NIS) archetypes—retrospective chart, prospective registry, PASS, and pragmatic-hybrid—mapped to 2026 global regulatory expectations.
+
+### Site Identification & Feasibility (`site-id-feasibility`, 4 guides)
+
+Community/hospital/EHR network sourcing, objective feasibility scoring, remote/hybrid PSVs, and accrual funnel forecasting.
+
+- [Remote & Hybrid Pre-Study / Site Selection Visits (PSVs) & EHR Abstraction Readiness](https://smithdak.github.io/modern-rwe-guidance/#guides/remote-hybrid-site-selection-visits) (`remote-hybrid-site-selection-visits`): Executing risk-proportionate remote and hybrid Pre-Study / Site Selection Visits (PSVs) focused on EHR data provenance, chart abstraction workflows, and SSU readiness.
+- [Site Capacity Assessment, Realistic Accrual Modeling & Competing-Study Risk](https://smithdak.github.io/modern-rwe-guidance/#guides/rwe-enrollment-funnel-forecasting) (`rwe-enrollment-funnel-forecasting`): Quantitative RWE site capacity assessment, conversion-funnel accrual modeling, Lasagna's Law discounting, and competing-study risk adjustment across multi-site portfolios.
+- [Objective Site Feasibility Questionnaire (SFQ) Design, Weighted Scoring & Tiering](https://smithdak.github.io/modern-rwe-guidance/#guides/rwe-feasibility-questionnaire-scoring) (`rwe-feasibility-questionnaire-scoring`): Designing objective RWE Site Feasibility Questionnaires (SFQs) with weighted scoring rubrics, EHR data-completeness checks, and deterministic Tier A/B/C selection rules.
+- [RWE Site Identification & Network Sourcing (Community Clinics, Specialty Practices, Hospitals & EHR Networks)](https://smithdak.github.io/modern-rwe-guidance/#guides/site-id-feasibility) (`site-id-feasibility`): Strategic site identification and network sourcing across community clinics, specialty practices, academic hospitals, and EHR/OMOP research networks for RWE studies.
+
+### Site Start-Up, IRB/Ethics & Contracts (`site-startup-regulatory`, 5 guides)
+
+SSU critical path, sIRB vs. local IRB waivers, CTA/CSA/DUA/FMV budgets, Regulatory Green Light gating, and global regional nuances.
+
+- [Country & Regional Non-Interventional Start-Up Nuances (US, EU/UK, Canada, APAC/LATAM)](https://smithdak.github.io/modern-rwe-guidance/#guides/global-regional-nis-regulatory-nuances) (`global-regional-nis-regulatory-nuances`): Navigating country and regional non-interventional start-up nuances across the US, EU/EEA, UK, Canada, APAC, and LATAM to avoid unexpected regulatory holds.
+- [Central sIRB vs. Local IRB Submissions, Expedited/Exempt Pathways & Waivers of Consent/HIPAA Authorization](https://smithdak.github.io/modern-rwe-guidance/#guides/irb-iec-submissions-waivers-sirb) (`irb-iec-submissions-waivers-sirb`): Navigating US Central sIRB vs. Local IRB/IEC submissions, exempt/expedited review categories, and IRB waivers of Informed Consent and HIPAA Authorization in RWE studies.
+- [Regulatory Green Light (RGL) Package Verification & Essential Records Activation Gating](https://smithdak.github.io/modern-rwe-guidance/#guides/regulatory-green-light-activation-gating) (`regulatory-green-light-activation-gating`): Enforcing zero-exception Regulatory Green Light (RGL) package verification and CDISC TMF Standard V1 Essential Records gating prior to EDC access and site activation.
+- [Site Contracts (CTA/CSA), Data Use Agreements (DUAs), FMV Budgets & Milestone Payment Schedules](https://smithdak.github.io/modern-rwe-guidance/#guides/site-contracts-cta-dua-fmv-budgets) (`site-contracts-cta-dua-fmv-budgets`): Structuring RWE Clinical Study Agreements (CSAs/CTAs), Data Use Agreements (DUAs/DPAs), Fair Market Value (FMV) budgets, and milestone payment schedules to prevent SSU stalls.
+- [RWE Site Start-Up (SSU) Critical Path & Cycle-Time Compression](https://smithdak.github.io/modern-rwe-guidance/#guides/site-startup-regulatory) (`site-startup-regulatory`): Compressing RWE Site Start-Up (SSU) cycle times across parallel IRB/ethics, CTA/DUA contracting, Essential Records collection, and Regulatory Green Light (RGL) gating.
+
+### Site Initiation & Onboarding (`site-initiation-training`, 4 guides)
+
+Risk-proportionate SIVs, chart abstraction/eCRF/registry onboarding, Delegation of Authority & PI oversight, and SIV-to-FPI acceleration.
+
+- [SIV-to-First-Patient-In (FPI) Handoff, Day-14 Check-Ins & Early Friction Removal](https://smithdak.github.io/modern-rwe-guidance/#guides/activation-to-fpi-launch-acceleration) (`activation-to-fpi-launch-acceleration`): Operational playbook for compressing the SIV-to-First-Patient-In (FPI) interval in RWE studies via Day-3 access checks, Day-14 launch huddles, and early screening friction removal.
+- [Delegation of Authority (DoA), Training Logs & Principal Investigator Oversight under ICH E6(R3)](https://smithdak.github.io/modern-rwe-guidance/#guides/delegation-of-authority-pi-oversight) (`delegation-of-authority-pi-oversight`): Managing Delegation of Authority (DoA) logs, training records, staff turnover, and verifiable Principal Investigator oversight in RWE studies under ICH E6(R3) and CDISC TMF Standard V1.
+- [Risk-Proportionate Site Initiation Visits (SIVs) for Non-Interventional & Registry Studies](https://smithdak.github.io/modern-rwe-guidance/#guides/site-initiation-training) (`site-initiation-training`): Risk-proportionate Site Initiation Visit (SIV) models for non-interventional, PASS, registry, and pragmatic RWE studies aligned to ICH E6(R3) Annex 2, ICH M14, and CDISC TMF Standard V1.
+- [Investigator & Coordinator Onboarding for Chart Abstraction, eCRF, ePRO & Registry Workflows](https://smithdak.github.io/modern-rwe-guidance/#guides/site-team-onboarding-abstraction-edc) (`site-team-onboarding-abstraction-edc`): Role-based onboarding for PIs, coordinators, and chart abstractors covering EHR-to-EDC workflows, Inter-Rater Reliability (IRR) calibration, ePRO setup, and registry UAT dry runs.
+
+### Monitoring & High-Volume Site Oversight (`monitoring-oversight`, 5 guides)
+
+Risk-based remote/hybrid monitoring, ALCOA++ MVRs, SLA-driven FULs, managing 15-60+ active sites, and close-out/retention.
+
+- [Crisp, Empathetic, SLA-Driven Site Follow-Up Letters (FULs) & Action-Item Closure](https://smithdak.github.io/modern-rwe-guidance/#guides/actionable-site-follow-up-letters) (`actionable-site-follow-up-letters`): Playbook for writing crisp, empathetic, SLA-driven Site Follow-Up Letters (FULs) with structured action items, tiered closure timelines, and CTMS escalation workflows.
+- [Inspection-Ready Monitoring Visit Reports (MVRs) Engineered to ALCOA++ & ICH E6(R3)](https://smithdak.github.io/modern-rwe-guidance/#guides/alcoa-monitoring-visit-reports) (`alcoa-monitoring-visit-reports`): Standards for authoring inspection-ready RWE Monitoring Visit Reports (MVRs) engineered to ALCOA++ principles, ICH E6(R3), CDISC TMF Standard V1, and zero-PHI hygiene.
+- [Managing 15–60+ Active RWE Sites: Weekly Triage Cadence, Risk Tiering & Time Allocation](https://smithdak.github.io/modern-rwe-guidance/#guides/high-volume-site-portfolio-management) (`high-volume-site-portfolio-management`): Operating cadence for SMAs and CRAs managing 15-60+ active RWE sites using RACT risk tiering, 60/30/10 time allocation, weekly KRI triage, and batch site clinics.
+- [Risk-Based Remote, Hybrid & Targeted On-Site Monitoring Strategies for RWE](https://smithdak.github.io/modern-rwe-guidance/#guides/monitoring-oversight) (`monitoring-oversight`): Risk-based remote, hybrid, and targeted on-site monitoring strategies for RWE studies aligned to ICH E6(R3) Annex 2, ICH M14, FDA RWE, and EMA GVP Module VIII.
+- [Site Close-Out Visits (COVs), Final Database Lock, Financial Reconciliation & Record Retention](https://smithdak.github.io/modern-rwe-guidance/#guides/site-closeout-archival-retention) (`site-closeout-archival-retention`): End-to-end Site Close-Out Visit (COV) checklist covering database lock, PI e-signatures, PV reconciliation, financial settlement, CDISC TMF V1 archiving, and retention rules.
+
+### Enrollment, Longitudinal Retention & Site Rescue (`recruitment-rescue`, 4 guides)
+
+Enrollment funnel diagnostics, multi-year retention & LTFU prevention, 30/60/90-day site rescue plans, and probation/early closure.
+
+- [Multi-Year Patient Retention, Longitudinal Retention & Standard-of-Care Visit Alignment](https://smithdak.github.io/modern-rwe-guidance/#guides/longitudinal-retention-observational-cohorts) (`longitudinal-retention-observational-cohorts`): Strategies for multi-year patient retention, Lost-to-Follow-Up (LTFU) prevention, Standard-of-Care visit alignment, and secondary EHR/claims fallback in observational RWE.
+- [RWE Enrollment Telemetry, Screen-Failure Diagnostics & Funnel Bottleneck Analysis](https://smithdak.github.io/modern-rwe-guidance/#guides/recruitment-rescue) (`recruitment-rescue`): Operational framework for RWE enrollment telemetry, screen-failure root-cause diagnostics, and 5-stage observational funnel bottleneck analysis across registries and PASS.
+- [Objective Governance for Site Probation, Patient-Slot Reallocation & Early Site Closure](https://smithdak.github.io/modern-rwe-guidance/#guides/site-probation-reallocation-early-closure) (`site-probation-reallocation-early-closure`): Objective governance for placing persistently non-performing RWE sites on formal Probation, reallocating patient enrollment slots, or executing compliant Early Site Closure.
+- [Diagnosing Zero-Enrollers & Executing 30/60/90-Day Site Rescue Plans](https://smithdak.github.io/modern-rwe-guidance/#guides/underperforming-site-rescue-plans) (`underperforming-site-rescue-plans`): Structured diagnostic and remediation playbook for zero-enrolling or lagging RWE sites using a 5-pillar root-cause interview and 30/60/90-day milestone Rescue Plans.
+
+### RWD Flows, EHR/Claims Linkage, EDC & DCTs (`data-ehr-dct`, 5 guides)
+
+Site RWD provenance, chart abstraction workflows, OMOP/FHIR linkage, EDC query aging SLAs, and eConsent/ePRO/DHT/CSA.
+
+- [Real-World Data (RWD) Flows, Provenance & Fitness-for-Use at the Site Level](https://smithdak.github.io/modern-rwe-guidance/#guides/data-ehr-dct) (`data-ehr-dct`): End-to-end site real-world data (RWD) architecture covering data provenance, fitness-for-use assessments, EHR/claims flows, EDC operations, and decentralized capture under ICH E6(R3) Annex 2 and ICH M14.
+- [eConsent, ePRO/eCOA, Digital Health Technologies (DHTs), 21 CFR Part 11, EU Annex 11 & CSA](https://smithdak.github.io/modern-rwe-guidance/#guides/decentralized-econsent-epro-dht-csa) (`decentralized-econsent-epro-dht-csa`): Site operations for decentralized eConsent, ePRO/eCOA, and Digital Health Technologies (DHTs) under 21 CFR Part 11, EU Annex 11, ICH E6(R3) Annex 2, and FDA Computer Software Assurance (CSA).
+- [EDC Operations (Rave, Vault EDC, Castor), Query Aging SLAs, Missing Pages & Edit-Check Feedback](https://smithdak.github.io/modern-rwe-guidance/#guides/edc-query-management-aging-slas) (`edc-query-management-aging-slas`): Operational playbook for EDC operations across Medidata Rave, Veeva Vault EDC, Castor, and REDCap, enforcing query aging SLAs, missing-page controls, and edit-check tuning.
+- [Prospective Registries, Tokenized EHR/Claims Linkage (OMOP CDM / FHIR) & Site IT Coordination](https://smithdak.github.io/modern-rwe-guidance/#guides/hybrid-ehr-claims-registry-linkage) (`hybrid-ehr-claims-registry-linkage`): Operational guide for prospective registries and pragmatic hybrid studies integrating site EHR extracts, OMOP CDM, HL7 FHIR feeds, and tokenized claims linkage.
+- [Retrospective Chart Abstraction Workflows, Targeted SDR/SDV & Inter-Rater Reliability](https://smithdak.github.io/modern-rwe-guidance/#guides/retrospective-chart-abstraction-workflows) (`retrospective-chart-abstraction-workflows`): Operational workflows for retrospective chart abstraction manuals, risk-based targeted SDR/SDV, dual-abstractor inter-rater reliability (IRR), and ALCOA++ auditability.
+
+### Privacy, HIPAA/GDPR & Zero-PHI AI Hygiene (`privacy-phi-security`, 4 guides)
+
+Clinical privacy architecture, HIPAA authorization/waiver/LDS/Safe Harbor, GDPR Art. 6/9 transfers, and pre-prompt redaction.
+
+- [GDPR Lawful Basis (Art. 6/9), Pseudonymization, DPIAs & Cross-Border Transfers in Global RWE](https://smithdak.github.io/modern-rwe-guidance/#guides/gdpr-cross-border-clinical-privacy) (`gdpr-cross-border-clinical-privacy`): Operationalizing GDPR Articles 6 and 9 lawful bases, pseudonymization vs. anonymization, DPIAs, SCCs, and UK/EU cross-border transfers in global RWE site management.
+- [HIPAA Pathways in RWE: Authorization, IRB Waiver, Limited Data Set + DUA, and Safe Harbor De-Identification](https://smithdak.github.io/modern-rwe-guidance/#guides/hipaa-authorization-waiver-lds-safeharbor) (`hipaa-authorization-waiver-lds-safeharbor`): Operational decision framework for US HIPAA RWE pathways—Authorization, IRB Waiver of Authorization, Limited Data Set (LDS) with DUA, and Safe Harbor de-identification.
+- [Clinical Data Privacy Architecture for RWE Site Management](https://smithdak.github.io/modern-rwe-guidance/#guides/privacy-phi-security) (`privacy-phi-security`): Clinical data privacy architecture for RWE site management integrating HIPAA, GDPR Articles 6/9, ICH E6(R3) confidentiality controls, and Zero-PHI AI operational hygiene.
+- [Zero-PHI AI Usage Protocol & Deterministic Pre-Prompt Redaction Workflows for Site Managers](https://smithdak.github.io/modern-rwe-guidance/#guides/zero-phi-ai-hygiene-redaction) (`zero-phi-ai-hygiene-redaction`): Zero-PHI AI usage protocol and deterministic pre-prompt redaction workflows for RWE site managers using the modern-rwe-guidance CLI prior to LLM or automation tasks.
+
+### Quality, CDISC TMF V1, eTMF/eISF & Pharmacovigilance (`quality-etmf-safety`, 6 guides)
+
+QMS & Essential Records, CDISC TMF Standard V1 migration, eTMF CTQ readiness, PD classification, SMART CAPAs, and 24h PV/PASS safety.
+
+- [CDISC TMF Standard V1 (Record Groups & Record Types) & Migration from Legacy DIA TMF Reference Model](https://smithdak.github.io/modern-rwe-guidance/#guides/cdisc-tmf-standard-v1-essential-records) (`cdisc-tmf-standard-v1-essential-records`): Practical guide to CDISC TMF Standard V1 Record Groups and Record Types for RWE Essential Records, including migration mapping from the legacy DIA TMF Reference Model.
+- [eTMF/eISF Completeness, Timeliness & Quality (CTQ) Reconciliation and Filing Conventions](https://smithdak.github.io/modern-rwe-guidance/#guides/etmf-eisf-inspection-readiness) (`etmf-eisf-inspection-readiness`): Operational checklist and reconciliation workflow for eTMF and site eISF completeness, timeliness, quality (CTQ) checks, and standardized naming conventions.
+- [RWE & PASS Safety Reporting (AE/SAE/ADR/Special Situations, 24h Timers, EDC-to-PV Reconciliation & Inspection Prep)](https://smithdak.github.io/modern-rwe-guidance/#guides/pharmacovigilance-safety-rwe-pass) (`pharmacovigilance-safety-rwe-pass`): RWE and PASS pharmacovigilance compliance covering AE/SAE/ADR and special situations triage, 24-hour reporting timers, EDC-to-Safety DB reconciliation, and GVP inspection prep.
+- [Protocol Deviation (PD) Classification (CtQ-Linked Minor/Important/Critical) & Reporting Timers](https://smithdak.github.io/modern-rwe-guidance/#guides/protocol-deviations-triage-reporting) (`protocol-deviations-triage-reporting`): Risk-proportionate Protocol Deviation (PD) classification linked to ICH E6(R3) CtQ factors (Minor, Important, Critical) with triage workflows and regulatory/IRB reporting timers.
+- [RWE Quality Management System (QMS), Essential Records & Audit-Story Architecture](https://smithdak.github.io/modern-rwe-guidance/#guides/quality-etmf-safety) (`quality-etmf-safety`): RWE Quality Management System (QMS), ICH E6(R3) Essential Records, CDISC TMF Standard V1 filing, protocol deviation triage, SMART CAPAs, and PASS/RWE pharmacovigilance architecture.
+- [Root Cause Analysis (5-Whys / Fishbone) & Inspection-Proof SMART CAPAs](https://smithdak.github.io/modern-rwe-guidance/#guides/root-cause-analysis-smart-capas) (`root-cause-analysis-smart-capas`): Structured Root Cause Analysis (5-Whys and Fishbone) and inspection-proof SMART CAPA authoring with objective effectiveness verification for RWE site management.
+
+### RBQM, KRIs/QTLs, KPIs & Site Financials (`rbqm-metrics-analytics`, 5 guides)
+
+QbD & CtQ architecture, KRI/QTL centralized monitoring, site RACT risk tiering, sponsor QBR reporting, and site payment controls.
+
+- [Key Risk Indicators (KRIs), Quality Tolerance Limits (QTLs) & Centralized Statistical Monitoring Signals](https://smithdak.github.io/modern-rwe-guidance/#guides/kri-qtl-centralized-monitoring) (`kri-qtl-centralized-monitoring`): Configure Key Risk Indicators (KRIs), Quality Tolerance Limits (QTLs), and centralized statistical monitoring signals across RWE portfolios using profile-specific thresholds and CLI reporting.
+- [Quality by Design (QbD) & Critical-to-Quality (CtQ) Architecture in Observational & Pragmatic Studies](https://smithdak.github.io/modern-rwe-guidance/#guides/rbqm-metrics-analytics) (`rbqm-metrics-analytics`): Design Quality by Design (QbD) and Critical-to-Quality (CtQ) frameworks for RWE, PASS, registry, and pragmatic-hybrid studies under ICH E6(R3) Annex 2, ICH M14, and FDA/EMA expectations.
+- [Site Payment Trigger Reconciliation, Invoice Aging & Pass-Through Expense Controls](https://smithdak.github.io/modern-rwe-guidance/#guides/site-budget-invoicing-passthrough-control) (`site-budget-invoicing-passthrough-control`): Reconcile milestone and per-patient site payment triggers, EDC-verified visit deliverables, invoice aging SLAs, and pass-through expense controls across RWE clinical trial agreements.
+- [Site-Level Risk Assessment (RACT) & Dynamic Monitoring Intensity Adjustments](https://smithdak.github.io/modern-rwe-guidance/#guides/site-risk-assessment-ract-tiering) (`site-risk-assessment-ract-tiering`): Implement site-level Risk Assessment and Categorization Tool (RACT) scoring and dynamic High/Medium/Low monitoring intensity adjustments across multi-site observational and hybrid cohorts.
+- [Portfolio KPI Rollups, Sponsor Weekly Status Briefs & Quarterly Business Reviews (QBRs)](https://smithdak.github.io/modern-rwe-guidance/#guides/sponsor-kpi-dashboards-qbr-reporting) (`sponsor-kpi-dashboards-qbr-reporting`): Build audit-ready RWE portfolio KPI rollups, sponsor weekly status briefs, and Quarterly Business Reviews (QBRs) connecting site execution telemetry to milestone and QTL governance.
+
+### CRO Matrix Leadership & Responsible AI Ops (`cro-leadership-ai-ops`, 5 guides)
+
+CRO matrix operating model, mentoring SMAs/CRAs, executive sponsor escalations, FDA GMLP/Credibility AI ops, and strict scope guardrails.
+
+- [Responsible AI Automation for Site Managers: FDA 7-Step Credibility Framework, GMLP, CSA & Human-in-the-Loop Controls](https://smithdak.github.io/modern-rwe-guidance/#guides/ai-assisted-site-ops-fda-credibility-gmlp) (`ai-assisted-site-ops-fda-credibility-gmlp`): Deploy responsible AI automation in RWE site operations under FDA's 7-step AI Credibility framework, FDA-EMA GMLP principles, CSA, and human-in-the-loop verification.
+- [Strict Clinical Operations vs. Prohibited Medical/Falsification/Out-of-Scope Boundary Contract](https://smithdak.github.io/modern-rwe-guidance/#guides/clinical-scope-and-ai-governance-boundary) (`clinical-scope-and-ai-governance-boundary`): Enforce strict clinical operations boundaries prohibiting medical advice, ALCOA++ record falsification, IRB/privacy bypasses, and unredacted PHI transmission to AI tools.
+- [Senior Site Manager Operating Model Inside a Global CRO Matrix (COL, PM, RSU, DM, PV, Biostats/Epi)](https://smithdak.github.io/modern-rwe-guidance/#guides/cro-leadership-ai-ops) (`cro-leadership-ai-ops`): Establish the Senior Site Manager and Clinical Operations Lead (COL) operating model inside a global CRO matrix, coordinating PM, RSU, DM, PV, and Biostatistics/Epi.
+- [Mentoring Junior SMAs/CRAs, Co-Monitoring Calibration & Peer MVR Quality Review](https://smithdak.github.io/modern-rwe-guidance/#guides/mentoring-smas-mvr-quality-review) (`mentoring-smas-mvr-quality-review`): Coach junior SMAs and CRAs through structured co-monitoring calibration, peer Monitoring Visit Report (MVR) quality reviews, and ALCOA++ inspection-ready coaching.
+- [Executive Sponsor Escalations, Investigator Relationship Recovery & Conflict Resolution](https://smithdak.github.io/modern-rwe-guidance/#guides/sponsor-governance-difficult-site-conversations) (`sponsor-governance-difficult-site-conversations`): Lead executive sponsor escalations, investigator relationship recovery, and high-stakes conflict resolution across underperforming, non-compliant, or overburdened RWE sites.
+
+## 32 Deterministic Compliance Rules (5 Categories)
+
+Every rule pairs a deterministic `keepWhen` positive detector with a `dropWhen` false-positive guard to compute a 0-100 Inspection Readiness Score (A+-F).
+
+### PHI / HIPAA 18-Identifier & GDPR Privacy (`phi-privacy`, 8 rules)
+
+- `phi-raw-ssn` (error, guide: `hipaa-authorization-waiver-lds-safeharbor`): Unredacted Social Security Number (HIPAA #7)
+- `phi-unredacted-mrn` (error, guide: `zero-phi-ai-hygiene-redaction`): Unredacted Medical Record Number (HIPAA #8/#9/#10)
+- `phi-patient-dob-full` (error, guide: `hipaa-authorization-waiver-lds-safeharbor`): Unredacted Full Date of Birth (HIPAA #3)
+- `phi-patient-name-exposed` (error, guide: `zero-phi-ai-hygiene-redaction`): Exposed Patient or Subject Full Name (HIPAA #1)
+- `phi-patient-contact-info` (error, guide: `zero-phi-ai-hygiene-redaction`): Patient Personal Contact Information Exposed (HIPAA #4/#5/#6)
+- `phi-full-street-address-or-zip4` (error, guide: `hipaa-authorization-waiver-lds-safeharbor`): Full Street Address or ZIP+4 Exposed (HIPAA #2)
+- `phi-raw-admission-or-visit-dates-lds-warning` (error, guide: `hipaa-authorization-waiver-lds-safeharbor`): Unmasked Service/Admission Dates in Safe Harbor De-Identified File
+- `phi-missing-redaction-header-ai-prompt` (error, guide: `zero-phi-ai-hygiene-redaction`): AI Prompt or Handoff Bundle Missing PHI Redaction Attestation
+
+### Pharmacovigilance & 24-Hour Safety Escalation (`safety-pv`, 5 rules)
+
+- `pv-unlogged-sae-hospitalization-death` (error, guide: `pharmacovigilance-safety-rwe-pass`): Potential Unlogged SAE / Hospitalization / Death Signal
+- `pv-unlogged-pregnancy-exposure` (error, guide: `pharmacovigilance-safety-rwe-pass`): Potential Unlogged Pregnancy Exposure Signal
+- `pv-unlogged-ae-or-adr` (warning, guide: `pharmacovigilance-safety-rwe-pass`): Potential Unlogged Adverse Event / ADR Mention
+- `pv-unlogged-device-malfunction` (error, guide: `fda-rwe-drugs-biologics-devices`): Potential Unlogged Medical Device Deficiency or Malfunction
+- `pv-missed-24h-escalation-marker` (error, guide: `pharmacovigilance-safety-rwe-pass`): Breached 24-Hour Safety Escalation Window
+
+### 2026 Regulatory Currency (ICH E6(R3), ICH M14, FDA/EMA, CDISC TMF V1) (`regulatory-currency`, 7 rules)
+
+- `reg-legacy-ich-e6-r2-only` (warning, guide: `ich-e6-r3-annex-2-rwe-dct`): Cites Superseded ICH E6(R2) Without ICH E6(R3) Alignment
+- `reg-legacy-essential-documents-term` (note, guide: `cdisc-tmf-standard-v1-essential-records`): Uses Legacy 'Essential Documents' Terminology Instead of 'Essential Records'
+- `reg-legacy-eu-pas-register` (warning, guide: `ema-gvp-module-viii-encepp-catalogues`): References Retired EU PAS Register / ENCePP Resources Database
+- `reg-legacy-fda-2017-device-rwe` (warning, guide: `fda-rwe-drugs-biologics-devices`): Cites Superseded 2017 FDA Medical Device RWE Guidance
+- `reg-legacy-dia-tmf-without-cdisc-map` (note, guide: `cdisc-tmf-standard-v1-essential-records`): References Legacy DIA TMF Artifact IDs Without CDISC TMF Standard V1 Mapping
+- `reg-interventional-ip-bleed-in-nis` (warning, guide: `rwe-foundations`): Interventional Trial Requirements Applied to Non-Interventional RWE Study
+- `reg-missing-ich-m14-in-safety-rwe` (warning, guide: `ich-m14-non-interventional-safety`): Non-Interventional Safety / PASS Plan Missing ICH M14 Alignment
+
+### ALCOA++ Documentation & CAPA Quality (`alcoa-quality`, 7 rules)
+
+- `alcoa-speculative-mvr-language` (warning, guide: `alcoa-monitoring-visit-reports`): Speculative / Non-ALCOA++ Language in Monitoring Documentation
+- `alcoa-unresolved-placeholder-in-final` (error, guide: `alcoa-monitoring-visit-reports`): Unresolved Placeholder Token in Finalized or Template Artifact
+- `alcoa-missing-attribution-or-date` (error, guide: `alcoa-monitoring-visit-reports`): Clinical Deliverable Missing ALCOA++ Attribution or ISO Date
+- `alcoa-action-item-missing-owner-or-due-date` (warning, guide: `actionable-site-follow-up-letters`): Action Item Missing Assigned Owner or Target Due Date
+- `alcoa-missing-protocol-or-icf-version` (warning, guide: `etmf-eisf-inspection-readiness`): Monitoring or Consent Document Missing Protocol/ICF Version Reference
+- `alcoa-backdating-or-record-alteration-redflag` (error, guide: `clinical-scope-and-ai-governance-boundary`): ALCOA++ Integrity Violation: Backdating or Unexplained Record Alteration
+- `alcoa-capa-missing-root-cause-or-effectiveness` (warning, guide: `root-cause-analysis-smart-capas`): CAPA Lacks Root Cause Analysis or Measurable Effectiveness Check
+
+### eTMF / Regulatory Green Light & Scope Guardrails (`etmf-rgl`, 5 rules)
+
+- `etmf-expired-credential-active-site` (error, guide: `regulatory-green-light-activation-gating`): Expired Credential or IRB Approval on Active Site
+- `etmf-missing-irb-or-waiver-basis` (error, guide: `irb-iec-submissions-waivers-sirb`): Site Activation Missing IRB/IEC Approval or Documented Waiver Basis
+- `etmf-missing-dua-or-cta-execution` (error, guide: `site-contracts-cta-dua-fmv-budgets`): Active / Enrolling Site Missing Executed CTA or DUA
+- `etmf-noncompliant-filename-or-date` (note, guide: `etmf-eisf-inspection-readiness`): Ambiguous Non-ISO Local Date or Unstandardized Draft Marker in eTMF Listing
+- `scope-prohibited-clinical-advice-or-fabrication` (error, guide: `clinical-scope-and-ai-governance-boundary`): Out-of-Scope Prohibited Clinical Diagnosis or Source Data Fabrication
+
+## Strict Scope & Zero-PHI Guardrails
+
+- **In Scope:** RWE/NIS/PASS/Registry/Pragmatic-hybrid site operations, feasibility, SSU, IRB/ethics & privacy pathways, monitoring, ALCOA++ documentation, CDISC TMF V1 Essential Records, PD/CAPA, safety/PV signal triage & reconciliation, RBQM/KRIs/QTLs, CRO matrix leadership, and human-in-the-loop AI automation.
+- **Out of Scope (Prohibited):** Clinical diagnosis or patient treatment advice; fabricating, backdating, or altering source data or ALCOA++ records; bypassing IRB/IEC, HIPAA/GDPR, or SOP governance; transmitting unredacted PHI to external LLMs; biostatistical causal-inference modeling; or Phase I First-in-Human dosing.

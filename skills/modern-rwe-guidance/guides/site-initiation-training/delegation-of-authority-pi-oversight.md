@@ -47,7 +47,7 @@ Inspectors cite "rubber-stamp PI oversight" when a PI signs the DoA at launch an
 Run automated checks on site personnel matrices and Essential Records completeness via CLI:
 
 ```bash
-modern-rwe-guidance compliance-scan ./site-014-eisf --rules alcoa,tmf
+modern-rwe-guidance compliance-scan ./site-014-eisf --category alcoa-quality --format markdown
 ```
 
 ## Anti-Patterns & Inspection Findings

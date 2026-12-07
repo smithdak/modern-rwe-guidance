@@ -2,6 +2,16 @@
 
 All notable changes to `modern-rwe-guidance` will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- **Brand, Technical SEO & AI Discovery (`docs/` & `assets/`):** Added `<meta name="description">`, canonical URL, Open Graph & Twitter card meta tags, valid `SoftwareApplication` JSON-LD structured data, and inline SVG data-URI favicon to `docs/index.html`; updated `src/build/build-docs.ts` to emit `docs/robots.txt`, `docs/sitemap.xml`, and `docs/llms.txt` indexing all 52 guides and 5 browser/CLI workflows; generated `1280x640` `assets/social-preview.png` and bundled `docs/social-preview.png`.
+- **Expanded Workbench & Automation Tests:** Added regression assertions in `tests/docs-workbench.test.ts` and `tests/automate.test.ts` covering SEO/discovery artifacts, `1280x640` PNG header verification, Browser-vs-CLI parity markers, `OVERDOSE_OFF_LABEL_LOE` PV triage, RGL missing ISO date checks, and KRI aged-query QTL warnings.
+
+### Changed
+- **Zero-Code Browser Workbench Parity (`docs/app.js`, `docs/styles.css`, `GETTING_STARTED_NO_CODE.md`, `README.md`):** Guarded `localStorage` theme access for strict `file://`/private-mode browsers; aligned all 5 browser tools with CLI engines (Markdown `# ` PHI header placement + note counts, KRI JSON upload + column aliases + `ZERO_ENROLLER` startup guard + `maxPortfolioQueriesGt30dPerSite` QTL warning, RGL JSON upload + `date_iso` validation, PV `OVERDOSE_OFF_LABEL_LOE` + 3-line context + benign line skips, and live ALCOA++/PHI badge audit in Doc Builder); enhanced `@media print` for inspection binder printing; and harmonized zero-code button/badge labels.
+- **Agent Experience & Corpus CLI Accuracy (`guides/`, `skills-src/`):** Reconciled all 6 `SKILL.md` command references and 7 surgical guide fixes (`site-initiation-training/` CLI flags/scaffold types, `GUIDE_REF` macros in `remote-hybrid-site-selection-visits.md` and `quality-etmf-safety.md`, and Markdown table spacing in `data-ehr-dct.md`).
+
 ## [1.0.0] - 2026-12-06
 
 ### Added

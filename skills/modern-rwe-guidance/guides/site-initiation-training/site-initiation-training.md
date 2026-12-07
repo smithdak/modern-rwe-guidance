@@ -45,8 +45,8 @@ Keep live SIV delivery focused on practical execution rather than reading the pr
 Generate consistent SIV agendas, attendance logs, and follow-up letter scaffolds offline using the repository CLI:
 
 ```bash
-modern-rwe-guidance scaffold siv-agenda --study-type prospective-registry --tier 2 --out ./siv-pack
-modern-rwe-guidance compliance-scan ./siv-pack/siv-follow-up-draft.md --strict
+modern-rwe-guidance scaffold siv-agenda --profile prospective-registry --output ./siv-pack/siv-agenda.md
+modern-rwe-guidance compliance-scan ./siv-pack/siv-agenda.md --fail-on-findings
 ```
 
 ## Anti-Patterns & Inspection Findings

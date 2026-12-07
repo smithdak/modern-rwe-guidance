@@ -44,8 +44,8 @@ During the Day-14 Check-In, diagnose operational bottlenecks using objective fun
 Track activation-to-FPI velocity across your site portfolio using the repository CLI:
 
 ```bash
-modern-rwe-guidance kri-report --input ./ctms-launch-metrics.csv --focus activation-to-fpi --threshold-days 30
-modern-rwe-guidance scaffold day14-checkin --site-tier medium
+modern-rwe-guidance kri-report ./ctms-launch-metrics.csv --format markdown
+modern-rwe-guidance scaffold site-rescue-plan --study RWE-STUDY-2026-01 --site SITE-101 --output ./day14-rescue-draft.md
 ```
 
 ## Anti-Patterns & Inspection Findings

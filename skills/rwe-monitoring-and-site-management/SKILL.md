@@ -23,7 +23,7 @@ Use this skill pack when planning or executing remote/hybrid risk-based monitori
 1. Scan any site emails, call notes, or raw visit notes for PHI and 24-hour PV signals **before** reading or drafting:
    ```bash
    modern-rwe-guidance compliance-scan <site-notes-or-dir> --phi-only --format markdown
-   modern-rwe-guidance redact <raw-call-notes.md> --out <clean-call-notes.md>
+   modern-rwe-guidance redact <raw-call-notes.md> --out <clean-dir>
    modern-rwe-guidance pv-triage <site-notes-or-dir> --format markdown
    ```
 2. Check active study policy and run deterministic weekly KRI portfolio triage:
@@ -38,10 +38,10 @@ Use this skill pack when planning or executing remote/hybrid risk-based monitori
    ```
 4. Scaffold structured MVRs, FULs, Rescue Plans, or Close-Out Checklists:
    ```bash
-   modern-rwe-guidance scaffold mvr --study <STUDY_ID> --site <SITE_ID> --out <path>
-   modern-rwe-guidance scaffold ful --study <STUDY_ID> --site <SITE_ID> --out <path>
-   modern-rwe-guidance scaffold site-rescue-plan --study <STUDY_ID> --site <SITE_ID> --out <path>
-   modern-rwe-guidance scaffold closeout-checklist --study <STUDY_ID> --site <SITE_ID> --out <path>
+   modern-rwe-guidance scaffold mvr --study <STUDY_ID> --site <SITE_ID> --output <path>
+   modern-rwe-guidance scaffold ful --study <STUDY_ID> --site <SITE_ID> --output <path>
+   modern-rwe-guidance scaffold site-rescue-plan --study <STUDY_ID> --site <SITE_ID> --output <path>
+   modern-rwe-guidance scaffold closeout-checklist --study <STUDY_ID> --site <SITE_ID> --output <path>
    ```
 5. Verify every finished MVR, FUL, or Rescue Plan with `compliance-scan` before reviewer submission:
    ```bash
