@@ -67,7 +67,7 @@ export function collectSourceGuides(repoRoot: string): RawGuideRecord[] {
     }
     const files = readdirSync(catDir)
       .filter((f) => f.endsWith(".md"))
-      .sort((a, b) => a.localeCompare(b));
+      .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 
     for (const file of files) {
       const id = file.slice(0, -3);
