@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern RWE Guidance — Offline Explorer</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">RWE</div>
+      <div>
+        <h1>Modern RWE Guidance</h1>
+        <p class="subtitle">Offline-First 2026 Clinical Site Management Corpus, Compliance/PHI/PV Scanner &amp; Site-Ops CLI</p>
+      </div>
+    </div>
+    <div class="meta-pills" id="metaPills"></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Explorer Views">
+    <button class="tab active" data-view="guides">1. Guide Corpus (52)</button>
+    <button class="tab" data-view="rules">2. Scanner Rules (32)</button>
+    <button class="tab" data-view="automation">3. Automation &amp; Templates</button>
+    <button class="tab" data-view="standards">4. 2026 Standards &amp; KRIs</button>
+    <button class="tab" data-view="evals">5. Eval Calibration (14)</button>
+  </nav>
+
+  <main class="container">
+    <section id="view-guides" class="view active">
+      <div class="toolbar">
+        <input type="search" id="guideSearch" placeholder="Search 52 guides (e.g., ICH M14, CDISC TMF, HIPAA waiver, MVR, PASS, rescue)..." />
+        <select id="categoryFilter"><option value="">All 11 Categories</option></select>
+        <select id="profileFilter">
+          <option value="">All Study Profiles</option>
+          <option value="retrospective-chart">retrospective-chart</option>
+          <option value="prospective-registry">prospective-registry</option>
+          <option value="pass-safety">pass-safety</option>
+          <option value="pragmatic-hybrid">pragmatic-hybrid</option>
+        </select>
+      </div>
+      <div class="split-pane">
+        <aside class="list-pane" id="guideList"></aside>
+        <article class="detail-pane" id="guideDetail"></article>
+      </div>
+    </section>
+
+    <section id="view-rules" class="view">
+      <div class="toolbar">
+        <input type="search" id="ruleSearch" placeholder="Filter 32 compliance, PHI, PV, regulatory, or ALCOA++ rules..." />
+        <select id="ruleCategoryFilter">
+          <option value="">All Categories</option>
+          <option value="phi-privacy">phi-privacy (8)</option>
+          <option value="safety-pv">safety-pv (5)</option>
+          <option value="regulatory-currency">regulatory-currency (7)</option>
+          <option value="alcoa-quality">alcoa-quality (7)</option>
+          <option value="etmf-rgl">etmf-rgl (5)</option>
+        </select>
+        <select id="severityFilter">
+          <option value="">All Severities</option>
+          <option value="error">error</option>
+          <option value="warning">warning</option>
+          <option value="note">note</option>
+        </select>
+      </div>
+      <div id="rulesTableWrap"></div>
+    </section>
+
+    <section id="view-automation" class="view">
+      <div class="cards-grid" id="automationCards"></div>
+      <div class="toolbar" style="margin-top: 1.5rem;">
+        <select id="templateSelect"></select>
+      </div>
+      <pre class="code-viewer" id="templateViewer"></pre>
+    </section>
+
+    <section id="view-standards" class="view">
+      <div id="standardsWrap"></div>
+    </section>
+
+    <section id="view-evals" class="view">
+      <div id="evalsWrap"></div>
+    </section>
+  </main>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

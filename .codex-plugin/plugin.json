@@ -1,0 +1,26 @@
+{
+  "name": "modern-rwe-guidance",
+  "version": "1.0.0",
+  "description": "Offline-first Real World Evidence (RWE) and clinical site management guidance corpus, compliance/PHI/PV scanner, task-automation CLI, and multi-agent skill suite for Senior Site Managers.",
+  "author": {
+    "name": "Modern RWE Guidance Contributors"
+  },
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Modern RWE Guidance",
+    "shortDescription": "Offline RWE site management guidance, PHI/PV compliance scanner, and clinical site-ops automation.",
+    "longDescription": "52 authoritative 2026 RWE guides (ICH E6(R3) Annex 2, ICH M14, FDA RWE/Device/AI Credibility, EMA GVP Module VIII, HMA-EMA Catalogues, CDISC TMF V1, HIPAA/GDPR), a 32-rule PHI/PV/ALCOA++ compliance scanner, and 5 deterministic CLI automations (redact, kri-report, rgl-check, pv-triage, scaffold).",
+    "developerName": "Modern RWE Guidance Contributors",
+    "category": "Clinical Operations & Compliance",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Audit this RWE study workspace for PHI, unlogged 24h safety signals, and ALCOA++ gaps using modern-rwe-guidance.",
+      "Generate a weekly RBQM KRI portfolio report and Regulatory Green Light audit using modern-rwe-guidance."
+    ]
+  }
+}

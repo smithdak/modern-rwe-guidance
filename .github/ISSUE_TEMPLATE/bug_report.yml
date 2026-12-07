@@ -1,0 +1,25 @@
+name: Bug Report
+description: Report a CLI, scanner, automation, or build issue in modern-rwe-guidance
+labels: ["bug"]
+body:
+  - type: input
+    id: node_version
+    attributes:
+      label: Node.js Version
+      placeholder: "v22.x / v24.x"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating System
+      placeholder: "Windows 11 / macOS / Ubuntu"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce (with synthetic non-PHI example)
+      description: Never include real patient PHI, sponsor proprietary IDs, or personal paths.
+    validations:
+      required: true

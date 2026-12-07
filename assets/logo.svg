@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Modern RWE Guidance Logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f4c5c"/>
+      <stop offset="100%" stop-color="#1b7f79"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e0fbfc"/>
+      <stop offset="100%" stop-color="#98f5e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#bgGrad)"/>
+  <path d="M64 18 L100 32 V62 C100 84 84 102 64 110 C44 102 28 84 28 62 V32 Z" fill="none" stroke="url(#shieldGrad)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M40 66 H52 L58 50 L66 78 L73 58 L78 66 H88" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="90" cy="36" r="5" fill="#98f5e1"/>
+</svg>

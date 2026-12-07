@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security & PHI Disclosures
+    url: https://github.com/smithdak/modern-rwe-guidance/security/policy
+    about: Please review SECURITY.md before reporting security or privacy issues.

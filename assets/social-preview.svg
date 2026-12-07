@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Modern RWE Guidance Social Preview">
+  <defs>
+    <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b2530"/>
+      <stop offset="55%" stop-color="#0f4c5c"/>
+      <stop offset="100%" stop-color="#146c6e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#heroGrad)"/>
+  <g opacity="0.14" stroke="#98f5e1" stroke-width="1.5" fill="none">
+    <circle cx="1060" cy="180" r="170"/>
+    <circle cx="1060" cy="180" r="240"/>
+    <path d="M0 500 Q320 420 640 500 T1280 480"/>
+  </g>
+  <g transform="translate(88, 96)">
+    <rect width="96" height="96" rx="20" fill="#1b7f79" stroke="#98f5e1" stroke-width="2.5"/>
+    <path d="M48 16 L76 27 V49 C76 66 64 79 48 85 C32 79 20 66 20 49 V27 Z" fill="none" stroke="#e0fbfc" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M30 52 H39 L44 40 L50 61 L55 46 L59 52 H66" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="88" y="264" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="60" font-weight="700" fill="#ffffff">Modern RWE Guidance</text>
+  <text x="88" y="324" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" fill="#bfeef0">Offline-First RWE &amp; Clinical Site Management Corpus, Scanner &amp; CLI</text>
+  <g transform="translate(88, 386)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="600">
+    <rect x="0" y="0" width="210" height="48" rx="10" fill="#0d3b46" stroke="#56cfe1"/>
+    <text x="105" y="31" text-anchor="middle" fill="#e0fbfc">52 Guides (2026)</text>
+    <rect x="230" y="0" width="230" height="48" rx="10" fill="#0d3b46" stroke="#56cfe1"/>
+    <text x="345" y="31" text-anchor="middle" fill="#e0fbfc">32 PHI / PV Rules</text>
+    <rect x="480" y="0" width="250" height="48" rx="10" fill="#0d3b46" stroke="#56cfe1"/>
+    <text x="605" y="31" text-anchor="middle" fill="#e0fbfc">5 Site-Ops CLI Tools</text>
+    <rect x="750" y="0" width="240" height="48" rx="10" fill="#0d3b46" stroke="#56cfe1"/>
+    <text x="870" y="31" text-anchor="middle" fill="#e0fbfc">Zero Runtime Deps</text>
+  </g>
+  <text x="88" y="518" font-family="ui-monospace, Consolas, monospace" font-size="20" fill="#98f5e1">ICH E6(R3) Annex 2 · ICH M14 · FDA RWE/Device · EMA GVP VIII · CDISC TMF V1 · HIPAA/GDPR</text>
+</svg>

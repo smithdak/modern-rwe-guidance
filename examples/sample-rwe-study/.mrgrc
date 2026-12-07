@@ -1,0 +1,7 @@
+{
+  "studyProfile": "prospective-registry",
+  "jurisdictions": ["US-FDA", "EU-EMA"],
+  "phiGuardStrict": true,
+  "allowExperimentalGuides": false,
+  "telemetry": false
+}

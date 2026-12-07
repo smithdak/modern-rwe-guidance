@@ -1,0 +1,109 @@
+{
+  "version": "2026.1",
+  "profiles": {
+    "retrospective-chart": {
+      "thresholds": {
+        "enrollmentAttainmentAmberPct": 75,
+        "enrollmentAttainmentRedPct": 50,
+        "openQueriesAmber": 15,
+        "openQueriesRed": 30,
+        "queriesGt30dAmber": 3,
+        "queriesGt30dRed": 8,
+        "overdueActionItemsAmber": 2,
+        "overdueActionItemsRed": 5,
+        "etmfCompletenessAmberPct": 90,
+        "etmfCompletenessRedPct": 80,
+        "majorPdsAmber": 1,
+        "majorPdsRed": 3,
+        "activationDaysAmber": 45,
+        "activationDaysRed": 75,
+        "daysSinceLastEnrollmentAmber": 21,
+        "daysSinceLastEnrollmentRed": 45
+      },
+      "studyQtls": {
+        "maxRedSitesPctAmber": 15,
+        "maxRedSitesPctRed": 25,
+        "minPortfolioEtmfPct": 90,
+        "maxPortfolioQueriesGt30dPerSite": 5
+      }
+    },
+    "prospective-registry": {
+      "thresholds": {
+        "enrollmentAttainmentAmberPct": 70,
+        "enrollmentAttainmentRedPct": 45,
+        "openQueriesAmber": 12,
+        "openQueriesRed": 25,
+        "queriesGt30dAmber": 2,
+        "queriesGt30dRed": 6,
+        "overdueActionItemsAmber": 2,
+        "overdueActionItemsRed": 4,
+        "etmfCompletenessAmberPct": 92,
+        "etmfCompletenessRedPct": 85,
+        "majorPdsAmber": 1,
+        "majorPdsRed": 3,
+        "activationDaysAmber": 60,
+        "activationDaysRed": 90,
+        "daysSinceLastEnrollmentAmber": 30,
+        "daysSinceLastEnrollmentRed": 60
+      },
+      "studyQtls": {
+        "maxRedSitesPctAmber": 15,
+        "maxRedSitesPctRed": 25,
+        "minPortfolioEtmfPct": 92,
+        "maxPortfolioQueriesGt30dPerSite": 4
+      }
+    },
+    "pass-safety": {
+      "thresholds": {
+        "enrollmentAttainmentAmberPct": 75,
+        "enrollmentAttainmentRedPct": 50,
+        "openQueriesAmber": 8,
+        "openQueriesRed": 18,
+        "queriesGt30dAmber": 1,
+        "queriesGt30dRed": 4,
+        "overdueActionItemsAmber": 1,
+        "overdueActionItemsRed": 3,
+        "etmfCompletenessAmberPct": 95,
+        "etmfCompletenessRedPct": 88,
+        "majorPdsAmber": 1,
+        "majorPdsRed": 2,
+        "activationDaysAmber": 60,
+        "activationDaysRed": 90,
+        "daysSinceLastEnrollmentAmber": 30,
+        "daysSinceLastEnrollmentRed": 60
+      },
+      "studyQtls": {
+        "maxRedSitesPctAmber": 10,
+        "maxRedSitesPctRed": 20,
+        "minPortfolioEtmfPct": 95,
+        "maxPortfolioQueriesGt30dPerSite": 2
+      }
+    },
+    "pragmatic-hybrid": {
+      "thresholds": {
+        "enrollmentAttainmentAmberPct": 75,
+        "enrollmentAttainmentRedPct": 50,
+        "openQueriesAmber": 10,
+        "openQueriesRed": 22,
+        "queriesGt30dAmber": 2,
+        "queriesGt30dRed": 5,
+        "overdueActionItemsAmber": 2,
+        "overdueActionItemsRed": 4,
+        "etmfCompletenessAmberPct": 92,
+        "etmfCompletenessRedPct": 85,
+        "majorPdsAmber": 1,
+        "majorPdsRed": 3,
+        "activationDaysAmber": 60,
+        "activationDaysRed": 90,
+        "daysSinceLastEnrollmentAmber": 25,
+        "daysSinceLastEnrollmentRed": 50
+      },
+      "studyQtls": {
+        "maxRedSitesPctAmber": 15,
+        "maxRedSitesPctRed": 25,
+        "minPortfolioEtmfPct": 92,
+        "maxPortfolioQueriesGt30dPerSite": 3
+      }
+    }
+  }
+}

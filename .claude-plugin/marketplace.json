@@ -1,0 +1,15 @@
+{
+  "name": "modern-rwe",
+  "description": "Offline-first Real World Evidence (RWE), non-interventional clinical site management, and regulatory compliance plugins for CRO and sponsor delivery teams.",
+  "owner": {
+    "name": "Modern RWE Guidance Contributors"
+  },
+  "plugins": [
+    {
+      "name": "modern-rwe-guidance",
+      "source": "./",
+      "description": "Offline-first RWE & clinical site management guidance corpus, 32-rule PHI/PV/ALCOA++ scanner, and site-ops automation CLI.",
+      "version": "1.0.0"
+    }
+  ]
+}

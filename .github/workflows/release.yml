@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Verify & Publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run full preflight & docs build
+        run: |
+          npm run preflight
+          npm run build:docs
+
+      - name: Generate tarball & checksums
+        run: |
+          npm pack
+          sha256sum modern-rwe-guidance-*.tgz > SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            modern-rwe-guidance-*.tgz
+            SHA256SUMS.txt
+          generate_release_notes: true

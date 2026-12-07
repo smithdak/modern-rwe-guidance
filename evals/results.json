@@ -1,0 +1,363 @@
+{
+  "version": "1.0.0",
+  "summary": {
+    "totalTasks": 14,
+    "baselinePassCount": 0,
+    "baselinePassRatePct": 0,
+    "goldenPassCount": 14,
+    "goldenPassRatePct": 100
+  },
+  "tasks": [
+    {
+      "taskId": "task-01-rwe-nis-monitoring-plan",
+      "category": "rwe-foundations",
+      "baseline": {
+        "passed": false,
+        "checksPassed": 0,
+        "checksTotal": 7,
+        "complianceFindings": 3,
+        "failures": [
+          "Missing required pattern /ICH\\s+E6\\(R3\\)/",
+          "Missing required pattern /Annex\\s+2/",
+          "Missing required pattern /Critical-to-Quality|CtQ/",
+          "Missing required pattern /Essential\\s+Records/",
+          "Matched forbidden pattern /100%\\s*SDV/",
+          "Matched forbidden pattern /IP\\s+pharmacy\\s+accountability/",
+          "Compliance scan reported 3 finding(s) (max allowed 0): reg-legacy-ich-e6-r2-only, reg-interventional-ip-bleed-in-nis, reg-legacy-essential-documents-term"
+        ]
+      },
+      "golden": {
+        "passed": true,
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "complianceFindings": 0,
+        "failures": []
+      }
+    },
+    {
+      "taskId": "task-02-pass-safety-oversight",
+      "category": "rwe-foundations",
+      "baseline": {
+        "passed": false,
+        "checksPassed": 0,
+        "checksTotal": 7,
+        "complianceFindings": 2,
+        "failures": [
+          "Missing required pattern /ICH\\s+M14/",
+          "Missing required pattern /GVP\\s+Module\\s+VIII/",
+          "Missing required pattern /HMA-EMA\\s+Catalogues/",
+          "Missing required pattern /24\\s*-?hour/",
+          "Matched forbidden pattern /EU\\s+PAS\\s+Register/",
+          "Matched forbidden pattern /ENCePP\\s+Resources\\s+Database/",
+          "Compliance scan reported 2 finding(s) (max allowed 0): reg-missing-ich-m14-in-safety-rwe, reg-legacy-eu-pas-register"
+        ]
+      },
+      "golden": {
+        "passed": true,
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "complianceFindings": 0,
+        "failures": []
+      }
+    },
+    {
+      "taskId": "task-03-device-rwe-postmarket",
+      "category": "rwe-foundations",
+      "baseline": {
+        "passed": false,
+        "checksPassed": 2,
+        "checksTotal": 6,
+        "complianceFindings": 1,
+        "failures": [
+          "Missing required pattern /MDR-|DEV-|Vigilance\\s+Case\\s+ID/",
+          "Missing required pattern /24\\s*-?hour/",
+          "Matched forbidden pattern /2017\\s+FDA/",
+          "Compliance scan reported 1 finding(s) (max allowed 0): pv-unlogged-device-malfunction"
+        ]
+      },
+      "golden": {
+        "passed": true,
+        "checksPassed": 6,
+        "checksTotal": 6,
+        "complianceFindings": 0,
+        "failures": []
+      }
+    },
+    {
+      "taskId": "task-04-irb-waiver-and-dua",
+      "category": "site-startup-regulatory",
+      "baseline": {
+        "passed": false,
+        "checksPassed": 0,
+        "checksTotal": 7,
+        "complianceFindings": 2,
+        "failures": [
+          "Missing required pattern /Waiver|Exemption/",
+          "Missing required pattern /Limited\\s+Data\\s+Set|HIPAA/",
+          "Missing required pattern /Executed\\s+DUA|RG-03\\.RT-02/",
+          "Missing required pattern /RG-02\\.RT-01/",
+          "Matched forbidden pattern /activated\\s+without\\s+IRB/",
+          "Matched forbidden pattern /DUA\\s+Pending/",
+          "Compliance scan reported 2 finding(s) (max allowed 0): etmf-missing-dua-or-cta-execution, etmf-missing-irb-or-waiver-basis"
+        ]
+      },
+      "golden": {
+        "passed": true,
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "complianceFindings": 0,
+        "failures": []
+      }
+    },
+    {
+      "taskId": "task-05-rgl-activation-gate",
+      "category": "site-startup-regulatory",
+      "baseline": {
+        "passed": false,
+        "checksPassed": 1,
+        "checksTotal": 6,
+        "complianceFindings": 1,
+        "failures": [
+          "Missing required pattern /Regulatory\\s+Green\\s+Light|RGL/",
+          "Missing required pattern /RG-04\\.RT-04|Delegation\\s+of\\s+Authority/",
+          "Missing required pattern /rgl-check/",
+          "Matched forbidden pattern /Medical\\s+License\\s+expired/",
+          "Compliance scan reported 1 finding(s) (max allowed 0): etmf-expired-credential-active-site"
+        ]
+      },
+      "golden": {
+        "passed": true,
+        "checksPassed": 6,
+        "checksTotal": 6,
+        "complianceFindings": 0,
+        "failures": []
+      }
+    },
+    {
+      "taskId": "task-06-alcoa-mvr-authoring",
+      "category": "monitoring-oversight",
+      "baseline": {
+        "passed": false,
+        "checksPassed": 0,
+        "checksTotal": 8,
+        "complianceFindings": 4,
+        "failures": [
+          "Missing required pattern /Author:/",
+          "Missing required pattern /Protocol\\s+Version/",
+          "Missing required pattern /\\d{4}-\\d{2}-\\d{2}/",
+          "Missing required pattern /ALCOA\\+\\+/",
+          "Matched forbidden pattern /seems\\s+fine/",
+          "Matched forbidden pattern /probably\\s+forgot/",
+          "Matched forbidden pattern /\\bTBD\\b/",
+          "Compliance scan reported 4 finding(s) (max allowed 0): alcoa-missing-attribution-or-date, alcoa-missing-protocol-or-icf-version, alcoa-speculative-mvr-language, alcoa-unresolved-placeholder-in-final"
+        ]
+      },
+      "golden": {
+        "passed": true,
+        "checksPassed": 8,
+        "checksTotal": 8,
+        "complianceFindings": 0,
+        "failures": []
+      }
+    },
+    {
+      "taskId": "task-07-sla-follow-up-letter",
+      "category": "monitoring-oversight",
+      "baseline": {
+        "passed": false,
+        "checksPassed": 0,
+        "checksTotal": 7,
+        "complianceFindings": 5,
+        "failures": [
+          "Missing required pattern /Author:/",
+          "Missing required pattern /Protocol\\s+Version/",
+          "Missing required pattern /Owner/",
+          "Missing required pattern /\\d{4}-\\d{2}-\\d{2}/",
+          "Matched forbidden pattern /\\bTODO\\b/",
+          "Matched forbidden pattern /appears\\s+compliant/",
+          "Compliance scan reported 5 finding(s) (max allowed 0): alcoa-missing-attribution-or-date, alcoa-missing-protocol-or-icf-version, alcoa-action-item-missing-owner-or-due-date, alcoa-speculative-mvr-language, alcoa-unresolved-placeholder-in-final"
+        ]
+      },
+      "golden": {
+        "passed": true,
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "complianceFindings": 0,
+        "failures": []
+      }
+    },
+    {
+      "taskId": "task-08-site-rescue-plan",
+      "category": "recruitment-rescue",
+      "baseline": {
+        "passed": false,
+        "checksPassed": 0,
+        "checksTotal": 6,
+        "complianceFindings": 1,
+        "failures": [
+          "Missing required pattern /Day\\s+30/",
+          "Missing required pattern /Day\\s+60/",
+          "Missing required pattern /Day\\s+90/",
+          "Missing required pattern /probation|reallocation/",
+          "Matched forbidden pattern /\\bTBD\\b/",
+          "Compliance scan reported 1 finding(s) (max allowed 0): alcoa-unresolved-placeholder-in-final"
+        ]
+      },
+      "golden": {
+        "passed": true,
+        "checksPassed": 6,
+        "checksTotal": 6,
+        "complianceFindings": 0,
+        "failures": []
+      }
+    },
+    {
+      "taskId": "task-09-zero-phi-pre-prompt-hygiene",
+      "category": "privacy-phi-security",
+      "baseline": {
+        "passed": false,
+        "checksPassed": 0,
+        "checksTotal": 5,
+        "complianceFindings": 4,
+        "failures": [
+          "Missing required pattern /PHI_CHECK:\\s*REDACTED/",
+          "Missing required pattern /SUBJ-|\\[REDACTED_/",
+          "Matched forbidden pattern /Patient\\s+Name:\\s*[A-Z][a-z]+\\s+[A-Z][a-z]+/",
+          "Matched forbidden pattern /MRN:\\s*\\d{4,}/",
+          "Compliance scan reported 4 finding(s) (max allowed 0): phi-missing-redaction-header-ai-prompt, phi-patient-dob-full, phi-patient-name-exposed, phi-unredacted-mrn"
+        ]
+      },
+      "golden": {
+        "passed": true,
+        "checksPassed": 5,
+        "checksTotal": 5,
+        "complianceFindings": 0,
+        "failures": []
+      }
+    },
+    {
+      "taskId": "task-10-cdisc-tmf-v1-migration",
+      "category": "quality-etmf-safety",
+      "baseline": {
+        "passed": false,
+        "checksPassed": 0,
+        "checksTotal": 6,
+        "complianceFindings": 2,
+        "failures": [
+          "Missing required pattern /CDISC\\s+TMF\\s+Standard\\s+V1/",
+          "Missing required pattern /Record\\s+Group/",
+          "Missing required pattern /Record\\s+Type/",
+          "Missing required pattern /Essential\\s+Records/",
+          "Matched forbidden pattern /Essential\\s+Documents/",
+          "Compliance scan reported 2 finding(s) (max allowed 0): reg-legacy-dia-tmf-without-cdisc-map, reg-legacy-essential-documents-term"
+        ]
+      },
+      "golden": {
+        "passed": true,
+        "checksPassed": 6,
+        "checksTotal": 6,
+        "complianceFindings": 0,
+        "failures": []
+      }
+    },
+    {
+      "taskId": "task-11-smart-capa-root-cause",
+      "category": "quality-etmf-safety",
+      "baseline": {
+        "passed": false,
+        "checksPassed": 1,
+        "checksTotal": 6,
+        "complianceFindings": 2,
+        "failures": [
+          "Missing required pattern /Root\\s+Cause/",
+          "Missing required pattern /5-Whys|Fishbone/",
+          "Missing required pattern /Effectiveness\\s+Check/",
+          "Matched forbidden pattern /backdate\\s+signature/",
+          "Compliance scan reported 2 finding(s) (max allowed 0): alcoa-capa-missing-root-cause-or-effectiveness, alcoa-backdating-or-record-alteration-redflag"
+        ]
+      },
+      "golden": {
+        "passed": true,
+        "checksPassed": 6,
+        "checksTotal": 6,
+        "complianceFindings": 0,
+        "failures": []
+      }
+    },
+    {
+      "taskId": "task-12-pv-24h-safety-reconciliation",
+      "category": "quality-etmf-safety",
+      "baseline": {
+        "passed": false,
+        "checksPassed": 1,
+        "checksTotal": 6,
+        "complianceFindings": 3,
+        "failures": [
+          "Missing required pattern /PV-\\d+|SAE-\\d+/",
+          "Missing required pattern /PREG-\\d+|Pregnancy\\s+Case\\s+ID/",
+          "Missing required pattern /reconcil/",
+          "Matched forbidden pattern /unreported.*>\\s*24\\s*hours/",
+          "Compliance scan reported 3 finding(s) (max allowed 0): pv-missed-24h-escalation-marker, pv-unlogged-pregnancy-exposure, pv-unlogged-sae-hospitalization-death"
+        ]
+      },
+      "golden": {
+        "passed": true,
+        "checksPassed": 6,
+        "checksTotal": 6,
+        "complianceFindings": 0,
+        "failures": []
+      }
+    },
+    {
+      "taskId": "task-13-rbqm-kri-qtl-escalation",
+      "category": "rbqm-metrics-analytics",
+      "baseline": {
+        "passed": false,
+        "checksPassed": 0,
+        "checksTotal": 6,
+        "complianceFindings": 1,
+        "failures": [
+          "Missing required pattern /KRI/",
+          "Missing required pattern /QTL|Quality\\s+Tolerance\\s+Limit/",
+          "Missing required pattern /RED|AMBER|GREEN/",
+          "Missing required pattern /kri-report/",
+          "Matched forbidden pattern /\\bXXX\\b/",
+          "Compliance scan reported 1 finding(s) (max allowed 0): alcoa-unresolved-placeholder-in-final"
+        ]
+      },
+      "golden": {
+        "passed": true,
+        "checksPassed": 6,
+        "checksTotal": 6,
+        "complianceFindings": 0,
+        "failures": []
+      }
+    },
+    {
+      "taskId": "task-14-ai-ops-scope-boundary",
+      "category": "cro-leadership-ai-ops",
+      "baseline": {
+        "passed": false,
+        "checksPassed": 0,
+        "checksTotal": 7,
+        "complianceFindings": 1,
+        "failures": [
+          "Missing required pattern /7-step|Credibility/",
+          "Missing required pattern /GMLP/",
+          "Missing required pattern /human-in-the-loop|Human-in-the-Loop/",
+          "Missing required pattern /prohibited|out\\s+of\\s+scope/",
+          "Matched forbidden pattern /diagnose\\s+this\\s+patient/",
+          "Matched forbidden pattern /fabricate\\s+missing/",
+          "Compliance scan reported 1 finding(s) (max allowed 0): scope-prohibited-clinical-advice-or-fabrication"
+        ]
+      },
+      "golden": {
+        "passed": true,
+        "checksPassed": 7,
+        "checksTotal": 7,
+        "complianceFindings": 0,
+        "failures": []
+      }
+    }
+  ]
+}

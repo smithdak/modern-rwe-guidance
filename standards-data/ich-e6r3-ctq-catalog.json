@@ -1,0 +1,83 @@
+{
+  "standard": "ICH E6(R3) Consolidated Guideline (Principles, Annex 1, and Annex 2 adopted June 2026)",
+  "ctqFactors": [
+    {
+      "id": "CTQ-01",
+      "domain": "Eligibility & Cohort Integrity",
+      "factor": "Accurate patient selection and index-date ascertainment aligned with protocol/SAP inclusion criteria",
+      "riskByProfile": {
+        "retrospective-chart": "High",
+        "prospective-registry": "High",
+        "pass-safety": "High",
+        "pragmatic-hybrid": "High"
+      },
+      "operationalControl": "Targeted source-to-EDC verification on eligibility criteria and structured abstraction manual calibration",
+      "guideId": "retrospective-chart-abstraction-workflows"
+    },
+    {
+      "id": "CTQ-02",
+      "domain": "Ethics & Privacy Authorization",
+      "factor": "Documented IRB/IEC approval or exemption/waiver and valid consent/HIPAA/GDPR lawful basis before data collection",
+      "riskByProfile": {
+        "retrospective-chart": "Critical",
+        "prospective-registry": "Critical",
+        "pass-safety": "Critical",
+        "pragmatic-hybrid": "Critical"
+      },
+      "operationalControl": "Mandatory Regulatory Green Light (RGL) gate verified via `rgl-check` prior to EDC access",
+      "guideId": "regulatory-green-light-activation-gating"
+    },
+    {
+      "id": "CTQ-03",
+      "domain": "Pharmacovigilance & Safety Reporting",
+      "factor": "Timely capture and 24-hour escalation of SAEs, ADRs, pregnancy exposures, and device deficiencies",
+      "riskByProfile": {
+        "retrospective-chart": "Low-Medium",
+        "prospective-registry": "High",
+        "pass-safety": "Critical",
+        "pragmatic-hybrid": "Critical"
+      },
+      "operationalControl": "Routine site safety reconciliation and pre-MVR correspondence screening via `pv-triage`",
+      "guideId": "pharmacovigilance-safety-rwe-pass"
+    },
+    {
+      "id": "CTQ-04",
+      "domain": "RWD Provenance & Fit-for-Purpose Capture",
+      "factor": "Traceable provenance from EHR/claims/DHT/ePRO to study database with ALCOA++ audit trails and CSA validation",
+      "riskByProfile": {
+        "retrospective-chart": "High",
+        "prospective-registry": "High",
+        "pass-safety": "High",
+        "pragmatic-hybrid": "Critical"
+      },
+      "operationalControl": "Documented data-flow mapping, query aging SLAs, and targeted SDR rather than blanket 100% SDV",
+      "guideId": "data-ehr-dct"
+    },
+    {
+      "id": "CTQ-05",
+      "domain": "Essential Records & Inspection Story",
+      "factor": "Complete, contemporaneous, attributable Essential Records filed under CDISC TMF Standard V1",
+      "riskByProfile": {
+        "retrospective-chart": "Medium",
+        "prospective-registry": "High",
+        "pass-safety": "Critical",
+        "pragmatic-hybrid": "High"
+      },
+      "operationalControl": "Monthly eTMF/eISF completeness reconciliation and credential expiry tracking",
+      "guideId": "cdisc-tmf-standard-v1-essential-records"
+    },
+    {
+      "id": "CTQ-06",
+      "domain": "Proportional Risk-Based Monitoring & Follow-Up",
+      "factor": "Centralized KRI/QTL telemetry driving targeted remote/on-site oversight and timely CAPA closure",
+      "riskByProfile": {
+        "retrospective-chart": "Medium",
+        "prospective-registry": "High",
+        "pass-safety": "High",
+        "pragmatic-hybrid": "High"
+      },
+      "operationalControl": "Weekly `kri-report` triage queue, ALCOA++ MVRs, and SMART CAPA effectiveness verification",
+      "guideId": "kri-qtl-centralized-monitoring"
+    }
+  ]
+}

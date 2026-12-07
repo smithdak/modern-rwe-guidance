@@ -1,0 +1,1452 @@
+[
+  {
+    "id": "ema-gvp-module-viii-encepp-catalogues",
+    "description": "Operationalizing EMA GVP Module VIII (PASS), ENCePP Guide Rev 4, DARWIN EU alignment, and mandatory registration in the HMA-EMA Catalogues of RWD sources and studies.",
+    "category": "rwe-foundations",
+    "guideType": "compliance",
+    "studyTypes": [
+      "pass-safety",
+      "prospective-registry",
+      "retrospective-chart"
+    ],
+    "standards": [
+      "ema-gvp-viii",
+      "encep-rev-4",
+      "ich-m14",
+      "cdisc-tmf-v1",
+      "gdpr"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 1954
+  },
+  {
+    "id": "fda-rwe-drugs-biologics-devices",
+    "description": "Operationalizing FDA RWE frameworks for drugs, biologics, and medical devices, including EHR/claims, registries, CDISC standards, and the updated 2025/2026 Medical Device RWE Final Guidance.",
+    "category": "rwe-foundations",
+    "guideType": "compliance",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "fda-rwe",
+      "ich-e6-r3-annex-2-rwe-dct",
+      "ich-m14",
+      "21-cfr-part-11",
+      "csa",
+      "cdisc-tmf-v1"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc",
+      "ehr",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 1938
+  },
+  {
+    "id": "ich-e6-r3-annex-2-rwe-dct",
+    "description": "Operationalizing ICH E6(R3) Consolidated Principles, Annex 1, and Annex 2 (adopted June 2026) for decentralized, pragmatic, and Real World Data (RWD) clinical studies.",
+    "category": "rwe-foundations",
+    "guideType": "compliance",
+    "studyTypes": [
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid",
+      "retrospective-chart"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2-rwe-dct",
+      "cdisc-tmf-v1",
+      "alcoa-plus",
+      "csa",
+      "21-cfr-part-11"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc",
+      "ehr",
+      "econsent",
+      "epro"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 1953
+  },
+  {
+    "id": "ich-m14-non-interventional-safety",
+    "description": "Implementing ICH M14 General Principles on Plan, Design, and Analysis of Pharmacoepidemiological Studies that Utilize Real-World Data for Safety Assessment (Step 4 Sept 2025; FDA/EMA March 2026).",
+    "category": "rwe-foundations",
+    "guideType": "compliance",
+    "studyTypes": [
+      "pass-safety",
+      "retrospective-chart",
+      "prospective-registry"
+    ],
+    "standards": [
+      "ich-m14",
+      "ema-gvp-viii",
+      "fda-rwe",
+      "ispe-gpp",
+      "cdisc-tmf-v1"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc",
+      "ehr",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 1957
+  },
+  {
+    "id": "rwe-foundations",
+    "description": "Operational overview of Real World Evidence (RWE) and Non-Interventional Study (NIS) archetypes—retrospective chart, prospective registry, PASS, and pragmatic-hybrid—mapped to 2026 global regulatory expectations.",
+    "category": "rwe-foundations",
+    "guideType": "overview",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2-rwe-dct",
+      "ich-m14",
+      "fda-rwe",
+      "ema-gvp-viii",
+      "cdisc-tmf-v1",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc",
+      "ehr",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2104
+  },
+  {
+    "id": "remote-hybrid-site-selection-visits",
+    "description": "Executing risk-proportionate remote and hybrid Pre-Study / Site Selection Visits (PSVs) focused on EHR data provenance, chart abstraction workflows, and SSU readiness.",
+    "category": "site-id-feasibility",
+    "guideType": "checklist",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2-rwe-dct",
+      "ich-m14",
+      "fda-rwe",
+      "hipaa",
+      "gdpr"
+    ],
+    "systems": [
+      "ctms",
+      "ehr",
+      "edc",
+      "etmf"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 1599
+  },
+  {
+    "id": "rwe-enrollment-funnel-forecasting",
+    "description": "Quantitative RWE site capacity assessment, conversion-funnel accrual modeling, Lasagna's Law discounting, and competing-study risk adjustment across multi-site portfolios.",
+    "category": "site-id-feasibility",
+    "guideType": "pattern",
+    "studyTypes": [
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid",
+      "retrospective-chart"
+    ],
+    "standards": [
+      "ich-m14",
+      "ich-e6-r3-annex-2-rwe-dct"
+    ],
+    "systems": [
+      "ctms",
+      "edc",
+      "ehr"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 1649
+  },
+  {
+    "id": "rwe-feasibility-questionnaire-scoring",
+    "description": "Designing objective RWE Site Feasibility Questionnaires (SFQs) with weighted scoring rubrics, EHR data-completeness checks, and deterministic Tier A/B/C selection rules.",
+    "category": "site-id-feasibility",
+    "guideType": "pattern",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-m14",
+      "ich-e6-r3-annex-2-rwe-dct",
+      "fda-rwe"
+    ],
+    "systems": [
+      "ctms",
+      "ehr",
+      "edc"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 1657
+  },
+  {
+    "id": "site-id-feasibility",
+    "description": "Strategic site identification and network sourcing across community clinics, specialty practices, academic hospitals, and EHR/OMOP research networks for RWE studies.",
+    "category": "site-id-feasibility",
+    "guideType": "overview",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-m14",
+      "ich-e6-r3-annex-2-rwe-dct",
+      "fda-rwe",
+      "ispe-gpp"
+    ],
+    "systems": [
+      "ctms",
+      "ehr",
+      "edc"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 1810
+  },
+  {
+    "id": "global-regional-nis-regulatory-nuances",
+    "description": "Navigating country and regional non-interventional start-up nuances across the US, EU/EEA, UK, Canada, APAC, and LATAM to avoid unexpected regulatory holds.",
+    "category": "site-startup-regulatory",
+    "guideType": "compliance",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2-rwe-dct",
+      "ich-m14",
+      "ema-gvp-viii",
+      "gdpr",
+      "hipaa",
+      "cdisc-tmf-v1"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2472
+  },
+  {
+    "id": "irb-iec-submissions-waivers-sirb",
+    "description": "Navigating US Central sIRB vs. Local IRB/IEC submissions, exempt/expedited review categories, and IRB waivers of Informed Consent and HIPAA Authorization in RWE studies.",
+    "category": "site-startup-regulatory",
+    "guideType": "compliance",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2-rwe-dct",
+      "hipaa",
+      "gdpr",
+      "cdisc-tmf-v1",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "etmf",
+      "ctms",
+      "econsent"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2225
+  },
+  {
+    "id": "regulatory-green-light-activation-gating",
+    "description": "Enforcing zero-exception Regulatory Green Light (RGL) package verification and CDISC TMF Standard V1 Essential Records gating prior to EDC access and site activation.",
+    "category": "site-startup-regulatory",
+    "guideType": "checklist",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2-rwe-dct",
+      "cdisc-tmf-v1",
+      "alcoa-plus",
+      "hipaa",
+      "gdpr"
+    ],
+    "systems": [
+      "etmf",
+      "ctms",
+      "edc",
+      "econsent"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2026
+  },
+  {
+    "id": "site-contracts-cta-dua-fmv-budgets",
+    "description": "Structuring RWE Clinical Study Agreements (CSAs/CTAs), Data Use Agreements (DUAs/DPAs), Fair Market Value (FMV) budgets, and milestone payment schedules to prevent SSU stalls.",
+    "category": "site-startup-regulatory",
+    "guideType": "pattern",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2-rwe-dct",
+      "hipaa",
+      "gdpr",
+      "cdisc-tmf-v1"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2050
+  },
+  {
+    "id": "site-startup-regulatory",
+    "description": "Compressing RWE Site Start-Up (SSU) cycle times across parallel IRB/ethics, CTA/DUA contracting, Essential Records collection, and Regulatory Green Light (RGL) gating.",
+    "category": "site-startup-regulatory",
+    "guideType": "overview",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2-rwe-dct",
+      "cdisc-tmf-v1",
+      "hipaa",
+      "gdpr",
+      "fda-rwe"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2056
+  },
+  {
+    "id": "activation-to-fpi-launch-acceleration",
+    "description": "Operational playbook for compressing the SIV-to-First-Patient-In (FPI) interval in RWE studies via Day-3 access checks, Day-14 launch huddles, and early screening friction removal.",
+    "category": "site-initiation-training",
+    "guideType": "pattern",
+    "studyTypes": [
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "fda-rwe",
+      "ema-gvp-viii",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ctms",
+      "edc",
+      "ehr",
+      "econsent",
+      "epro"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2114
+  },
+  {
+    "id": "delegation-of-authority-pi-oversight",
+    "description": "Managing Delegation of Authority (DoA) logs, training records, staff turnover, and verifiable Principal Investigator oversight in RWE studies under ICH E6(R3) and CDISC TMF Standard V1.",
+    "category": "site-initiation-training",
+    "guideType": "compliance",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "cdisc-tmf-v1",
+      "alcoa-plus",
+      "21-cfr-part-11"
+    ],
+    "systems": [
+      "etmf",
+      "ctms",
+      "edc",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2195
+  },
+  {
+    "id": "site-initiation-training",
+    "description": "Risk-proportionate Site Initiation Visit (SIV) models for non-interventional, PASS, registry, and pragmatic RWE studies aligned to ICH E6(R3) Annex 2, ICH M14, and CDISC TMF Standard V1.",
+    "category": "site-initiation-training",
+    "guideType": "overview",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "fda-rwe",
+      "ema-gvp-viii",
+      "cdisc-tmf-v1",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc",
+      "ehr",
+      "econsent",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2364
+  },
+  {
+    "id": "site-team-onboarding-abstraction-edc",
+    "description": "Role-based onboarding for PIs, coordinators, and chart abstractors covering EHR-to-EDC workflows, Inter-Rater Reliability (IRR) calibration, ePRO setup, and registry UAT dry runs.",
+    "category": "site-initiation-training",
+    "guideType": "pattern",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "fda-rwe",
+      "alcoa-plus",
+      "21-cfr-part-11",
+      "cdisc-tmf-v1"
+    ],
+    "systems": [
+      "edc",
+      "ehr",
+      "epro",
+      "econsent",
+      "ctms",
+      "etmf"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2241
+  },
+  {
+    "id": "actionable-site-follow-up-letters",
+    "description": "Playbook for writing crisp, empathetic, SLA-driven Site Follow-Up Letters (FULs) with structured action items, tiered closure timelines, and CTMS escalation workflows.",
+    "category": "monitoring-oversight",
+    "guideType": "pattern",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "alcoa-plus",
+      "cdisc-tmf-v1"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2252
+  },
+  {
+    "id": "alcoa-monitoring-visit-reports",
+    "description": "Standards for authoring inspection-ready RWE Monitoring Visit Reports (MVRs) engineered to ALCOA++ principles, ICH E6(R3), CDISC TMF Standard V1, and zero-PHI hygiene.",
+    "category": "monitoring-oversight",
+    "guideType": "compliance",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "alcoa-plus",
+      "cdisc-tmf-v1",
+      "21-cfr-part-11",
+      "hipaa",
+      "gdpr"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2334
+  },
+  {
+    "id": "high-volume-site-portfolio-management",
+    "description": "Operating cadence for SMAs and CRAs managing 15-60+ active RWE sites using RACT risk tiering, 60/30/10 time allocation, weekly KRI triage, and batch site clinics.",
+    "category": "monitoring-oversight",
+    "guideType": "pattern",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "fda-rwe",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ctms",
+      "edc",
+      "etmf",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2141
+  },
+  {
+    "id": "monitoring-oversight",
+    "description": "Risk-based remote, hybrid, and targeted on-site monitoring strategies for RWE studies aligned to ICH E6(R3) Annex 2, ICH M14, FDA RWE, and EMA GVP Module VIII.",
+    "category": "monitoring-oversight",
+    "guideType": "overview",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "fda-rwe",
+      "ema-gvp-viii",
+      "cdisc-tmf-v1",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc",
+      "ehr",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2425
+  },
+  {
+    "id": "site-closeout-archival-retention",
+    "description": "End-to-end Site Close-Out Visit (COV) checklist covering database lock, PI e-signatures, PV reconciliation, financial settlement, CDISC TMF V1 archiving, and retention rules.",
+    "category": "monitoring-oversight",
+    "guideType": "checklist",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "ema-gvp-viii",
+      "cdisc-tmf-v1",
+      "alcoa-plus",
+      "21-cfr-part-11",
+      "hipaa",
+      "gdpr"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2380
+  },
+  {
+    "id": "longitudinal-retention-observational-cohorts",
+    "description": "Strategies for multi-year patient retention, Lost-to-Follow-Up (LTFU) prevention, Standard-of-Care visit alignment, and secondary EHR/claims fallback in observational RWE.",
+    "category": "recruitment-rescue",
+    "guideType": "pattern",
+    "studyTypes": [
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "fda-rwe",
+      "ema-gvp-viii",
+      "hipaa",
+      "gdpr",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "edc",
+      "epro",
+      "ehr",
+      "econsent",
+      "ctms"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2323
+  },
+  {
+    "id": "recruitment-rescue",
+    "description": "Operational framework for RWE enrollment telemetry, screen-failure root-cause diagnostics, and 5-stage observational funnel bottleneck analysis across registries and PASS.",
+    "category": "recruitment-rescue",
+    "guideType": "overview",
+    "studyTypes": [
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "fda-rwe",
+      "ema-gvp-viii",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ctms",
+      "edc",
+      "ehr",
+      "econsent"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2223
+  },
+  {
+    "id": "site-probation-reallocation-early-closure",
+    "description": "Objective governance for placing persistently non-performing RWE sites on formal Probation, reallocating patient enrollment slots, or executing compliant Early Site Closure.",
+    "category": "recruitment-rescue",
+    "guideType": "compliance",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ema-gvp-viii",
+      "cdisc-tmf-v1",
+      "alcoa-plus",
+      "hipaa",
+      "gdpr"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2431
+  },
+  {
+    "id": "underperforming-site-rescue-plans",
+    "description": "Structured diagnostic and remediation playbook for zero-enrolling or lagging RWE sites using a 5-pillar root-cause interview and 30/60/90-day milestone Rescue Plans.",
+    "category": "recruitment-rescue",
+    "guideType": "pattern",
+    "studyTypes": [
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "fda-rwe",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ctms",
+      "edc",
+      "ehr",
+      "econsent"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2295
+  },
+  {
+    "id": "data-ehr-dct",
+    "description": "End-to-end site real-world data (RWD) architecture covering data provenance, fitness-for-use assessments, EHR/claims flows, EDC operations, and decentralized capture under ICH E6(R3) Annex 2 and ICH M14.",
+    "category": "data-ehr-dct",
+    "guideType": "overview",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "fda-rwe",
+      "alcoa-plus",
+      "21-cfr-part-11",
+      "csa"
+    ],
+    "systems": [
+      "ehr",
+      "edc",
+      "econsent",
+      "epro",
+      "etmf"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2490
+  },
+  {
+    "id": "decentralized-econsent-epro-dht-csa",
+    "description": "Site operations for decentralized eConsent, ePRO/eCOA, and Digital Health Technologies (DHTs) under 21 CFR Part 11, EU Annex 11, ICH E6(R3) Annex 2, and FDA Computer Software Assurance (CSA).",
+    "category": "data-ehr-dct",
+    "guideType": "compliance",
+    "studyTypes": [
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "fda-rwe",
+      "21-cfr-part-11",
+      "eu-annex-11",
+      "csa",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "econsent",
+      "epro",
+      "edc",
+      "etmf"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2209
+  },
+  {
+    "id": "edc-query-management-aging-slas",
+    "description": "Operational playbook for EDC operations across Medidata Rave, Veeva Vault EDC, Castor, and REDCap, enforcing query aging SLAs, missing-page controls, and edit-check tuning.",
+    "category": "data-ehr-dct",
+    "guideType": "pattern",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "alcoa-plus",
+      "21-cfr-part-11",
+      "csa"
+    ],
+    "systems": [
+      "edc",
+      "ctms",
+      "etmf"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2104
+  },
+  {
+    "id": "hybrid-ehr-claims-registry-linkage",
+    "description": "Operational guide for prospective registries and pragmatic hybrid studies integrating site EHR extracts, OMOP CDM, HL7 FHIR feeds, and tokenized claims linkage.",
+    "category": "data-ehr-dct",
+    "guideType": "pattern",
+    "studyTypes": [
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "fda-rwe",
+      "hipaa",
+      "gdpr",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ehr",
+      "edc",
+      "etmf",
+      "ctms"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2253
+  },
+  {
+    "id": "retrospective-chart-abstraction-workflows",
+    "description": "Operational workflows for retrospective chart abstraction manuals, risk-based targeted SDR/SDV, dual-abstractor inter-rater reliability (IRR), and ALCOA++ auditability.",
+    "category": "data-ehr-dct",
+    "guideType": "pattern",
+    "studyTypes": [
+      "retrospective-chart",
+      "pass-safety"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "fda-rwe",
+      "alcoa-plus",
+      "hipaa"
+    ],
+    "systems": [
+      "edc",
+      "ehr",
+      "etmf",
+      "ctms"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2159
+  },
+  {
+    "id": "gdpr-cross-border-clinical-privacy",
+    "description": "Operationalizing GDPR Articles 6 and 9 lawful bases, pseudonymization vs. anonymization, DPIAs, SCCs, and UK/EU cross-border transfers in global RWE site management.",
+    "category": "privacy-phi-security",
+    "guideType": "compliance",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "gdpr",
+      "ich-e6-r3-annex-2",
+      "ema-gvp-viii",
+      "cdisc-tmf-v1"
+    ],
+    "systems": [
+      "etmf",
+      "edc",
+      "ehr",
+      "econsent",
+      "ctms"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2314
+  },
+  {
+    "id": "hipaa-authorization-waiver-lds-safeharbor",
+    "description": "Operational decision framework for US HIPAA RWE pathways—Authorization, IRB Waiver of Authorization, Limited Data Set (LDS) with DUA, and Safe Harbor de-identification.",
+    "category": "privacy-phi-security",
+    "guideType": "compliance",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "hipaa",
+      "ich-e6-r3-annex-2",
+      "fda-rwe",
+      "cdisc-tmf-v1"
+    ],
+    "systems": [
+      "etmf",
+      "edc",
+      "ehr",
+      "econsent",
+      "ctms"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2379
+  },
+  {
+    "id": "privacy-phi-security",
+    "description": "Clinical data privacy architecture for RWE site management integrating HIPAA, GDPR Articles 6/9, ICH E6(R3) confidentiality controls, and Zero-PHI AI operational hygiene.",
+    "category": "privacy-phi-security",
+    "guideType": "overview",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "hipaa",
+      "gdpr",
+      "ich-e6-r3-annex-2",
+      "cdisc-tmf-v1"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc",
+      "ehr",
+      "econsent"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2221
+  },
+  {
+    "id": "zero-phi-ai-hygiene-redaction",
+    "description": "Zero-PHI AI usage protocol and deterministic pre-prompt redaction workflows for RWE site managers using the modern-rwe-guidance CLI prior to LLM or automation tasks.",
+    "category": "privacy-phi-security",
+    "guideType": "automation",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "hipaa",
+      "gdpr",
+      "ich-e6-r3-annex-2",
+      "fda-rwe"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2269
+  },
+  {
+    "id": "cdisc-tmf-standard-v1-essential-records",
+    "description": "Practical guide to CDISC TMF Standard V1 Record Groups and Record Types for RWE Essential Records, including migration mapping from the legacy DIA TMF Reference Model.",
+    "category": "quality-etmf-safety",
+    "guideType": "compliance",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "cdisc-tmf-v1",
+      "ich-e6-r3-annex-2",
+      "ema-gvp-viii",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "etmf",
+      "ctms"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2290
+  },
+  {
+    "id": "etmf-eisf-inspection-readiness",
+    "description": "Operational checklist and reconciliation workflow for eTMF and site eISF completeness, timeliness, quality (CTQ) checks, and standardized naming conventions.",
+    "category": "quality-etmf-safety",
+    "guideType": "checklist",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "cdisc-tmf-v1",
+      "ich-e6-r3-annex-2",
+      "alcoa-plus",
+      "21-cfr-part-11"
+    ],
+    "systems": [
+      "etmf",
+      "ctms"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2060
+  },
+  {
+    "id": "pharmacovigilance-safety-rwe-pass",
+    "description": "RWE and PASS pharmacovigilance compliance covering AE/SAE/ADR and special situations triage, 24-hour reporting timers, EDC-to-Safety DB reconciliation, and GVP inspection prep.",
+    "category": "quality-etmf-safety",
+    "guideType": "compliance",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ema-gvp-viii",
+      "ich-m14",
+      "ich-e6-r3-annex-2",
+      "fda-rwe",
+      "cdisc-tmf-v1"
+    ],
+    "systems": [
+      "safety-db",
+      "edc",
+      "ctms",
+      "etmf"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2335
+  },
+  {
+    "id": "protocol-deviations-triage-reporting",
+    "description": "Risk-proportionate Protocol Deviation (PD) classification linked to ICH E6(R3) CtQ factors (Minor, Important, Critical) with triage workflows and regulatory/IRB reporting timers.",
+    "category": "quality-etmf-safety",
+    "guideType": "pattern",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "ema-gvp-viii",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ctms",
+      "edc",
+      "etmf",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2354
+  },
+  {
+    "id": "quality-etmf-safety",
+    "description": "RWE Quality Management System (QMS), ICH E6(R3) Essential Records, CDISC TMF Standard V1 filing, protocol deviation triage, SMART CAPAs, and PASS/RWE pharmacovigilance architecture.",
+    "category": "quality-etmf-safety",
+    "guideType": "overview",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "ema-gvp-viii",
+      "cdisc-tmf-v1",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "etmf",
+      "ctms",
+      "edc",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2180
+  },
+  {
+    "id": "root-cause-analysis-smart-capas",
+    "description": "Structured Root Cause Analysis (5-Whys and Fishbone) and inspection-proof SMART CAPA authoring with objective effectiveness verification for RWE site management.",
+    "category": "quality-etmf-safety",
+    "guideType": "pattern",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ema-gvp-viii",
+      "alcoa-plus",
+      "cdisc-tmf-v1"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2035
+  },
+  {
+    "id": "kri-qtl-centralized-monitoring",
+    "description": "Configure Key Risk Indicators (KRIs), Quality Tolerance Limits (QTLs), and centralized statistical monitoring signals across RWE portfolios using profile-specific thresholds and CLI reporting.",
+    "category": "rbqm-metrics-analytics",
+    "guideType": "pattern",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "fda-rwe",
+      "ema-gvp-viii",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ctms",
+      "edc",
+      "etmf",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2696
+  },
+  {
+    "id": "rbqm-metrics-analytics",
+    "description": "Design Quality by Design (QbD) and Critical-to-Quality (CtQ) frameworks for RWE, PASS, registry, and pragmatic-hybrid studies under ICH E6(R3) Annex 2, ICH M14, and FDA/EMA expectations.",
+    "category": "rbqm-metrics-analytics",
+    "guideType": "overview",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "fda-rwe",
+      "ema-gvp-viii",
+      "cdisc-tmf-v1",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ctms",
+      "edc",
+      "etmf",
+      "ehr",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 3022
+  },
+  {
+    "id": "site-budget-invoicing-passthrough-control",
+    "description": "Reconcile milestone and per-patient site payment triggers, EDC-verified visit deliverables, invoice aging SLAs, and pass-through expense controls across RWE clinical trial agreements.",
+    "category": "rbqm-metrics-analytics",
+    "guideType": "compliance",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "fda-rwe",
+      "cdisc-tmf-v1",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ctms",
+      "edc",
+      "etmf"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2542
+  },
+  {
+    "id": "site-risk-assessment-ract-tiering",
+    "description": "Implement site-level Risk Assessment and Categorization Tool (RACT) scoring and dynamic High/Medium/Low monitoring intensity adjustments across multi-site observational and hybrid cohorts.",
+    "category": "rbqm-metrics-analytics",
+    "guideType": "pattern",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "fda-rwe",
+      "cdisc-tmf-v1",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ctms",
+      "edc",
+      "etmf",
+      "ehr"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2531
+  },
+  {
+    "id": "sponsor-kpi-dashboards-qbr-reporting",
+    "description": "Build audit-ready RWE portfolio KPI rollups, sponsor weekly status briefs, and Quarterly Business Reviews (QBRs) connecting site execution telemetry to milestone and QTL governance.",
+    "category": "rbqm-metrics-analytics",
+    "guideType": "pattern",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "fda-rwe",
+      "ema-gvp-viii",
+      "cdisc-tmf-v1",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ctms",
+      "edc",
+      "etmf",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2635
+  },
+  {
+    "id": "ai-assisted-site-ops-fda-credibility-gmlp",
+    "description": "Deploy responsible AI automation in RWE site operations under FDA's 7-step AI Credibility framework, FDA-EMA GMLP principles, CSA, and human-in-the-loop verification.",
+    "category": "cro-leadership-ai-ops",
+    "guideType": "automation",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "fda-rwe",
+      "csa",
+      "21-cfr-part-11",
+      "hipaa",
+      "gdpr",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc",
+      "ehr",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2550
+  },
+  {
+    "id": "clinical-scope-and-ai-governance-boundary",
+    "description": "Enforce strict clinical operations boundaries prohibiting medical advice, ALCOA++ record falsification, IRB/privacy bypasses, and unredacted PHI transmission to AI tools.",
+    "category": "cro-leadership-ai-ops",
+    "guideType": "compliance",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "fda-rwe",
+      "ema-gvp-viii",
+      "hipaa",
+      "gdpr",
+      "alcoa-plus",
+      "21-cfr-part-11"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc",
+      "safety-db",
+      "ehr"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2669
+  },
+  {
+    "id": "cro-leadership-ai-ops",
+    "description": "Establish the Senior Site Manager and Clinical Operations Lead (COL) operating model inside a global CRO matrix, coordinating PM, RSU, DM, PV, and Biostatistics/Epi.",
+    "category": "cro-leadership-ai-ops",
+    "guideType": "overview",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "fda-rwe",
+      "ema-gvp-viii",
+      "cdisc-tmf-v1",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc",
+      "safety-db"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2353
+  },
+  {
+    "id": "mentoring-smas-mvr-quality-review",
+    "description": "Coach junior SMAs and CRAs through structured co-monitoring calibration, peer Monitoring Visit Report (MVR) quality reviews, and ALCOA++ inspection-ready coaching.",
+    "category": "cro-leadership-ai-ops",
+    "guideType": "pattern",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "cdisc-tmf-v1",
+      "alcoa-plus",
+      "ema-gvp-viii"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2559
+  },
+  {
+    "id": "sponsor-governance-difficult-site-conversations",
+    "description": "Lead executive sponsor escalations, investigator relationship recovery, and high-stakes conflict resolution across underperforming, non-compliant, or overburdened RWE sites.",
+    "category": "cro-leadership-ai-ops",
+    "guideType": "pattern",
+    "studyTypes": [
+      "retrospective-chart",
+      "prospective-registry",
+      "pass-safety",
+      "pragmatic-hybrid"
+    ],
+    "standards": [
+      "ich-e6-r3-annex-2",
+      "ich-m14",
+      "fda-rwe",
+      "ema-gvp-viii",
+      "cdisc-tmf-v1",
+      "alcoa-plus"
+    ],
+    "systems": [
+      "ctms",
+      "etmf",
+      "edc"
+    ],
+    "experimentalGuide": false,
+    "lastVerified": "2026-12",
+    "tokenCount": 2453
+  }
+]

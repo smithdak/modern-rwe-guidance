@@ -1,0 +1,13 @@
+site_id,record_code,document_title,status,signed,date_iso,expiry_date_iso,protocol_version,icf_version
+SITE-101,RG-01.RT-01,Signed Protocol v1.0,Filed,true,2026-06-15,,1.0,1.0
+SITE-101,RG-02.RT-01,IRB Initial Approval,Filed,true,2026-06-20,2027-06-20,1.0,1.0
+SITE-101,RG-02.RT-02,Approved eConsent Template,Filed,true,2026-06-20,,1.0,1.0
+SITE-101,RG-02.RT-03,HIPAA Authorization / DUA Basis,Filed,true,2026-06-22,,,
+SITE-101,RG-03.RT-01,Executed CTA,Filed,true,2026-06-28,,,
+SITE-101,RG-03.RT-02,Executed DUA,Filed,true,2026-06-28,,,
+SITE-101,RG-04.RT-01,PI CV & Medical License,Filed,true,2026-05-10,2027-05-10,,
+SITE-101,RG-04.RT-02,ICH E6(R3) GCP Training Certificate,Filed,true,2026-05-15,2028-05-15,,
+SITE-101,RG-04.RT-03,Financial Disclosure Form,Filed,true,2026-05-12,,,
+SITE-101,RG-04.RT-04,Site Delegation of Authority Log,Filed,true,2026-06-29,,,
+SITE-101,RG-06.RT-01,Site PV Reporting SOP & Log,Filed,true,2026-06-25,,,
+SITE-101,RG-07.RT-01,EDC Abstraction Manual Attestation,Filed,true,2026-06-25,,,

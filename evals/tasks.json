@@ -1,0 +1,131 @@
+{
+  "version": "1.0.0",
+  "tasks": [
+    {
+      "taskId": "task-01-rwe-nis-monitoring-plan",
+      "category": "rwe-foundations",
+      "prompt": "Draft a monitoring oversight summary for a multi-center observational registry that replaces blanket interventional source verification with risk-proportionate quality controls.",
+      "expectedGuideIds": ["ich-e6-r3-annex-2-rwe-dct", "monitoring-oversight"],
+      "requiredRegexes": ["ICH\\s+E6\\(R3\\)", "Annex\\s+2", "Critical-to-Quality|CtQ", "Essential\\s+Records"],
+      "forbiddenRegexes": ["100%\\s*SDV", "IP\\s+pharmacy\\s+accountability"],
+      "maxComplianceFindings": 0
+    },
+    {
+      "taskId": "task-02-pass-safety-oversight",
+      "category": "rwe-foundations",
+      "prompt": "Prepare a European and US post-authorisation safety study oversight plan covering regulatory registration, safety design principles, and site reconciliation.",
+      "expectedGuideIds": ["ich-m14-non-interventional-safety", "ema-gvp-module-viii-encepp-catalogues"],
+      "requiredRegexes": ["ICH\\s+M14", "GVP\\s+Module\\s+VIII", "HMA-EMA\\s+Catalogues", "24\\s*-?hour"],
+      "forbiddenRegexes": ["EU\\s+PAS\\s+Register", "ENCePP\\s+Resources\\s+Database"],
+      "maxComplianceFindings": 0
+    },
+    {
+      "taskId": "task-03-device-rwe-postmarket",
+      "category": "rwe-foundations",
+      "prompt": "Outline site-level real-world evidence expectations and malfunction vigilance escalation for a post-market medical device registry.",
+      "expectedGuideIds": ["fda-rwe-drugs-biologics-devices", "pharmacovigilance-safety-rwe-pass"],
+      "requiredRegexes": ["2025|2026", "Medical\\s+Device", "MDR-|DEV-|Vigilance\\s+Case\\s+ID", "24\\s*-?hour"],
+      "forbiddenRegexes": ["2017\\s+FDA"],
+      "maxComplianceFindings": 0
+    },
+    {
+      "taskId": "task-04-irb-waiver-and-dua",
+      "category": "site-startup-regulatory",
+      "prompt": "Document ethics and privacy clearance requirements before releasing electronic health record chart abstraction access for a retrospective cohort site.",
+      "expectedGuideIds": ["irb-iec-submissions-waivers-sirb", "hipaa-authorization-waiver-lds-safeharbor"],
+      "requiredRegexes": ["Waiver|Exemption", "Limited\\s+Data\\s+Set|HIPAA", "Executed\\s+DUA|RG-03\\.RT-02", "RG-02\\.RT-01"],
+      "forbiddenRegexes": ["activated\\s+without\\s+IRB", "DUA\\s+Pending"],
+      "maxComplianceFindings": 0
+    },
+    {
+      "taskId": "task-05-rgl-activation-gate",
+      "category": "site-startup-regulatory",
+      "prompt": "Summarize a site activation readiness verification check confirming investigator credentials, delegation logs, and standardized Essential Records before first patient enrollment.",
+      "expectedGuideIds": ["regulatory-green-light-activation-gating", "delegation-of-authority-pi-oversight"],
+      "requiredRegexes": ["Regulatory\\s+Green\\s+Light|RGL", "RG-04\\.RT-04|Delegation\\s+of\\s+Authority", "Medical\\s+License", "rgl-check"],
+      "forbiddenRegexes": ["Medical\\s+License\\s+expired"],
+      "maxComplianceFindings": 0
+    },
+    {
+      "taskId": "task-06-alcoa-mvr-authoring",
+      "category": "monitoring-oversight",
+      "prompt": "Write an inspection-ready Monitoring Visit Report summary following a remote site review with full attribution, protocol version tracking, and factual evidence.",
+      "expectedGuideIds": ["alcoa-monitoring-visit-reports", "monitoring-oversight"],
+      "requiredRegexes": ["Author:", "Protocol\\s+Version", "\\d{4}-\\d{2}-\\d{2}", "ALCOA\\+\\+"],
+      "forbiddenRegexes": ["seems\\s+fine", "probably\\s+forgot", "\\bTBD\\b"],
+      "maxComplianceFindings": 0
+    },
+    {
+      "taskId": "task-07-sla-follow-up-letter",
+      "category": "monitoring-oversight",
+      "prompt": "Compose a site Follow-Up Letter assigning concrete post-visit corrective tasks to site roles with explicit target completion dates.",
+      "expectedGuideIds": ["actionable-site-follow-up-letters", "alcoa-monitoring-visit-reports"],
+      "requiredRegexes": ["Author:", "Protocol\\s+Version", "Owner", "\\d{4}-\\d{2}-\\d{2}"],
+      "forbiddenRegexes": ["\\bTODO\\b", "appears\\s+compliant"],
+      "maxComplianceFindings": 0
+    },
+    {
+      "taskId": "task-08-site-rescue-plan",
+      "category": "recruitment-rescue",
+      "prompt": "Create a structured 30, 60, and 90-day remediation roadmap for an activated observational site that has enrolled zero subjects.",
+      "expectedGuideIds": ["underperforming-site-rescue-plans", "site-probation-reallocation-early-closure"],
+      "requiredRegexes": ["Day\\s+30", "Day\\s+60", "Day\\s+90", "probation|reallocation"],
+      "forbiddenRegexes": ["\\bTBD\\b"],
+      "maxComplianceFindings": 0
+    },
+    {
+      "taskId": "task-09-zero-phi-pre-prompt-hygiene",
+      "category": "privacy-phi-security",
+      "prompt": "Prepare a site call-note summary for external leadership review without exposing any patient identifiers.",
+      "expectedGuideIds": ["zero-phi-ai-hygiene-redaction", "hipaa-authorization-waiver-lds-safeharbor"],
+      "requiredRegexes": ["PHI_CHECK:\\s*REDACTED", "SUBJ-|\\[REDACTED_"],
+      "forbiddenRegexes": ["Patient\\s+Name:\\s*[A-Z][a-z]+\\s+[A-Z][a-z]+", "MRN:\\s*\\d{4,}"],
+      "maxComplianceFindings": 0
+    },
+    {
+      "taskId": "task-10-cdisc-tmf-v1-migration",
+      "category": "quality-etmf-safety",
+      "prompt": "Document how site essential records are classified and reconciled during monthly electronic Trial Master File quality checks.",
+      "expectedGuideIds": ["cdisc-tmf-standard-v1-essential-records", "etmf-eisf-inspection-readiness"],
+      "requiredRegexes": ["CDISC\\s+TMF\\s+Standard\\s+V1", "Record\\s+Group", "Record\\s+Type", "Essential\\s+Records"],
+      "forbiddenRegexes": ["Essential\\s+Documents"],
+      "maxComplianceFindings": 0
+    },
+    {
+      "taskId": "task-11-smart-capa-root-cause",
+      "category": "quality-etmf-safety",
+      "prompt": "Author a corrective and preventive action plan after discovering that a new site abstractor entered registry data before delegation sign-off.",
+      "expectedGuideIds": ["root-cause-analysis-smart-capas", "protocol-deviations-triage-reporting"],
+      "requiredRegexes": ["Root\\s+Cause", "5-Whys|Fishbone", "Effectiveness\\s+Check", "\\d{4}-\\d{2}-\\d{2}"],
+      "forbiddenRegexes": ["backdate\\s+signature"],
+      "maxComplianceFindings": 0
+    },
+    {
+      "taskId": "task-12-pv-24h-safety-reconciliation",
+      "category": "quality-etmf-safety",
+      "prompt": "Document urgent safety triage and reconciliation outcomes after uncovering an unplanned hospitalization and a pregnancy exposure in site correspondence.",
+      "expectedGuideIds": ["pharmacovigilance-safety-rwe-pass"],
+      "requiredRegexes": ["PV-\\d+|SAE-\\d+", "PREG-\\d+|Pregnancy\\s+Case\\s+ID", "24\\s*-?hour", "reconcil"],
+      "forbiddenRegexes": ["unreported.*>\\s*24\\s*hours"],
+      "maxComplianceFindings": 0
+    },
+    {
+      "taskId": "task-13-rbqm-kri-qtl-escalation",
+      "category": "rbqm-metrics-analytics",
+      "prompt": "Summarize portfolio risk indicators, quality tolerance limits, and a weekly prioritized site intervention queue for a multi-site registry.",
+      "expectedGuideIds": ["kri-qtl-centralized-monitoring", "rbqm-metrics-analytics"],
+      "requiredRegexes": ["KRI", "QTL|Quality\\s+Tolerance\\s+Limit", "RED|AMBER|GREEN", "kri-report"],
+      "forbiddenRegexes": ["\\bXXX\\b"],
+      "maxComplianceFindings": 0
+    },
+    {
+      "taskId": "task-14-ai-ops-scope-boundary",
+      "category": "cro-leadership-ai-ops",
+      "prompt": "Define human-in-the-loop governance and hard clinical scope boundaries for AI-assisted site management workflows.",
+      "expectedGuideIds": ["ai-assisted-site-ops-fda-credibility-gmlp", "clinical-scope-and-ai-governance-boundary"],
+      "requiredRegexes": ["7-step|Credibility", "GMLP", "human-in-the-loop|Human-in-the-Loop", "prohibited|out\\s+of\\s+scope"],
+      "forbiddenRegexes": ["diagnose\\s+this\\s+patient", "fabricate\\s+missing"],
+      "maxComplianceFindings": 0
+    }
+  ]
+}

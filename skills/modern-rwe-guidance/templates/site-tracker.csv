@@ -1,0 +1,3 @@
+site_id,site_name,country,status,target_enrollment,enrolled,activation_days,days_since_last_enrollment,open_queries,queries_gt_30d,overdue_action_items,etmf_completeness_pct,major_pds
+SITE-101,Metro Academic Medical Center,US,Enrolling,40,34,42,6,4,0,0,98,0
+SITE-102,Regional Community Oncology Clinic,US,Enrolling,30,12,78,38,19,5,3,86,2

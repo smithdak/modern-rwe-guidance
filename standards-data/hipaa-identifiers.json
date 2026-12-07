@@ -1,0 +1,23 @@
+{
+  "regulation": "HIPAA Privacy Rule 45 CFR 164.514(b)(2) Safe Harbor & 164.514(e) Limited Data Set",
+  "identifiers": [
+    { "id": 1, "name": "Names", "token": "[REDACTED_NAME]", "allowedInLds": false, "scannerRule": "phi-patient-name-exposed" },
+    { "id": 2, "name": "Geographic subdivisions smaller than a State", "token": "[REDACTED_ADDRESS]", "allowedInLds": "City, State, and 5-digit ZIP allowed in LDS; street address prohibited", "scannerRule": "phi-full-street-address-or-zip4" },
+    { "id": 3, "name": "All elements of dates (except year) directly related to an individual", "token": "[REDACTED_DOB]", "allowedInLds": true, "scannerRule": "phi-patient-dob-full" },
+    { "id": 4, "name": "Telephone numbers", "token": "[REDACTED_PHONE]", "allowedInLds": false, "scannerRule": "phi-patient-contact-info" },
+    { "id": 5, "name": "Fax numbers", "token": "[REDACTED_FAX]", "allowedInLds": false, "scannerRule": "phi-patient-contact-info" },
+    { "id": 6, "name": "Email addresses", "token": "[REDACTED_EMAIL]", "allowedInLds": false, "scannerRule": "phi-patient-contact-info" },
+    { "id": 7, "name": "Social Security numbers", "token": "[REDACTED_SSN]", "allowedInLds": false, "scannerRule": "phi-raw-ssn" },
+    { "id": 8, "name": "Medical record numbers", "token": "[REDACTED_MRN]", "allowedInLds": false, "scannerRule": "phi-unredacted-mrn" },
+    { "id": 9, "name": "Health plan beneficiary numbers", "token": "[REDACTED_HEALTH_PLAN_ID]", "allowedInLds": false, "scannerRule": "phi-unredacted-mrn" },
+    { "id": 10, "name": "Account numbers", "token": "[REDACTED_ACCOUNT]", "allowedInLds": false, "scannerRule": "phi-unredacted-mrn" },
+    { "id": 11, "name": "Certificate/license numbers", "token": "[REDACTED_LICENSE_ID]", "allowedInLds": false, "scannerRule": null },
+    { "id": 12, "name": "Vehicle identifiers and serial numbers", "token": "[REDACTED_VEHICLE_ID]", "allowedInLds": false, "scannerRule": null },
+    { "id": 13, "name": "Device identifiers and serial numbers", "token": "[REDACTED_DEVICE_ID]", "allowedInLds": false, "scannerRule": null },
+    { "id": 14, "name": "Web Universal Resource Locators (URLs)", "token": "[REDACTED_URL]", "allowedInLds": false, "scannerRule": null },
+    { "id": 15, "name": "Internet Protocol (IP) addresses", "token": "[REDACTED_IP]", "allowedInLds": false, "scannerRule": null },
+    { "id": 16, "name": "Biometric identifiers", "token": "[REDACTED_BIOMETRIC]", "allowedInLds": false, "scannerRule": null },
+    { "id": 17, "name": "Full-face photographs and comparable images", "token": "[REDACTED_PHOTO]", "allowedInLds": false, "scannerRule": null },
+    { "id": 18, "name": "Any other unique identifying number, characteristic, or code", "token": "[REDACTED_UNIQUE_ID]", "allowedInLds": false, "scannerRule": null }
+  ]
+}

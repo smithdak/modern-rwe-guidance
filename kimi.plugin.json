@@ -1,0 +1,15 @@
+{
+  "name": "modern-rwe-guidance",
+  "version": "1.0.0",
+  "description": "Offline-first Real World Evidence (RWE) and clinical site management guidance corpus, compliance/PHI/PV scanner, task-automation CLI, and multi-agent skill suite for Senior Site Managers.",
+  "author": "Modern RWE Guidance Contributors",
+  "license": "Apache-2.0",
+  "skills": [
+    "./skills/modern-rwe-guidance/",
+    "./skills/rwe-site-startup-and-feasibility/",
+    "./skills/rwe-monitoring-and-site-management/",
+    "./skills/rwe-data-privacy-and-rbqm/",
+    "./skills/rwe-regulatory-etmf-and-safety/",
+    "./skills/cro-matrix-leadership-and-automation/"
+  ]
+}

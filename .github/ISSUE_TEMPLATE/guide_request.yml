@@ -1,0 +1,18 @@
+name: Guide Request or Regulatory Update
+description: Propose a new RWE site-management guide or 2026+ regulatory framework update
+labels: ["documentation", "guidance"]
+body:
+  - type: input
+    id: category
+    attributes:
+      label: Target Category Slug
+      placeholder: "rwe-foundations, monitoring-oversight, quality-etmf-safety, etc."
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Operational Rationale & Authoritative Standards
+      description: Cite public ICH, FDA, EMA, CDISC, HIPAA, or GDPR references.
+    validations:
+      required: true
