@@ -40,7 +40,7 @@ jobs:
             --fail-on-findings
 
       - name: Upload SARIF to GitHub Security (best-effort)
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         continue-on-error: true
         with:
           sarif_file: ${{ runner.temp }}/modern-rwe-self.sarif
